@@ -5,11 +5,13 @@ export const dynamic = "force-dynamic";
 
 export default async function EvalIndex() {
   let tickers: TickerInfo[] = [];
+  let cutoff = "2026-02-16";
   try {
     const r = await fetch(`${BACKEND_URL}/api/tickers`, { cache: "no-store" });
     if (r.ok) {
       const data = await r.json();
       tickers = data.tickers || [];
+      cutoff = data.model_cutoff || cutoff;
     }
   } catch {
     tickers = [];
@@ -24,7 +26,7 @@ export default async function EvalIndex() {
       <ul className="mt-10 border-t border-line">
         {tickers.flatMap((t) =>
           t.dates
-            .filter((d) => d >= "2026-01-01")
+            .filter((d) => d > cutoff)
             .map((d) => (
               <li key={`${t.ticker}-${d}`} className="border-b border-line">
                 <Link

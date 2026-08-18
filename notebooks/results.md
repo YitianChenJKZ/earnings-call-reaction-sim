@@ -2,7 +2,7 @@
 
 Coverage / precision reported at cosine **0.80**. Sweep is 0.75–0.85. Thresholds are not selected after seeing scores — the headline number is always 0.80.
 
-Model cutoff: `2023-10-01`. Any call on or before that date is refused (leakage guard).
+Model cutoff: `2026-02-16`. Any call on or before that date is refused (leakage guard).
 
 Embedder: `fixture-lexical-embeddings`.
 
@@ -10,31 +10,31 @@ Embedder: `fixture-lexical-embeddings`.
 
 | Call | Method | Coverage | Precision | Attribution | n real | n sim |
 |---|---|---:|---:|---:|---:|---:|
-| ACME 2026-01-28 (Q4 2025) | persona | 0% | 0% | 0% | 8 | 24 |
-| ACME 2026-01-28 (Q4 2025) | generic (no persona) | 0% | 0% | 0% | 8 | 24 |
-| ACME 2026-01-28 (Q4 2025) | single-shot 15 | 0% | 0% | 0% | 8 | 15 |
 | ACME 2026-04-29 (Q1 2026) | persona | 12% | 4% | 100% | 8 | 24 |
 | ACME 2026-04-29 (Q1 2026) | generic (no persona) | 0% | 0% | 0% | 8 | 24 |
 | ACME 2026-04-29 (Q1 2026) | single-shot 15 | 0% | 0% | 0% | 8 | 15 |
 | ACME 2026-07-29 (Q2 2026) | persona | 0% | 0% | 0% | 8 | 24 |
 | ACME 2026-07-29 (Q2 2026) | generic (no persona) | 0% | 0% | 0% | 8 | 24 |
 | ACME 2026-07-29 (Q2 2026) | single-shot 15 | 0% | 0% | 0% | 8 | 15 |
+| ACME 2026-10-28 (Q3 2026) | persona | 0% | 0% | 0% | 8 | 24 |
+| ACME 2026-10-28 (Q3 2026) | generic (no persona) | 0% | 0% | 0% | 8 | 24 |
+| ACME 2026-10-28 (Q3 2026) | single-shot 15 | 0% | 0% | 0% | 8 | 15 |
 
 ## Persona vs. baselines (delta at 0.80)
 
 | Call | Δ coverage vs generic | Δ coverage vs single-shot | Δ precision vs generic |
 |---|---:|---:|---:|
-| ACME 2026-01-28 | +0% | +0% | +0% |
 | ACME 2026-04-29 | +12% | +12% | +4% |
 | ACME 2026-07-29 | +0% | +0% | +0% |
+| ACME 2026-10-28 | +0% | +0% | +0% |
 
 ## Similarity sweep (persona method only)
 
 | Call | 0.75 cov | 0.80 cov | 0.85 cov | 0.75 prec | 0.80 prec | 0.85 prec |
 |---|---:|---:|---:|---:|---:|---:|
-| ACME 2026-01-28 | 0% | 0% | 0% | 0% | 0% | 0% |
 | ACME 2026-04-29 | 12% | 12% | 12% | 4% | 4% | 4% |
 | ACME 2026-07-29 | 0% | 0% | 0% | 0% | 0% | 0% |
+| ACME 2026-10-28 | 0% | 0% | 0% | 0% | 0% | 0% |
 
 ## Limitations
 

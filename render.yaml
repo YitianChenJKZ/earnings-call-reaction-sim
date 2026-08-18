@@ -10,11 +10,13 @@ services:
       - key: INVITE_SIGNING_SECRET
         generateValue: true
       - key: MODEL_SIM
-        value: gpt-4o-mini
+        value: gpt-5.6-terra
       - key: MODEL_INGEST
-        value: gpt-4o-mini
+        value: gpt-5.6-terra
       - key: MODEL_CUTOFF_DATE
-        value: "2023-10-01"
+        value: "2026-02-16"
+      - key: MODEL_REASONING_EFFORT
+        value: low
       - key: GLOBAL_MONTHLY_TOKEN_BUDGET
         value: "2000000"
       - key: FIXTURE_MODE

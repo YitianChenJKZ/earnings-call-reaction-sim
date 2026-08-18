@@ -328,13 +328,25 @@ class OpenAILLM:
         last_err: Exception | None = None
         for _attempt in range(6):
             try:
-                async with self._sem:
-                    resp = await self._client.chat.completions.create(
-                        model=model,
-                        temperature=temperature,
-                        messages=messages,
-                        response_format={"type": "json_object"},
-                    )
+                kwargs: dict[str, Any] = {
+                    "model": model,
+                    "messages": messages,
+                    "response_format": {"type": "json_object"},
+                }
+                # GPT-5.6 reasoning models reject non-default temperature; vary via prompt seed instead.
+                if str(model).startswith("gpt-5"):
+                    kwargs["reasoning_effort"] = config.MODEL_REASONING_EFFORT
+                else:
+                    kwargs["temperature"] = temperature
+                try:
+                    async with self._sem:
+                        resp = await self._client.chat.completions.create(**kwargs)
+                except TypeError:
+                    effort = kwargs.pop("reasoning_effort", None)
+                    if effort:
+                        kwargs["extra_body"] = {"reasoning_effort": effort}
+                    async with self._sem:
+                        resp = await self._client.chat.completions.create(**kwargs)
                 usage = resp.usage
                 prompt_toks = int(getattr(usage, "prompt_tokens", 0) or 0)
                 completion_toks = int(getattr(usage, "completion_tokens", 0) or 0)

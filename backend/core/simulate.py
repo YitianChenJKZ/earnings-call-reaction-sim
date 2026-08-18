@@ -118,8 +118,16 @@ async def _one_seed(
     client: LLMClient,
     budget: RunBudget,
 ) -> list[SimulatedQuestion]:
+    seeded = list(messages)
+    if messages:
+        last = dict(messages[-1])
+        last["content"] = (
+            f"{last.get('content', '')}\n\nVariation {seed + 1}: rephrase; "
+            "do not copy wording from another sample."
+        )
+        seeded = list(messages[:-1]) + [last]
     raw = await client.chat_json(
-        messages,
+        seeded,
         model=config.MODEL_SIM,
         temperature=0.8,
         budget=budget,

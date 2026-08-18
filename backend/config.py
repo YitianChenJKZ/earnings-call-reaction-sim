@@ -19,14 +19,16 @@ DB_PATH = DATA_DIR / "rehearsal.db"
 
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
 
-# DECISION: gpt-4o-mini for sim + ingest to keep demo spend predictable.
-# Swap via env without touching call sites.
-MODEL_SIM = os.getenv("MODEL_SIM", "gpt-4o-mini")
-MODEL_INGEST = os.getenv("MODEL_INGEST", "gpt-4o-mini")
+# DECISION: gpt-5.6-terra is the sim + ingest model (OpenAI's balanced GPT-5.6 tier).
+# Knowledge cutoff is 2026-02-16 per the model card. Swap via env without touching call sites.
+MODEL_SIM = os.getenv("MODEL_SIM", "gpt-5.6-terra")
+MODEL_INGEST = os.getenv("MODEL_INGEST", "gpt-5.6-terra")
 MODEL_EMBED = "text-embedding-3-small"
+# DECISION: low effort keeps per-run cost inside the 60k token ceiling with 8 analysts × 3 seeds.
+MODEL_REASONING_EFFORT = os.getenv("MODEL_REASONING_EFFORT", "low")
 
 # Training-data cutoff for the configured sim model. Eval refuses older calls.
-MODEL_CUTOFF_DATE = date.fromisoformat(os.getenv("MODEL_CUTOFF_DATE", "2023-10-01"))
+MODEL_CUTOFF_DATE = date.fromisoformat(os.getenv("MODEL_CUTOFF_DATE", "2026-02-16"))
 
 GLOBAL_MONTHLY_TOKEN_BUDGET = int(os.getenv("GLOBAL_MONTHLY_TOKEN_BUDGET", "2000000"))
 INVITE_SIGNING_SECRET = os.getenv("INVITE_SIGNING_SECRET", "change-me-in-production")

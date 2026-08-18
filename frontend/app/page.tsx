@@ -6,11 +6,11 @@ export const dynamic = "force-dynamic";
 async function loadTickers(): Promise<{ tickers: TickerInfo[]; cutoff: string }> {
   try {
     const r = await fetch(`${BACKEND_URL}/api/tickers`, { cache: "no-store" });
-    if (!r.ok) return { tickers: [], cutoff: "2023-10-01" };
+    if (!r.ok) return { tickers: [], cutoff: "2026-02-16" };
     const data = await r.json();
-    return { tickers: data.tickers || [], cutoff: data.model_cutoff || "2023-10-01" };
+    return { tickers: data.tickers || [], cutoff: data.model_cutoff || "2026-02-16" };
   } catch {
-    return { tickers: [], cutoff: "2023-10-01" };
+    return { tickers: [], cutoff: "2026-02-16" };
   }
 }
 

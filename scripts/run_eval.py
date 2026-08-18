@@ -52,8 +52,8 @@ def main() -> None:
     p.add_argument("--no-baselines", action="store_true")
     p.add_argument(
         "--min-date",
-        default="2026-01-01",
-        help="Only eval calls on/after this date (post-persona history).",
+        default="2026-02-17",
+        help="Only eval calls on/after this date (must be after MODEL_CUTOFF_DATE).",
     )
     args = p.parse_args()
     min_date = date.fromisoformat(args.min_date) if args.min_date else None

@@ -11,7 +11,7 @@ import config
 @pytest.fixture(autouse=True)
 def _isolate_db(tmp_path, monkeypatch):
     db_path = tmp_path / "test.db"
-    monkeypatch.setattr(config, "DB_PATH", db_path)
+    monkeypatch.setattr(config, "FIXTURE_MODE", True)
 
     import db as dbmod
 

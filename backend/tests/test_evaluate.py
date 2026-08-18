@@ -15,9 +15,13 @@ def test_leakage_guard_raises_on_or_before_cutoff():
         assert_no_leakage(date(2022, 1, 1), cutoff=cutoff)
 
 
-def test_leakage_guard_allows_post_cutoff():
-    assert assert_no_leakage(date(2025, 7, 30), cutoff=date(2023, 10, 1)) is None
-    assert assert_no_leakage(date(2026, 7, 29), cutoff=config.MODEL_CUTOFF_DATE) is None
+def test_terra_cutoff_refuses_pre_cutoff_acme_call():
+    cutoff = date(2026, 2, 16)
+    with pytest.raises(LeakageError):
+        assert_no_leakage(date(2026, 1, 28), cutoff=cutoff)
+    with pytest.raises(LeakageError):
+        assert_no_leakage(date(2026, 2, 16), cutoff=cutoff)
+    assert assert_no_leakage(date(2026, 4, 29), cutoff=cutoff) is None
 
 
 def test_asker_match_last_name():

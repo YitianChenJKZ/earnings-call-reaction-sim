@@ -2,7 +2,7 @@
   "ticker": "ACME",
   "call_date": "2026-04-29",
   "quarter": "Q1 2026",
-  "model_cutoff": "2023-10-01",
+  "model_cutoff": "2026-02-16",
   "method": "fixture-lexical-embeddings",
   "persona": {
     "threshold": 0.8,
@@ -72,7 +72,7 @@
       "firm": "Bank of America",
       "slug": "bank-of-america-okonkwo",
       "text": "Can you quantify the pricing impact on surcharge vs. eat versus what was in the prepared remarks?",
-      "tone": "neutral",
+      "tone": "pressing",
       "confidence": 1.0
     },
     {
@@ -80,7 +80,7 @@
       "firm": "Bank of America",
       "slug": "bank-of-america-okonkwo",
       "text": "Given the china print, if a 301 expansion hits before Ohio is qualified, do you surcharge or eat it?",
-      "tone": "skeptical",
+      "tone": "neutral",
       "confidence": 1.0
     },
     {
@@ -88,7 +88,7 @@
       "firm": "Bank of America",
       "slug": "bank-of-america-okonkwo",
       "text": "What is your residual China exposure if a tariff list expansion hits finished cells?",
-      "tone": "positive",
+      "tone": "skeptical",
       "confidence": 1.0
     },
     {
@@ -96,7 +96,7 @@
       "firm": "Barclays",
       "slug": "barclays-rossi",
       "text": "Can you quantify the pricing impact on installed-base conversion versus what was in the prepared remarks?",
-      "tone": "pressing",
+      "tone": "skeptical",
       "confidence": 1.0
     },
     {
@@ -104,7 +104,7 @@
       "firm": "Barclays",
       "slug": "barclays-rossi",
       "text": "Given the china print, are you sandbagging ARR now that $86 million is inside the guide?",
-      "tone": "neutral",
+      "tone": "positive",
       "confidence": 1.0
     },
     {
@@ -112,22 +112,6 @@
       "firm": "Barclays",
       "slug": "barclays-rossi",
       "text": "How much of ARR is actually recurring versus first-year license, and what is net retention?",
-      "tone": "skeptical",
-      "confidence": 1.0
-    },
-    {
-      "asker": "James Whitfield",
-      "firm": "Citi",
-      "slug": "citi-whitfield",
-      "text": "Are you over-ordering into inventory to protect Q4?",
-      "tone": "skeptical",
-      "confidence": 1.0
-    },
-    {
-      "asker": "James Whitfield",
-      "firm": "Citi",
-      "slug": "citi-whitfield",
-      "text": "Can you quantify the pricing impact on hyperscaler backlog concentration versus what was in the prepared remarks?",
       "tone": "pressing",
       "confidence": 1.0
     },
@@ -135,8 +119,24 @@
       "asker": "James Whitfield",
       "firm": "Citi",
       "slug": "citi-whitfield",
-      "text": "Given the china print, are you now under-inventoried for a logistics surge?",
+      "text": "Are you over-ordering into inventory to protect Q4?",
       "tone": "neutral",
+      "confidence": 1.0
+    },
+    {
+      "asker": "James Whitfield",
+      "firm": "Citi",
+      "slug": "citi-whitfield",
+      "text": "Can you quantify the pricing impact on hyperscaler backlog concentration versus what was in the prepared remarks?",
+      "tone": "positive",
+      "confidence": 1.0
+    },
+    {
+      "asker": "James Whitfield",
+      "firm": "Citi",
+      "slug": "citi-whitfield",
+      "text": "Given the china print, are you now under-inventoried for a logistics surge?",
+      "tone": "pressing",
       "confidence": 1.0
     },
     {
@@ -192,7 +192,7 @@
       "firm": "Morgan Stanley",
       "slug": "morgan-stanley-webb",
       "text": "Can you quantify the pricing impact on second-order slippage versus what was in the prepared remarks?",
-      "tone": "pressing",
+      "tone": "neutral",
       "confidence": 1.0
     },
     {
@@ -200,7 +200,7 @@
       "firm": "Morgan Stanley",
       "slug": "morgan-stanley-webb",
       "text": "Given the china print, why isn't the Q3-to-Q4 slip a cut to the revenue guide?",
-      "tone": "neutral",
+      "tone": "skeptical",
       "confidence": 1.0
     },
     {
@@ -208,7 +208,7 @@
       "firm": "Morgan Stanley",
       "slug": "morgan-stanley-webb",
       "text": "The $18 million hyperscaler order \u2014 is that a one-off cell or the start of a framework?",
-      "tone": "skeptical",
+      "tone": "positive",
       "confidence": 1.0
     },
     {
@@ -216,7 +216,7 @@
       "firm": "UBS",
       "slug": "ubs-lin",
       "text": "Can you quantify the pricing impact on competitive price gaps versus what was in the prepared remarks?",
-      "tone": "positive",
+      "tone": "skeptical",
       "confidence": 1.0
     },
     {
@@ -224,7 +224,7 @@
       "firm": "UBS",
       "slug": "ubs-lin",
       "text": "Given the china print, what is the mid-cycle growth rate once logistics is a vertical rather than a surprise?",
-      "tone": "pressing",
+      "tone": "positive",
       "confidence": 1.0
     },
     {
@@ -232,22 +232,6 @@
       "firm": "UBS",
       "slug": "ubs-lin",
       "text": "What ARR scale do you think the market needs to underwrite a software multiple?",
-      "tone": "neutral",
-      "confidence": 1.0
-    },
-    {
-      "asker": "Thomas Brennan",
-      "firm": "Wells Fargo",
-      "slug": "wells-fargo-brennan",
-      "text": "Can you quantify the pricing impact on auto services book durability versus what was in the prepared remarks?",
-      "tone": "positive",
-      "confidence": 1.0
-    },
-    {
-      "asker": "Thomas Brennan",
-      "firm": "Wells Fargo",
-      "slug": "wells-fargo-brennan",
-      "text": "Given the china print, will 2H margin absorb a dual-running US/Suzhou footprint?",
       "tone": "pressing",
       "confidence": 1.0
     },
@@ -255,8 +239,24 @@
       "asker": "Thomas Brennan",
       "firm": "Wells Fargo",
       "slug": "wells-fargo-brennan",
+      "text": "Can you quantify the pricing impact on auto services book durability versus what was in the prepared remarks?",
+      "tone": "skeptical",
+      "confidence": 1.0
+    },
+    {
+      "asker": "Thomas Brennan",
+      "firm": "Wells Fargo",
+      "slug": "wells-fargo-brennan",
+      "text": "Given the china print, will 2H margin absorb a dual-running US/Suzhou footprint?",
+      "tone": "positive",
+      "confidence": 1.0
+    },
+    {
+      "asker": "Thomas Brennan",
+      "firm": "Wells Fargo",
+      "slug": "wells-fargo-brennan",
       "text": "What utilization do you need to hold the margin floor?",
-      "tone": "neutral",
+      "tone": "pressing",
       "confidence": 1.0
     }
   ],
@@ -326,7 +326,7 @@
         "What is your residual China exposure if a tariff list expansion hits finished cells?",
         "If a 301 expansion hits before Ohio is qualified, do you surcharge or eat it?"
       ],
-      "last_seen": "2026-07-29",
+      "last_seen": "2026-10-28",
       "slug": "bank-of-america-okonkwo",
       "ticker": "ACME"
     },
@@ -344,7 +344,7 @@
         "How much of ARR is actually recurring versus first-year license, and what is net retention?",
         "Are you sandbagging ARR now that $86 million is inside the guide?"
       ],
-      "last_seen": "2026-07-29",
+      "last_seen": "2026-10-28",
       "slug": "barclays-rossi",
       "ticker": "ACME"
     },
@@ -362,7 +362,7 @@
         "Are you over-ordering into inventory to protect Q4?",
         "Are you now under-inventoried for a logistics surge?"
       ],
-      "last_seen": "2026-07-29",
+      "last_seen": "2026-10-28",
       "slug": "citi-whitfield",
       "ticker": "ACME"
     },
@@ -380,7 +380,7 @@
         "The 180 bps of margin compression \u2014 how much is Suzhou under-absorption versus mix versus price, and when does Suzhou absorb again?",
         "Global ASP up 1.4% while China price was down 80 bps \u2014 can you bridge how much of the ASP is software mix versus US price?"
       ],
-      "last_seen": "2026-07-29",
+      "last_seen": "2026-10-28",
       "slug": "goldman-sachs-chen",
       "ticker": "ACME"
     },
@@ -398,7 +398,7 @@
         "Why not pull forward capacity, and how are you thinking about buybacks versus that optionality?",
         "How do we reconcile Ohio-first with buying stock in the same quarter?"
       ],
-      "last_seen": "2026-07-29",
+      "last_seen": "2026-10-28",
       "slug": "jpmorgan-nair",
       "ticker": "ACME"
     },
@@ -416,7 +416,7 @@
         "The $18 million hyperscaler order \u2014 is that a one-off cell or the start of a framework?",
         "Why isn't the Q3-to-Q4 slip a cut to the revenue guide?"
       ],
-      "last_seen": "2026-07-29",
+      "last_seen": "2026-10-28",
       "slug": "morgan-stanley-webb",
       "ticker": "ACME"
     },
@@ -434,7 +434,7 @@
         "What ARR scale do you think the market needs to underwrite a software multiple?",
         "What is the mid-cycle growth rate once logistics is a vertical rather than a surprise?"
       ],
-      "last_seen": "2026-07-29",
+      "last_seen": "2026-10-28",
       "slug": "ubs-lin",
       "ticker": "ACME"
     },
@@ -452,7 +452,7 @@
         "What utilization do you need to hold the margin floor?",
         "Will 2H margin absorb a dual-running US/Suzhou footprint?"
       ],
-      "last_seen": "2026-07-29",
+      "last_seen": "2026-10-28",
       "slug": "wells-fargo-brennan",
       "ticker": "ACME"
     }

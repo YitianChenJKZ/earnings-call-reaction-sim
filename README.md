@@ -10,7 +10,7 @@ Fictional bundled ticker: **ACME** (Acme Automation). Analyst names are stock ch
 
 - Frontend: Next.js 14 (App Router), TypeScript, Tailwind — no component library
 - Backend: Python 3.11+ / FastAPI / Pydantic v2 / SQLAlchemy + SQLite
-- LLM: OpenAI, server-side only. Model names in `backend/config.py`
+- LLM: OpenAI `gpt-5.6-terra` (cutoff 2026-02-16), server-side only. Model names in `backend/config.py`
 - Embeddings: `text-embedding-3-small` (eval matching)
 - Eval notebooks in `/notebooks` import `core/`, they do not reimplement scoring
 
@@ -48,7 +48,7 @@ Never put the key in `NEXT_PUBLIC_*`. The frontend `.env.local` is `BACKEND_URL`
 
 ## Eval methodology (honest)
 
-1. **Leakage guard (hard):** `MODEL_CUTOFF_DATE` (default `2023-10-01` for `gpt-4o-mini`). `core/evaluate.py` raises if `call_date <= cutoff`. The UI will not score a pre-cutoff call.
+1. **Leakage guard (hard):** `MODEL_CUTOFF_DATE` (default `2026-02-16` for `gpt-5.6-terra`). `core/evaluate.py` raises if `call_date <= cutoff`. The UI will not score a pre-cutoff call. ACME Q4 2025 (2026-01-28) is in the persona history and is refused for eval.
 2. Protocol: feed **only** prepared remarks; compare against real `qa[]`.
 3. Metrics at cosine **0.80** (sweep 0.75–0.85 is reported, never selected after the fact):
    - **Coverage:** % of real questions matched by ≥1 simulated question

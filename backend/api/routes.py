@@ -16,7 +16,7 @@ from sqlalchemy import func, select
 
 import config
 from core import storage
-from core.evaluate import LeakageError, evaluate_transcript
+from core.evaluate import LeakageError, assert_no_leakage, evaluate_transcript
 from core.llm import QuotaExceeded, RunBudget, get_llm
 from core.schemas import PersonaCard, RunCreate
 from core.simulate import simulate
@@ -401,6 +401,19 @@ async def stream_run(run_id: str, request: Request) -> EventSourceResponse:
 async def get_eval(
     ticker: str, call_date: str, baselines: bool = True, fresh: bool = False
 ) -> dict[str, Any]:
+    from datetime import date as date_cls
+
+    try:
+        day = date_cls.fromisoformat(call_date)
+        assert_no_leakage(day)
+    except LeakageError as exc:
+        raise HTTPException(
+            status_code=400,
+            detail={"code": "eval_leakage", "error": "Eval leakage", "detail": str(exc)},
+        ) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="call_date must be YYYY-MM-DD") from exc
+
     cache_path = config.DATA_DIR / "eval" / ticker.upper() / f"{call_date}.json"
     if not fresh and cache_path.exists():
         return json.loads(cache_path.read_text(encoding="utf-8"))

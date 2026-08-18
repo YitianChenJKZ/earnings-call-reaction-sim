@@ -212,12 +212,46 @@ def qa_q2_26() -> list[QATurn]:
     ]
 
 
+def qa_q3_26() -> list[QATurn]:
+    return [
+        turn("Sarah Chen", "Ohio is now shipping. How much of the 70 bps sequential margin is US absorption versus logistics mix, and what is the 4Q exit if mix cools?",
+             "About 40 bps Ohio absorption, 30 mix. If mix cools we still exit in the high 16s. We will not guide 17.5 on a three-quarter mix run."),
+        turn("Marcus Webb", "Hyperscaler three converted. Is the European design-in now a 2027 number, and how much of the raise is that conversion versus core discrete?",
+             "Most of the raise is hyperscaler three plus Ohio throughput. The European design-in is still 2027. Core discrete is mid-single digit."),
+        turn("Priya Nair", "Buyback $71 million year-to-date against $130 million capex. What is the 2027 capital frame now that Ohio is online — is the insurance capex done?",
+             "Ohio is in the run-rate. 2027 capex drops toward $90–$100 million unless we add a second US line. Buyback remains opportunistic, not a formula."),
+        turn("David Okonkwo", "Finished cells still off the 301 list, Ohio now producing. If the list expands tomorrow, what share of US-destined volume can Ohio cover in 2027 versus still being imported?",
+             "Ohio covers roughly 40% of US-destined cells in 2027 at current bookings. The rest still moves from Suzhou. A list expansion is a surcharge on the uncovered 60%."),
+        turn("Elena Rossi", "ARR $101 million, ahead of the old $92–$98 million guide. Is attach saturating at 56%, and what is installed-base conversion now that you have three hyperscalers live?",
+             "New-cell attach 56%. Installed-base conversion is 11% trailing. Hyperscalers attach higher; the installed discrete base is slower. We will not print 60% attach as a target."),
+        turn("James Whitfield", "Inventory days 74 with Ohio filling. Are you double-stocking the dual footprint, and what are servo lead times now that three hyperscalers are pulling?",
+             "Some dual-footprint buffer, maybe 4 days. Servo lead times 14–18 weeks. We are not going to 60 days to chase a fourth conversion we have not won."),
+        turn("Mei Lin", "You finally printed $100 million ARR. Does that re-rate the stock in your internal model, or is mid-cycle still high-single-digit growth with a hardware multiple?",
+             "Internally we still underwrite high-single, low-double digit. $100 million ARR with 120% retention is the software conversation. We have the ARR; retention is 119%. Close, not done."),
+        turn("Thomas Brennan", "Ohio utilization versus Suzhou — can Suzhou shrink in 2027, and what does the dual-running cost look like as a 2027 margin headwind?",
+             "Suzhou does not shrink in 2027; China units are still growing. Dual-running is a 20 bps 2027 headwind, not 30. Field hiring for hyperscaler three is the bigger 4Q cost."),
+    ]
+
+
+R_Q3_26 = """Q3 revenue $548 million, up 25% year over year. Adjusted operating margin 17.1%. Book-to-bill 1.14. Backlog $810 million.
+
+Ohio shipped its first production cells in August. Utilization there is 41% and rising. That is why margin moved 30 basis points more than mix alone would have given us. Hyperscaler three — the European design-in we mentioned in Q2 — converted to a production PO in September, $38 million into 2027.
+
+Software ARR $101 million. Attach on new cells 56%. We are raising 2026 revenue to $2.14–$2.20 billion and adjusted op margin to 17.0%–17.4%. Full-year ARR $108–$114 million.
+
+I will say this once: 25% is still a mix-shift year. Discrete manufacturing grew 6%. Auto declined. China price is still promotional. The 301 list is unchanged. Ohio is the hedge that is now a factory, not a slide.
+
+Robert: cash conversion 91% as Ohio tools hit. Buyback $49 million in the quarter, $71 million year-to-date. Remaining authorization $79 million.
+"""
+
+
 CALLS = [
     ("2025-07-30", "Q2 2025", R_Q2_25, qa_q2_25),
     ("2025-10-29", "Q3 2025", R_Q3_25, qa_q3_25),
     ("2026-01-28", "Q4 2025", R_Q4_25, qa_q4_25),
     ("2026-04-29", "Q1 2026", R_Q1_26, qa_q1_26),
     ("2026-07-29", "Q2 2026", R_Q2_26, qa_q2_26),
+    ("2026-10-28", "Q3 2026", R_Q3_26, qa_q3_26),
 ]
 
 
@@ -232,7 +266,7 @@ PERSONAS = [
             "The 180 bps of margin compression — how much is Suzhou under-absorption versus mix versus price, and when does Suzhou absorb again?",
             "Global ASP up 1.4% while China price was down 80 bps — can you bridge how much of the ASP is software mix versus US price?",
         ],
-        last_seen=date(2026, 7, 29),
+        last_seen=date(2026, 10, 28),
     ),
     PersonaCard(
         name="Marcus Webb",
@@ -244,7 +278,7 @@ PERSONAS = [
             "The $18 million hyperscaler order — is that a one-off cell or the start of a framework?",
             "Why isn't the Q3-to-Q4 slip a cut to the revenue guide?",
         ],
-        last_seen=date(2026, 7, 29),
+        last_seen=date(2026, 10, 28),
     ),
     PersonaCard(
         name="Priya Nair",
@@ -256,7 +290,7 @@ PERSONAS = [
             "Why not pull forward capacity, and how are you thinking about buybacks versus that optionality?",
             "How do we reconcile Ohio-first with buying stock in the same quarter?",
         ],
-        last_seen=date(2026, 7, 29),
+        last_seen=date(2026, 10, 28),
     ),
     PersonaCard(
         name="David Okonkwo",
@@ -268,7 +302,7 @@ PERSONAS = [
             "What is your residual China exposure if a tariff list expansion hits finished cells?",
             "If a 301 expansion hits before Ohio is qualified, do you surcharge or eat it?",
         ],
-        last_seen=date(2026, 7, 29),
+        last_seen=date(2026, 10, 28),
     ),
     PersonaCard(
         name="Elena Rossi",
@@ -280,7 +314,7 @@ PERSONAS = [
             "How much of ARR is actually recurring versus first-year license, and what is net retention?",
             "Are you sandbagging ARR now that $86 million is inside the guide?",
         ],
-        last_seen=date(2026, 7, 29),
+        last_seen=date(2026, 10, 28),
     ),
     PersonaCard(
         name="James Whitfield",
@@ -292,7 +326,7 @@ PERSONAS = [
             "Are you over-ordering into inventory to protect Q4?",
             "Are you now under-inventoried for a logistics surge?",
         ],
-        last_seen=date(2026, 7, 29),
+        last_seen=date(2026, 10, 28),
     ),
     PersonaCard(
         name="Mei Lin",
@@ -304,7 +338,7 @@ PERSONAS = [
             "What ARR scale do you think the market needs to underwrite a software multiple?",
             "What is the mid-cycle growth rate once logistics is a vertical rather than a surprise?",
         ],
-        last_seen=date(2026, 7, 29),
+        last_seen=date(2026, 10, 28),
     ),
     PersonaCard(
         name="Thomas Brennan",
@@ -316,7 +350,7 @@ PERSONAS = [
             "What utilization do you need to hold the margin floor?",
             "Will 2H margin absorb a dual-running US/Suzhou footprint?",
         ],
-        last_seen=date(2026, 7, 29),
+        last_seen=date(2026, 10, 28),
     ),
 ]
 

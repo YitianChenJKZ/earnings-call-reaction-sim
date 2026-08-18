@@ -103,3 +103,9 @@ def test_eval_leakage_http(client, tmp_path, monkeypatch):
     r = client.get("/api/eval/ACME/2020-01-15")
     assert r.status_code == 400
     assert r.json()["detail"]["code"] == "eval_leakage"
+
+
+def test_eval_refuses_acme_q4_2025_under_terra_cutoff(client):
+    r = client.get("/api/eval/ACME/2026-01-28")
+    assert r.status_code == 400
+    assert r.json()["detail"]["code"] == "eval_leakage"

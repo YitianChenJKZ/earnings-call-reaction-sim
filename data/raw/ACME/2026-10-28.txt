@@ -1,0 +1,66 @@
+Acme Automation (ACME) Q3 2026 Earnings Call
+2026-10-28
+
+Operator: Welcome to Acme Automation's earnings conference call.
+
+Prepared Remarks
+
+Q3 revenue $548 million, up 25% year over year. Adjusted operating margin 17.1%. Book-to-bill 1.14. Backlog $810 million.
+
+Ohio shipped its first production cells in August. Utilization there is 41% and rising. That is why margin moved 30 basis points more than mix alone would have given us. Hyperscaler three — the European design-in we mentioned in Q2 — converted to a production PO in September, $38 million into 2027.
+
+Software ARR $101 million. Attach on new cells 56%. We are raising 2026 revenue to $2.14–$2.20 billion and adjusted op margin to 17.0%–17.4%. Full-year ARR $108–$114 million.
+
+I will say this once: 25% is still a mix-shift year. Discrete manufacturing grew 6%. Auto declined. China price is still promotional. The 301 list is unchanged. Ohio is the hedge that is now a factory, not a slide.
+
+Robert: cash conversion 91% as Ohio tools hit. Buyback $49 million in the quarter, $71 million year-to-date. Remaining authorization $79 million.
+
+Question-and-Answer Session
+
+Q: Sarah Chen, Goldman Sachs
+Ohio is now shipping. How much of the 70 bps sequential margin is US absorption versus logistics mix, and what is the 4Q exit if mix cools?
+
+A: Jane Holt
+About 40 bps Ohio absorption, 30 mix. If mix cools we still exit in the high 16s. We will not guide 17.5 on a three-quarter mix run.
+
+Q: Marcus Webb, Morgan Stanley
+Hyperscaler three converted. Is the European design-in now a 2027 number, and how much of the raise is that conversion versus core discrete?
+
+A: Jane Holt
+Most of the raise is hyperscaler three plus Ohio throughput. The European design-in is still 2027. Core discrete is mid-single digit.
+
+Q: Priya Nair, JPMorgan
+Buyback $71 million year-to-date against $130 million capex. What is the 2027 capital frame now that Ohio is online — is the insurance capex done?
+
+A: Jane Holt
+Ohio is in the run-rate. 2027 capex drops toward $90–$100 million unless we add a second US line. Buyback remains opportunistic, not a formula.
+
+Q: David Okonkwo, Bank of America
+Finished cells still off the 301 list, Ohio now producing. If the list expands tomorrow, what share of US-destined volume can Ohio cover in 2027 versus still being imported?
+
+A: Jane Holt
+Ohio covers roughly 40% of US-destined cells in 2027 at current bookings. The rest still moves from Suzhou. A list expansion is a surcharge on the uncovered 60%.
+
+Q: Elena Rossi, Barclays
+ARR $101 million, ahead of the old $92–$98 million guide. Is attach saturating at 56%, and what is installed-base conversion now that you have three hyperscalers live?
+
+A: Jane Holt
+New-cell attach 56%. Installed-base conversion is 11% trailing. Hyperscalers attach higher; the installed discrete base is slower. We will not print 60% attach as a target.
+
+Q: James Whitfield, Citi
+Inventory days 74 with Ohio filling. Are you double-stocking the dual footprint, and what are servo lead times now that three hyperscalers are pulling?
+
+A: Jane Holt
+Some dual-footprint buffer, maybe 4 days. Servo lead times 14–18 weeks. We are not going to 60 days to chase a fourth conversion we have not won.
+
+Q: Mei Lin, UBS
+You finally printed $100 million ARR. Does that re-rate the stock in your internal model, or is mid-cycle still high-single-digit growth with a hardware multiple?
+
+A: Jane Holt
+Internally we still underwrite high-single, low-double digit. $100 million ARR with 120% retention is the software conversation. We have the ARR; retention is 119%. Close, not done.
+
+Q: Thomas Brennan, Wells Fargo
+Ohio utilization versus Suzhou — can Suzhou shrink in 2027, and what does the dual-running cost look like as a 2027 margin headwind?
+
+A: Jane Holt
+Suzhou does not shrink in 2027; China units are still growing. Dual-running is a 20 bps 2027 headwind, not 30. Field hiring for hyperscaler three is the bigger 4Q cost.
