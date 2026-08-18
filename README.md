@@ -1,1 +1,0 @@
-# earnings-call-reaction-sim
