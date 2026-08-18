@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0b0e11;
+  --fg: #edeae3;
+  --muted: #8b8e93;
+  --line: #1c2128;
+  --accent: #f5a623;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  min-height: 100vh;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+textarea,
+input,
+select,
+button {
+  font: inherit;
+}
+
+/* Hairline rules, not boxes */
+.rule {
+  height: 1px;
+  background: var(--line);
+}
+
+.accent-rule {
+  height: 1px;
+  background: var(--accent);
+}
+
+@keyframes tick {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.stream-in {
+  animation: tick 0.45s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stream-in {
+    animation: none;
+  }
+}

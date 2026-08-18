@@ -1,0 +1,18 @@
+{
+  "name": "Elena Rossi",
+  "firm": "Barclays",
+  "coverage_focus": "software attach, ARR quality, net retention",
+  "question_style": "Will not accept 'software' as a slogan; separates subscription from license.",
+  "recurring_concerns": [
+    "true recurring mix of ARR",
+    "attach saturation",
+    "installed-base conversion"
+  ],
+  "example_questions": [
+    "How much of ARR is actually recurring versus first-year license, and what is net retention?",
+    "Are you sandbagging ARR now that $86 million is inside the guide?"
+  ],
+  "last_seen": "2026-07-29",
+  "slug": "barclays-rossi",
+  "ticker": "ACME"
+}

@@ -1,0 +1,68 @@
+Acme Automation (ACME) Q2 2025 Earnings Call
+2025-07-30
+
+Operator: Welcome to Acme Automation's earnings conference call.
+
+Prepared Remarks
+
+Good afternoon. I'm Jane Holt, CEO of Acme Automation, joined by Robert Hale, our CFO.
+
+Q2 was a trough quarter, and we will not dress it up. Revenue was $412 million, down 6% year over year. Adjusted operating margin compressed 180 basis points to 14.2%, almost entirely mix and under-absorption at the Suzhou plant. We shipped the last of the channel inventory that built up in China through 2024; destocking is done. Book-to-bill was 1.04, the first print above 1 since Q3 2024.
+
+The more important number is the first production order from a US hyperscaler for our pallet-cell line, $18 million, shipping in Q4. It is not yet a run-rate business. It is a proof point that warehouse robotics can sit next to our core discrete-manufacturing franchise.
+
+Software and services were 17% of revenue. Attach on new cells held at 41%. We are not raising the 2025 attach target of 45%.
+
+Robert will walk the bridge. We are holding full-year revenue guidance of $1.72 to $1.78 billion and adjusted op margin of 15.5% to 16.0%. Capex stays at $95 million; we will not pre-build for a data-center cycle we have not won.
+
+Questions after Robert.
+
+Question-and-Answer Session
+
+Q: Sarah Chen, Goldman Sachs
+The 180 bps of margin compression — how much is Suzhou under-absorption versus mix versus price, and when does Suzhou absorb again?
+
+A: Jane Holt
+About 110 bps absorption, 50 mix, 20 price. Suzhou needs another 8–10 points of utilization, which we expect by Q4 if China destock is truly done.
+
+Q: Marcus Webb, Morgan Stanley
+The $18 million hyperscaler order — is that a one-off cell or the start of a framework, and how should we think about 2026 contribution if they don't repeat?
+
+A: Jane Holt
+It is a production order, not a framework. If they don't repeat, 2026 logistics is still a small number. We are not putting a run-rate in the guide.
+
+Q: Priya Nair, JPMorgan
+You held capex at $95 million. With a hyperscaler proof point, why not pull forward capacity, and how are you thinking about buybacks versus that optionality?
+
+A: Jane Holt
+We will not pre-build. FCF goes to the balance sheet this year. Buybacks wait until we are through the destock hangover.
+
+Q: David Okonkwo, Bank of America
+How much of the China destock was real end-demand versus channel, and what is your residual China exposure if a tariff list expansion hits finished cells?
+
+A: Jane Holt
+Channel is flushed. China is 22% of revenue. Finished cells are not on 301 today. If they go on, we have no US assembly qualified — that is a 2026 problem, not a 2025 one.
+
+Q: Elena Rossi, Barclays
+Attach held at 41% and you didn't raise the 45% target. What is blocking attach — sales compensation, product gaps, or customer willingness?
+
+A: Jane Holt
+Compensation and a reporting module customers still don't love. Product gap more than willingness. We ship the module in Q4.
+
+Q: James Whitfield, Citi
+Book-to-bill 1.04 — how much of that bookings print is the hyperscaler versus core restock, and where are inventory days going in the second half?
+
+A: Jane Holt
+Hyperscaler is most of the incremental bookings. Inventory days should grind from 94 toward 85 by year-end if destock holds.
+
+Q: Mei Lin, UBS
+If logistics stays a proof point and auto stays weak, why shouldn't the multiple compress from here given the margin trough?
+
+A: Jane Holt
+Because ARR is compounding and destock is over. We don't manage the multiple. We manage attach and absorption.
+
+Q: Thomas Brennan, Wells Fargo
+Utilization at Suzhou and the US plants — what utilization do you need to hold the 15.5% margin floor, and is overtime still in the model?
+
+A: Jane Holt
+Mid-70s utilization holds the floor. Overtime is out of the model as of June. US plants are already there; Suzhou is not.

@@ -1,0 +1,18 @@
+{
+  "name": "Mei Lin",
+  "firm": "UBS",
+  "coverage_focus": "mid-cycle growth, multiple, what scale of ARR re-rates the stock",
+  "question_style": "Valuation-aware; asks management to underwrite a mid-cycle number.",
+  "recurring_concerns": [
+    "do not annualize mix-shift years",
+    "ARR scale for a software multiple",
+    "competitive price gaps"
+  ],
+  "example_questions": [
+    "What ARR scale do you think the market needs to underwrite a software multiple?",
+    "What is the mid-cycle growth rate once logistics is a vertical rather than a surprise?"
+  ],
+  "last_seen": "2026-07-29",
+  "slug": "ubs-lin",
+  "ticker": "ACME"
+}

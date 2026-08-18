@@ -1,0 +1,66 @@
+Acme Automation (ACME) Q3 2025 Earnings Call
+2025-10-29
+
+Operator: Welcome to Acme Automation's earnings conference call.
+
+Prepared Remarks
+
+Thank you for joining Acme's third quarter call.
+
+Revenue was $438 million, up 3% year over year and ahead of the high end of the range we gave in August. Operating margin recovered 70 basis points sequentially to 14.9%. China sequential growth turned positive for the first time in five quarters. The hyperscaler pallet-cell order is on track; a second hyperscaler is in paid pilot.
+
+Software attach on new cells was 46%, beating the 45% full-year target a quarter early. Recurring software ARR is $71 million, up 28% year over year. That is the number I want you to remember. Hardware still pays the bills; software is what changes the multiple.
+
+We are raising the low end of revenue guidance to $1.74 billion and lifting adjusted op margin to 15.8%–16.2%. We are not raising the high end. Lead times on servo drives remain stretched, and we will not bake a second hyperscaler conversion into the year.
+
+Tariff commentary: the 301 list still does not cover our finished cells. About 12% of COGS is China-origin components that would be in scope if the list expands. We have dual-sourced 60% of that bill of materials; the rest lands in 1H26.
+
+Question-and-Answer Session
+
+Q: Sarah Chen, Goldman Sachs
+You beat on margin by 70 bps sequential. How much of that is Suzhou absorption versus mix from software, and is 16% still the right exit rate?
+
+A: Jane Holt
+Split is roughly 40 absorption, 30 mix. Exit rate into the low 16s is reasonable if attach holds. Not promising it.
+
+Q: Marcus Webb, Morgan Stanley
+Second hyperscaler in paid pilot — what is the conversion hurdle, and if it converts in Q1, how much of 2026 revenue is it?
+
+A: Jane Holt
+Hurdle is their warehouse software stack, not our cell. If it converts, think tens of millions, not hundreds. We did not put it in the 2025 raise.
+
+Q: Priya Nair, JPMorgan
+You raised the low end but not the high end. What would have to be true to raise the high end — is it servo lead times or conversion risk?
+
+A: Jane Holt
+Servo lead times first. Conversion second. We will not raise a high end we cannot source.
+
+Q: David Okonkwo, Bank of America
+12% of COGS in-scope if 301 expands — you dual-sourced 60%. What does the residual 40% do to margin if tariffs hit tomorrow, and is Mexico a real alternative?
+
+A: Jane Holt
+Unmitigated it is 80 to 100 bps. Mexico is a packing option, not a cell line. Ohio is the real alternative and it is not built.
+
+Q: Elena Rossi, Barclays
+ARR $71 million, up 28%, attach 46%. How much of ARR is actually recurring versus first-year license, and what is net retention?
+
+A: Jane Holt
+About 80% is true subscription. Net retention 118%. First-year licenses are shrinking as a mix of ARR.
+
+Q: James Whitfield, Citi
+Lead times on servo drives — how many weeks, and are you over-ordering into inventory to protect Q4?
+
+A: Jane Holt
+18 to 22 weeks. We are not over-ordering. That is why the high end didn't move.
+
+Q: Mei Lin, UBS
+Software is 'what changes the multiple' — at 17–20% of revenue, what ARR scale do you think the market needs to underwrite a software multiple on the whole company?
+
+A: Jane Holt
+I don't know the market's number. Internally we care about $100 million ARR with 120% retention. We are not there.
+
+Q: Thomas Brennan, Wells Fargo
+Services mix and field utilization — are you hiring technicians ahead of the hyperscaler installs, and what does that do to 4Q margin?
+
+A: Jane Holt
+We hired 30 field techs. It costs about 20 bps in Q4. We will take that.

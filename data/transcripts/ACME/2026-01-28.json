@@ -1,0 +1,58 @@
+{
+  "ticker": "ACME",
+  "call_date": "2026-01-28",
+  "quarter": "Q4 2025",
+  "prepared_remarks": "I'll keep prepared remarks short; the letter is posted.\n\nQ4 revenue $481 million. Full-year $1.769 billion, at the top of the original range and inside the raised range. Full-year adjusted op margin 16.0% on the nose. Free cash flow $214 million.\n\nThe hyperscaler cell shipped. A second production award, $41 million over 2026, was signed in January — after the quarter close, so it is not in Q4 bookings. Book-to-bill for Q4 was 1.11. Backlog $620 million, 1.4 turns.\n\n2026 guidance: revenue $1.92 to $2.02 billion, adjusted op margin 16.4% to 17.0%. That guide assumes no new 301 coverage on finished cells, one hyperscaler ramping, the second starting in Q3, and China flattish. Mix helps: software ARR expected $92 to $98 million.\n\nWe are adding $20 million of capex versus the prior frame for a US cell-assembly line in Ohio, qualifying for 45X. That line is insurance against tariff expansion, not a demand signal.\n\nCompetitive note: we lost two automotive cell bids to a Japanese incumbent on price. We will not chase that work. Automotive is 18% of revenue and shrinking by design.",
+  "qa": [
+    {
+      "analyst_name": "Sarah Chen",
+      "firm": "Goldman Sachs",
+      "question": "You lost two auto bids on price. How much more auto revenue is at risk in 2026, and does walking away from that work actually help mix enough to hold the 16.4% margin low end?",
+      "mgmt_answer": "Auto is 18% going toward low-teens. Walking away helps mix 30–40 bps, which is inside the guide. We will not match the Japanese price."
+    },
+    {
+      "analyst_name": "Marcus Webb",
+      "firm": "Morgan Stanley",
+      "question": "The $41 million second award is post-quarter. Why should we treat 2026 logistics as a run-rate rather than two discrete POs, and what is implied hyperscaler revenue in the $1.92–$2.02 billion guide?",
+      "mgmt_answer": "Implied logistics is roughly $140–$170 million. It is still discrete POs. Run-rate language is yours, not ours."
+    },
+    {
+      "analyst_name": "Priya Nair",
+      "firm": "JPMorgan",
+      "question": "Ohio capex +$20 million and 45X — what is the payback if tariffs never expand, and why is this better than returning that cash via buyback given you just printed $214 million of FCF?",
+      "mgmt_answer": "If tariffs never expand, payback is long — five-plus years. It is insurance. Buybacks are not off the table in 2026; they are not in the January plan."
+    },
+    {
+      "analyst_name": "David Okonkwo",
+      "firm": "Bank of America",
+      "question": "Guidance assumes no new 301 coverage. What is the sensitivity if finished cells go on the list in Q2, and can Ohio be online fast enough to matter in 2026?",
+      "mgmt_answer": "Ohio does not save 2026. A 2026 list expansion is a margin and a delay problem. Sensitivity is 100–150 bps if we eat it, less if we surcharge."
+    },
+    {
+      "analyst_name": "Elena Rossi",
+      "firm": "Barclays",
+      "question": "ARR guide $92–$98 million. Attach has to keep rising from 46% — what is the 2026 attach assumption, and where does attach saturate?",
+      "mgmt_answer": "Attach assumption is ~50%. Saturation is probably high-50s on new cells. Installed-base conversion is slower."
+    },
+    {
+      "analyst_name": "James Whitfield",
+      "firm": "Citi",
+      "question": "Backlog $620 million, 1.4 turns. How much of that backlog is auto that you might still wish you didn't have, and what is cancellation risk?",
+      "mgmt_answer": "Auto is under 15% of backlog. Cancellation risk is low; these are production cells with deposits."
+    },
+    {
+      "analyst_name": "Mei Lin",
+      "firm": "UBS",
+      "question": "Op margin 16.4–17.0% with mix help. If hyperscaler two slips, do you still hold 16.4, or is that the first number to go?",
+      "mgmt_answer": "16.4 holds without hyperscaler two. The high end does not."
+    },
+    {
+      "analyst_name": "Thomas Brennan",
+      "firm": "Wells Fargo",
+      "question": "You said automotive shrinking by design. What happens to the services book attached to those auto lines — do you keep the annuity or does it walk with the hardware?",
+      "mgmt_answer": "Most of the auto services book stays. It is a high-retention annuity. Hardware going away does not zero the service."
+    }
+  ],
+  "source": "manual-paste",
+  "source_url": null
+}

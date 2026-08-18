@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: rehearsal-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: INVITE_SIGNING_SECRET
+        generateValue: true
+      - key: MODEL_SIM
+        value: gpt-4o-mini
+      - key: MODEL_INGEST
+        value: gpt-4o-mini
+      - key: MODEL_CUTOFF_DATE
+        value: "2023-10-01"
+      - key: GLOBAL_MONTHLY_TOKEN_BUDGET
+        value: "2000000"
+      - key: FIXTURE_MODE
+        value: "0"

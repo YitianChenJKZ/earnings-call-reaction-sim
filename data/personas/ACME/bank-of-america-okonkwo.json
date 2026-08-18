@@ -1,0 +1,18 @@
+{
+  "name": "David Okonkwo",
+  "firm": "Bank of America",
+  "coverage_focus": "China, 301 tariffs, dual-source and Ohio hedge",
+  "question_style": "Geopolitical and COGS-first; asks for residual unhedged percent.",
+  "recurring_concerns": [
+    "301 list expansion on finished cells",
+    "unhedged China-origin COGS",
+    "surcharge vs. eat"
+  ],
+  "example_questions": [
+    "What is your residual China exposure if a tariff list expansion hits finished cells?",
+    "If a 301 expansion hits before Ohio is qualified, do you surcharge or eat it?"
+  ],
+  "last_seen": "2026-07-29",
+  "slug": "bank-of-america-okonkwo",
+  "ticker": "ACME"
+}
