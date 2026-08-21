@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
+import { MockBanner } from "@/components/MockBanner";
 
 const serif = Instrument_Serif({
   subsets: ["latin"],
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
       <body className="font-sans bg-ink text-paper antialiased">
         <Header />
+        <MockBanner />
         <main className="mx-auto w-full max-w-6xl px-6 pb-24 pt-10">{children}</main>
       </body>
     </html>

@@ -17,7 +17,7 @@ async function loadTickers(): Promise<{ tickers: TickerInfo[]; cutoff: string }>
 export default async function HomePage() {
   const { tickers, cutoff } = await loadTickers();
   return (
-    <div>
+    <div data-testid="landing">
       <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">Public demo</p>
       <h1 className="mt-5 max-w-3xl font-serif text-4xl leading-[1.15] sm:text-6xl">
         Rehearse your earnings call against the analysts who&apos;ll actually be on it

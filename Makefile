@@ -1,4 +1,4 @@
-.PHONY: install dev dev-backend dev-frontend test test-backend test-frontend build eval lint smoke
+.PHONY: install dev dev-backend dev-frontend test test-backend test-frontend build eval lint smoke capture
 
 PYTHON := $(shell if [ -x .venv/bin/python ]; then echo .venv/bin/python; else echo python3; fi)
 export PYTHONPATH := backend
@@ -35,3 +35,6 @@ lint:
 
 smoke:
 	cd frontend && npx playwright test
+
+capture:
+	cd frontend && npm run capture

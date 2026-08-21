@@ -94,11 +94,15 @@ export function RunView({ runId, initial }: { runId: string; initial: RunResult 
   const live = !["completed", "partial", "failed"].includes(status);
 
   return (
-    <div>
+    <div data-testid="run-view">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+          <p
+            className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent"
+            data-testid="run-status"
+          >
             {initial.ticker} · {status}
+            {initial.fixture_mode ? " · mock" : ""}
           </p>
           <h1 className="mt-3 font-serif text-4xl italic">Predicted Q&amp;A</h1>
         </div>

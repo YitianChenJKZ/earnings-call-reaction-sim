@@ -16,7 +16,7 @@ export function AnalystCard({
   streaming?: boolean;
 }) {
   return (
-    <article className="border-t border-line py-6">
+    <article className="border-t border-line py-6" data-testid="analyst-card">
       <header className="flex flex-wrap items-baseline justify-between gap-3">
         <div>
           <h2 className="font-serif text-2xl italic leading-tight">{persona.name}</h2>

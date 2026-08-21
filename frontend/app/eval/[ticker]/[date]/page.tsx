@@ -46,7 +46,7 @@ export default async function EvalPage({
   const matchedSim = new Set(report.persona.matches.map((m) => m.simulated));
 
   return (
-    <div>
+    <div data-testid="eval-report">
       <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
         Eval mode · post-cutoff only · {report.model_cutoff} cutoff
       </p>

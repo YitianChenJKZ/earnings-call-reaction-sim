@@ -67,7 +67,7 @@ export function LandingForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-12">
+    <form onSubmit={onSubmit} className="mt-12" data-testid="landing-form">
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
         <label className="block">
           <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">Ticker</span>
@@ -76,6 +76,7 @@ export function LandingForm({
             value={ticker}
             onChange={(e) => setTicker(e.target.value)}
             aria-label="Ticker"
+            data-testid="ticker-select"
           >
             {tickers.map((t) => (
               <option key={t.ticker} value={t.ticker} className="bg-ink">
@@ -90,6 +91,7 @@ export function LandingForm({
         <button
           type="button"
           onClick={loadSample}
+          data-testid="use-sample"
           className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent hover:underline"
         >
           Use sample remarks
@@ -108,6 +110,7 @@ export function LandingForm({
           onChange={(e) => setRemarks(e.target.value)}
           placeholder="Paste the prepared remarks. We do not send this to the browser’s network besides our API."
           className="mt-3 w-full resize-y bg-transparent text-[15px] leading-7 text-paper outline-none placeholder:text-muted/60"
+          data-testid="remarks-input"
         />
       </label>
 
@@ -119,6 +122,7 @@ export function LandingForm({
         <button
           type="submit"
           disabled={busy || !remarks.trim()}
+          data-testid="run-simulation"
           className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink bg-accent px-5 py-3 disabled:opacity-40"
         >
           {busy ? "Starting…" : "Run simulation"}

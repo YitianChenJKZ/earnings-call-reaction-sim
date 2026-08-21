@@ -146,7 +146,11 @@ def tickers() -> dict[str, Any]:
                 "dates": dates,
             }
         )
-    return {"tickers": out, "model_cutoff": config.MODEL_CUTOFF_DATE.isoformat()}
+    return {
+        "tickers": out,
+        "model_cutoff": config.MODEL_CUTOFF_DATE.isoformat(),
+        "fixture_mode": config.FIXTURE_MODE,
+    }
 
 
 @router.get("/api/sample")
