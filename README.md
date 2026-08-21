@@ -89,7 +89,7 @@ The network-diffusion counterpart of the same brief→society→simulation workf
 
 ## Author
 
-Yitian Chen — Engineering, Trinity College Cambridge — built as a proof-of-work for an FDE application.
+Yitian Chen — Engineering, Trinity College Cambridge — built as a proof-of-work for an a growth engineer intern application.
 
 ## Stack and layout
 
