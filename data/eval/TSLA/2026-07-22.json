@@ -1,0 +1,691 @@
+{
+  "ticker": "TSLA",
+  "call_date": "2026-07-22",
+  "quarter": "Q2 2026",
+  "model_cutoff": "2026-02-16",
+  "method": "fixture-lexical-embeddings",
+  "threshold": 0.55,
+  "grounded": {
+    "threshold": 0.55,
+    "coverage": 0.0,
+    "precision": 0.0,
+    "attribution": 0.0,
+    "n_real": 1,
+    "n_simulated": 30,
+    "n_matched_real": 0,
+    "n_matched_sim": 0,
+    "n_attribution_hits": 0,
+    "matches": []
+  },
+  "ungrounded": {
+    "threshold": 0.55,
+    "coverage": 0.0,
+    "precision": 0.0,
+    "attribution": 0.0,
+    "n_real": 1,
+    "n_simulated": 30,
+    "n_matched_real": 0,
+    "n_matched_sim": 0,
+    "n_attribution_hits": 0,
+    "matches": []
+  },
+  "per_analyst": {},
+  "predicted": [
+    {
+      "asker": "Adam Jonas",
+      "firm": "Morgan Stanley",
+      "slug": "morgan-stanley-jonas",
+      "text": "On robotics / optimus, how durable is the capex print you just posted?",
+      "sentiment": 5.0
+    },
+    {
+      "asker": "Adam Jonas",
+      "firm": "Morgan Stanley",
+      "slug": "morgan-stanley-jonas",
+      "text": "What would cause you to miss the capex setup you laid out, particularly around robotics / optimus?",
+      "sentiment": 5.0
+    },
+    {
+      "asker": "Adam Jonas",
+      "firm": "Morgan Stanley",
+      "slug": "morgan-stanley-jonas",
+      "text": "Can you quantify the capex impact on robotics / optimus versus what was in the prepared remarks?",
+      "sentiment": 5.0
+    },
+    {
+      "asker": "Colin Rusch",
+      "firm": "Oppenheimer",
+      "slug": "oppenheimer-rusch",
+      "text": "On supply / manufacturing, how durable is the capex print you just posted?",
+      "sentiment": 5.0
+    },
+    {
+      "asker": "Colin Rusch",
+      "firm": "Oppenheimer",
+      "slug": "oppenheimer-rusch",
+      "text": "What would cause you to miss the capex setup you laid out, particularly around supply / manufacturing?",
+      "sentiment": 5.0
+    },
+    {
+      "asker": "Colin Rusch",
+      "firm": "Oppenheimer",
+      "slug": "oppenheimer-rusch",
+      "text": "Can you quantify the capex impact on supply / manufacturing versus what was in the prepared remarks?",
+      "sentiment": 5.0
+    },
+    {
+      "asker": "George Gianarikas",
+      "firm": "Canaccord",
+      "slug": "canaccord-gianarikas",
+      "text": "On FSD / autonomy, how durable is the capex print you just posted?",
+      "sentiment": 4.0
+    },
+    {
+      "asker": "George Gianarikas",
+      "firm": "Canaccord",
+      "slug": "canaccord-gianarikas",
+      "text": "What would cause you to miss the capex setup you laid out, particularly around FSD / autonomy?",
+      "sentiment": 4.0
+    },
+    {
+      "asker": "George Gianarikas",
+      "firm": "Canaccord",
+      "slug": "canaccord-gianarikas",
+      "text": "Can you quantify the capex impact on FSD / autonomy versus what was in the prepared remarks?",
+      "sentiment": 4.0
+    },
+    {
+      "asker": "Pierre Ferragu",
+      "firm": "New Street",
+      "slug": "new-street-ferragu",
+      "text": "On FSD / autonomy, how durable is the capex print you just posted?",
+      "sentiment": 4.0
+    },
+    {
+      "asker": "Pierre Ferragu",
+      "firm": "New Street",
+      "slug": "new-street-ferragu",
+      "text": "What would cause you to miss the capex setup you laid out, particularly around FSD / autonomy?",
+      "sentiment": 4.0
+    },
+    {
+      "asker": "Pierre Ferragu",
+      "firm": "New Street",
+      "slug": "new-street-ferragu",
+      "text": "Can you quantify the capex impact on FSD / autonomy versus what was in the prepared remarks?",
+      "sentiment": 4.0
+    },
+    {
+      "asker": "Alex Potter",
+      "firm": "Piper Sandler",
+      "slug": "piper-sandler-potter",
+      "text": "On FSD / autonomy, how durable is the capex print you just posted?",
+      "sentiment": 4.0
+    },
+    {
+      "asker": "Alex Potter",
+      "firm": "Piper Sandler",
+      "slug": "piper-sandler-potter",
+      "text": "What would cause you to miss the capex setup you laid out, particularly around FSD / autonomy?",
+      "sentiment": 4.0
+    },
+    {
+      "asker": "Alex Potter",
+      "firm": "Piper Sandler",
+      "slug": "piper-sandler-potter",
+      "text": "Can you quantify the capex impact on FSD / autonomy versus what was in the prepared remarks?",
+      "sentiment": 4.0
+    },
+    {
+      "asker": "Dan Levy",
+      "firm": "Barclays",
+      "slug": "barclays-levy",
+      "text": "On FSD / autonomy, how durable is the capex print you just posted?",
+      "sentiment": 4.0
+    },
+    {
+      "asker": "Dan Levy",
+      "firm": "Barclays",
+      "slug": "barclays-levy",
+      "text": "What would cause you to miss the capex setup you laid out, particularly around FSD / autonomy?",
+      "sentiment": 4.0
+    },
+    {
+      "asker": "Dan Levy",
+      "firm": "Barclays",
+      "slug": "barclays-levy",
+      "text": "Can you quantify the capex impact on FSD / autonomy versus what was in the prepared remarks?",
+      "sentiment": 4.0
+    },
+    {
+      "asker": "Emmanuel Rosner",
+      "firm": "Wolfe",
+      "slug": "wolfe-rosner",
+      "text": "On FSD / autonomy, how durable is the capex print you just posted?",
+      "sentiment": 7.0
+    },
+    {
+      "asker": "Emmanuel Rosner",
+      "firm": "Wolfe",
+      "slug": "wolfe-rosner",
+      "text": "What would cause you to miss the capex setup you laid out, particularly around FSD / autonomy?",
+      "sentiment": 7.0
+    },
+    {
+      "asker": "Emmanuel Rosner",
+      "firm": "Wolfe",
+      "slug": "wolfe-rosner",
+      "text": "Can you quantify the capex impact on FSD / autonomy versus what was in the prepared remarks?",
+      "sentiment": 7.0
+    },
+    {
+      "asker": "Mark Delaney",
+      "firm": "Goldman Sachs",
+      "slug": "goldman-sachs-delaney",
+      "text": "On FSD / autonomy, how durable is the capex print you just posted?",
+      "sentiment": 7.0
+    },
+    {
+      "asker": "Mark Delaney",
+      "firm": "Goldman Sachs",
+      "slug": "goldman-sachs-delaney",
+      "text": "What would cause you to miss the capex setup you laid out, particularly around FSD / autonomy?",
+      "sentiment": 7.0
+    },
+    {
+      "asker": "Mark Delaney",
+      "firm": "Goldman Sachs",
+      "slug": "goldman-sachs-delaney",
+      "text": "Can you quantify the capex impact on FSD / autonomy versus what was in the prepared remarks?",
+      "sentiment": 7.0
+    },
+    {
+      "asker": "William Stein",
+      "firm": "Truist",
+      "slug": "truist-stein",
+      "text": "On margins / mix, how durable is the capex print you just posted?",
+      "sentiment": 5.0
+    },
+    {
+      "asker": "William Stein",
+      "firm": "Truist",
+      "slug": "truist-stein",
+      "text": "What would cause you to miss the capex setup you laid out, particularly around margins / mix?",
+      "sentiment": 5.0
+    },
+    {
+      "asker": "William Stein",
+      "firm": "Truist",
+      "slug": "truist-stein",
+      "text": "Can you quantify the capex impact on margins / mix versus what was in the prepared remarks?",
+      "sentiment": 5.0
+    },
+    {
+      "asker": "Bernstein desk",
+      "firm": "Bernstein",
+      "slug": "bernstein-desk",
+      "text": "On general coverage, how durable is the capex print you just posted?",
+      "sentiment": 5.0
+    },
+    {
+      "asker": "Bernstein desk",
+      "firm": "Bernstein",
+      "slug": "bernstein-desk",
+      "text": "What would cause you to miss the capex setup you laid out, particularly around general coverage?",
+      "sentiment": 5.0
+    },
+    {
+      "asker": "Bernstein desk",
+      "firm": "Bernstein",
+      "slug": "bernstein-desk",
+      "text": "Can you quantify the capex impact on general coverage versus what was in the prepared remarks?",
+      "sentiment": 5.0
+    }
+  ],
+  "persona": {
+    "threshold": 0.55,
+    "coverage": 0.0,
+    "precision": 0.0,
+    "attribution": 0.0,
+    "n_real": 1,
+    "n_simulated": 30,
+    "n_matched_real": 0,
+    "n_matched_sim": 0,
+    "n_attribution_hits": 0,
+    "matches": []
+  },
+  "generic": {
+    "threshold": 0.55,
+    "coverage": 0.0,
+    "precision": 0.0,
+    "attribution": 0.0,
+    "n_real": 1,
+    "n_simulated": 30,
+    "n_matched_real": 0,
+    "n_matched_sim": 0,
+    "n_attribution_hits": 0,
+    "matches": []
+  },
+  "single_shot": null,
+  "sweep": {
+    "0.45": {
+      "coverage": 0.0,
+      "precision": 0.0,
+      "attribution": 0.0
+    },
+    "0.55": {
+      "coverage": 0.0,
+      "precision": 0.0,
+      "attribution": 0.0
+    },
+    "0.65": {
+      "coverage": 0.0,
+      "precision": 0.0,
+      "attribution": 0.0
+    }
+  },
+  "real_qa": [
+    {
+      "analyst_name": "Colin Langan",
+      "firm": "Wells Fargo",
+      "question": "There's been a lot of chatter about SpaceX and Tesla combining in some way. I mean, a lot of collaboration already today. I mean, Elon, do you see synergies eventually from combining the companies? And does that make sense for me from your perspective over time?",
+      "mgmt_answer": ""
+    }
+  ],
+  "headline": "On TSLA Q2 2026 (2026-07-22), grounded personas anticipated 0 of 1 actual question topics (cosine 0.55).",
+  "personas": [
+    {
+      "name": "Adam Jonas",
+      "firm": "Morgan Stanley",
+      "slug": "morgan-stanley-jonas",
+      "ticker": "TSLA",
+      "question_ids": [
+        "tsla-2024-04-23-morgan-stanley-jonas-1",
+        "tsla-2024-10-23-morgan-stanley-jonas-1",
+        "tsla-2025-01-29-morgan-stanley-jonas-1",
+        "tsla-2025-04-22-morgan-stanley-jonas-4",
+        "tsla-2025-07-23-morgan-stanley-jonas-1"
+      ],
+      "coverage_themes": [
+        "robotics / optimus",
+        "competition",
+        "China / export",
+        "FSD / autonomy",
+        "supply / manufacturing"
+      ],
+      "style": {
+        "typical_length_words": 138,
+        "question_type_mix": {
+          "numeric": 0.2,
+          "competitive": 0.2,
+          "open": 0.6
+        }
+      },
+      "persona_card": "Adam Jonas (Morgan Stanley) asked 5 corpus questions, typically about robotics / optimus, competition, China / export, FSD / autonomy, supply / manufacturing. Claims here are limited to those questions ([tsla-2024-04-23-morgan-stanley-jonas-1], [tsla-2024-10-23-morgan-stanley-jonas-1], [tsla-2025-01-29-morgan-stanley-jonas-1], [tsla-2025-04-22-morgan-stanley-jonas-4], [tsla-2025-07-23-morgan-stanley-jonas-1]).",
+      "last_seen": "2025-07-23",
+      "coverage_focus": "robotics / optimus",
+      "question_style": "direct, historically grounded in their own Q&A",
+      "recurring_concerns": [
+        "robotics / optimus",
+        "competition",
+        "China / export",
+        "FSD / autonomy",
+        "supply / manufacturing"
+      ],
+      "example_questions": [
+        "OK. Great. Hey, Elon. So, you and your team on volume expect a 2024 growth rate, notably lower than that achieved in 2023. But what's your team's degree of confidence on growth above 0%? In other words, does that statement leave room for potentially lower sales year on year? OK. My follow-up, Elon, on future products. If you had nailed execution, assuming that you nail execution on your next-gen cheaper vehicles, more aggressive giga castings, I don't want to say one piece, but getting closer to, say, one-piece structural pack, unboxed, 300-mile range, $25,000 price point, putting aside robotaxi, those features unique to you. How long would it take your best Chinese competitors to copy a cheaper and better vehicle that you could offer a couple of years from now? How long would it take your best Chinese competitors to copy that? Thanks",
+        "OK. Thanks, everybody. I just had a question about the relationship between Tesla and xAI. Many investors are still not clear how the work at xAI is truly beneficial to Tesla. Some even take the view that the two companies may even be in competition with each other in terms of talent and tech and even your time, Elon. So, what's your message to investors on that relationship between Tesla and xAI? And where do you see it going over time? Thanks",
+        "Thanks, everybody. So, Elon, you've said in the past about LiDAR, for EVs, that LIDAR is a crutch, a fool's errand. I think you even told me once, even if it was free, you'd say you wouldn't use it. Do you still feel that way? Care to elaborate? Or just I have another question. I got it. People think you're crazy. Right. You understand how LiDAR works, I guess. Got you. All right. Just as a follow-up. At CES, you said -- I'm paraphrasing but any AI will be able to do any cognitive task not involving atoms within the next three or four years. And that would imply, Elon, that before the end of President Trump's term in office, that AI would be moving pretty damn quickly into the physical world, the world of photons and ATMs. And I'm thinking, given your work with the administration, how confident are you that the U.S. will have the manufacturing and supply base to make good on your excitement about physical AI by the end of -- by latter this decade? We seem pretty volatile right now. I've seen you tweeting about or sorry, X-ing, excuse me, Elon, about China -- Freudian slip, about China having like making more drones in a day than the U.S. makes in a year and all the entanglement of the supply. So, what has to happen in the U.S. to make that possible? What's your message? And what can you do about it and what's relevant for Tesla shareholders?",
+        "Hi, thank you very much for the question. In the February interview with Joe Rogan, Elon, you spoke about the need for gradual tariff increases, claiming it would enable adjustment time; otherwise, the system would \u201cbreak\u201d and negative repercussions would follow. Are we seeing those repercussions unfold yet? If these announced tariffs persist, when should we expect issues to manifest? Thank you for your insight, Elon. Just as a follow-up, I wanted to know your perspective: between China and the United States, who is advancing further in the realm of physical AI\u2014specifically in humanoids and drones? How do they compare?"
+      ],
+      "archetype": false
+    },
+    {
+      "name": "Colin Rusch",
+      "firm": "Oppenheimer",
+      "slug": "oppenheimer-rusch",
+      "ticker": "TSLA",
+      "question_ids": [
+        "tsla-2024-04-23-oppenheimer-rusch-5",
+        "tsla-2024-07-23-oppenheimer-rusch-6",
+        "tsla-2025-10-22-oppenheimer-rusch-1",
+        "tsla-2026-01-28-oppenheimer-rusch-2"
+      ],
+      "coverage_themes": [
+        "supply / manufacturing",
+        "energy / storage",
+        "competition",
+        "demand / volume",
+        "inference / data center"
+      ],
+      "style": {
+        "typical_length_words": 116,
+        "question_type_mix": {
+          "open": 1.0
+        }
+      },
+      "persona_card": "Colin Rusch (Oppenheimer) asked 4 corpus questions, typically about supply / manufacturing, energy / storage, competition, demand / volume, inference / data center. Claims here are limited to those questions ([tsla-2024-04-23-oppenheimer-rusch-5], [tsla-2024-07-23-oppenheimer-rusch-6], [tsla-2025-10-22-oppenheimer-rusch-1], [tsla-2026-01-28-oppenheimer-rusch-2]).",
+      "last_seen": "2026-01-28",
+      "coverage_focus": "supply / manufacturing",
+      "question_style": "direct, historically grounded in their own Q&A",
+      "recurring_concerns": [
+        "supply / manufacturing",
+        "energy / storage",
+        "competition",
+        "demand / volume",
+        "inference / data center"
+      ],
+      "example_questions": [
+        "Thanks so much, guys. Given the pursuit of Tesla really as a leader in AI for the physical world, in your comments around distributed inference, can you talk about what that approach is unlocking beyond what's happening in the vehicle right now? Thanks so much, guys. And just my follow-up is a little bit more mundane. Looking at the 4680 ramp, can you talk about how close you were to target yields and when you might start to accelerate incremental capacity expansions on that technology?",
+        "Sorry about that, guys. I've got two questions around energy storage. With the tight supply in stationary storage, can you talk about your pricing strategy and how you're thinking about saturation in given geographies, considering that some of these larger systems are starting to shift wholesale power markets in a meaningful way? Yes, thanks. And then the follow-up here is on 4680 process technology and the role-to-role process. There\u2019s some news around your equipment suppliers. Can you talk about how far along you are in potentially qualifying an incremental supplier around some of those critical process technology steps? Lars MoravyVice President of Engineering Yes, I can talk about that. Regarding the lawsuit we have with one of our suppliers, I don't think this is going to affect our ability to roll out 4680. We have a very strong IP position in the technology, and most of the equipment we use is in-house designed, and some is in-house built. We can rely on our IP stack and have someone else build it if needed. That's not a real concern right now",
+        "Colin, go ahead and unmute yourself, please. Follow-up: Thanks so much, guys. I appreciate you bringing up the challenges of hand dexterity in humanoids, along with the state of the supply chain and the vertical integration you guys are pursuing. I'm just trying to harmonize the timeline for the start of production next year with the state of the supply chain. What sounds like a fair amount of work remains on the dexterity before you can really freeze the hardware design and start to scale up production",
+        "Thanks so much. You talked a lot about the CapEx spend, but this is an incredibly ambitious technology development program that you're talking about. Can you talk a little bit about the R&D spend and how you're thinking about the synergies of the different components, particularly on the hardware side? If you think about batteries into and the memory and the efficiency of the system, and what sort of advantages you think you'll end up getting out of some of these purpose-built devices that you'll end up integrating into multiple end markets?"
+      ],
+      "archetype": false
+    },
+    {
+      "name": "George Gianarikas",
+      "firm": "Canaccord",
+      "slug": "canaccord-gianarikas",
+      "ticker": "TSLA",
+      "question_ids": [
+        "tsla-2024-04-23-canaccord-gianarikas-4",
+        "tsla-2024-07-23-canaccord-gianarikas-4",
+        "tsla-2025-04-22-canaccord-gianarikas-3",
+        "tsla-2026-01-28-canaccord-gianarikas-1"
+      ],
+      "coverage_themes": [
+        "FSD / autonomy",
+        "robotics / optimus",
+        "regulation",
+        "margins / mix",
+        "competition"
+      ],
+      "style": {
+        "typical_length_words": 90,
+        "question_type_mix": {
+          "numeric": 0.5,
+          "competitive": 0.5
+        }
+      },
+      "persona_card": "George Gianarikas (Canaccord) asked 4 corpus questions, typically about FSD / autonomy, robotics / optimus, regulation, margins / mix, competition. Claims here are limited to those questions ([tsla-2024-04-23-canaccord-gianarikas-4], [tsla-2024-07-23-canaccord-gianarikas-4], [tsla-2025-04-22-canaccord-gianarikas-3], [tsla-2026-01-28-canaccord-gianarikas-1]).",
+      "last_seen": "2026-01-28",
+      "coverage_focus": "FSD / autonomy",
+      "question_style": "direct, historically grounded in their own Q&A",
+      "recurring_concerns": [
+        "FSD / autonomy",
+        "robotics / optimus",
+        "regulation",
+        "margins / mix",
+        "competition"
+      ],
+      "example_questions": [
+        "Hi. Thank you for taking my question. First, could you please help us understand some of the timing of launching FSD in additional geographies, including maybe clarifying your recent comment about China? Thank you. And FSD new markets? Yeah. So, my follow-up has to do with the first quarter deliveries and I'm curious as to whether or not you feel that supply constraints that you mentioned throughout the release impacted the results, and maybe can you help us quantify that? And is that why you have some confidence in unit growth in 2024?",
+        "Hi, everyone. Thank you for taking my questions. Maybe just to expand on the regulatory question for a second. I could be comparing apples and oranges, but GM canceled their pedal-less, wheel-less vehicle. According to the company this morning, their decision was driven by uncertainty about the regulatory environment. From what we understand, and again, maybe I'm wrong here, but the Robotaxi that has been shown, at least in images of the public, is also pedal-less and wheel-less. Is there a different regulatory concern if you deploy a vehicle like that that doesn't have pedals or a wheel, and that may not be different from regular FSD on a traditional Tesla vehicle? Thank you. Right. And maybe just as a follow-up, I think you mentioned that FSD take rates were up materially after you reduced the price. Is there any way you can help us quantify what that means exactly? Thank you",
+        "Thank you for taking my question. Regarding FSD pricing, do you envision a multi-tiered pricing structure for unsupervised versus supervised versions similar to your previous approach with autopilot and FSD? I\u2019d like to follow up on geographic expansions, particularly regarding any recent developments on entering markets like India. Can you discuss upcoming plans there?",
+        "Hi, everyone. Thank you for taking my question. There's been a surge of startups, particularly from China entering the humanoid market. Wondering what the long-term competitive advantages that keep Tesla, Inc. ahead are and how based on what you've seen will Optimus fundamentally differ from these competitors? Thank you"
+      ],
+      "archetype": false
+    },
+    {
+      "name": "Pierre Ferragu",
+      "firm": "New Street",
+      "slug": "new-street-ferragu",
+      "ticker": "TSLA",
+      "question_ids": [
+        "tsla-2024-07-23-new-street-ferragu-5",
+        "tsla-2024-10-23-new-street-ferragu-0",
+        "tsla-2025-01-29-new-street-ferragu-2",
+        "tsla-2025-04-22-new-street-ferragu-0"
+      ],
+      "coverage_themes": [
+        "FSD / autonomy",
+        "robotics / optimus",
+        "supply / manufacturing",
+        "regulation",
+        "competition"
+      ],
+      "style": {
+        "typical_length_words": 184,
+        "question_type_mix": {
+          "competitive": 0.25,
+          "numeric": 0.5,
+          "forward": 0.25
+        }
+      },
+      "persona_card": "Pierre Ferragu (New Street) asked 4 corpus questions, typically about FSD / autonomy, robotics / optimus, supply / manufacturing, regulation, competition. Claims here are limited to those questions ([tsla-2024-07-23-new-street-ferragu-5], [tsla-2024-10-23-new-street-ferragu-0], [tsla-2025-01-29-new-street-ferragu-2], [tsla-2025-04-22-new-street-ferragu-0]).",
+      "last_seen": "2025-04-22",
+      "coverage_focus": "FSD / autonomy",
+      "question_style": "direct, historically grounded in their own Q&A",
+      "recurring_concerns": [
+        "FSD / autonomy",
+        "robotics / optimus",
+        "supply / manufacturing",
+        "regulation",
+        "competition"
+      ],
+      "example_questions": [
+        "Hey, guys. Thank you for taking my question. So it's on Robotaxi again, and I completely get it that with a universal solution, we will get regulatory approval, we'll get there eventually clicking up miles and compute, et cetera. My question is, how do you think about deployments? I'm thinking that once you have a car that can drive anywhere and replace me and can replace a taxi, but to do the ride-hailing service, you need a certain scale. That means a lot of cars on the road, and you need infrastructure to maintain the cars, take care of them, et cetera. My question is, are you already working on that? Do you have an idea of what your deployment plan looks like? Is it like a Tesla-only plan, or are you looking at partners, local partners, global partners? Okay. Do you think that scale is like progressively so you can start in a city with just a handful of cars and grow over time? Or do you think there is a critical mass you need to maintain a competitive service quality compared to what like Uber is already delivering?",
+        "Thanks for that, guys, for taking my question. I was wondering about like the compute you're ramping up. So, you gave like interesting statistics on how much you have and you said you don't feel your compute constrained. And I was wondering how you are putting to work this additional compute. Is that a game for you of creating like larger and larger models like next generation of models that are larger the way OpenAI go from GPT-3 to GPT-4? Or is that more like you're set on your model, and you need to throw more and more compute to accelerate the pace of learning to improve reliability. And then I had a quick follow-up real quick on your rollout in Texas and in California next year. The plan, as you see today, is it to roll out like a fleet or two with cars that will start with like a supervisory like some onboard supervision, someone sitting at the wheel just in case and removing the supervisors progressively? Or are you aiming for going fully fledged without even a human supervisor when you get started?",
+        "Hey, thanks guys for taking the question. So, I have a question, Elon, on deploying like robotaxis in June in Austin, so that's great news. And I was wondering if it means I can drive down to Austin in June and try unsupervised by myself with my car or it's going to be more like your fleet testing it? But then so my follow-up question would be, I have a Tesla, I have FSD, and I have to keep my eyes on the road all the time. It's super boring because I don't really need to intervene anymore. And the really annoying thing is that I can't just check my emails. And so, are you working also on introducing like a kind of like free unsupervised where I could be eyes off, and I would be able to check my email and would just need to, with a five-second notice, have to go back and keep an eye on what's happening? Or is that something you're working on as well because it feels so close with that I wonder if it's something we could expect for this year. It's a very selfish question I ask for myself, to be honest. Significantly less safe",
+        "Hey, guys. Can you hear me? That's great. I'm super excited to hear about robotaxi and Optimus becoming a very tangible future for Tesla. But I have a question regarding the existing auto business. Reflecting on the ramp of Model 3 years ago, it truly felt like the 'iPhone of cars'\u2014a product that reinvigorated the market with an unmatched user experience, significantly expanding the high-end market share for smartphones. Looking at the Model 3 and Model Y today, they still appear superior to other cars, yet they\u2019ve only captured about 15% of their total addressable market\u2014why do you think that is? Furthermore, what do car buyers currently opting for brands like BMW or Mercedes desire that the Model 3 or Y are missing? What strategies are you exploring to overcome these barriers?"
+      ],
+      "archetype": false
+    },
+    {
+      "name": "Alex Potter",
+      "firm": "Piper Sandler",
+      "slug": "piper-sandler-potter",
+      "ticker": "TSLA",
+      "question_ids": [
+        "tsla-2024-04-23-piper-sandler-potter-2",
+        "tsla-2024-07-23-piper-sandler-potter-2"
+      ],
+      "coverage_themes": [
+        "FSD / autonomy",
+        "inference / data center"
+      ],
+      "style": {
+        "typical_length_words": 190,
+        "question_type_mix": {
+          "numeric": 0.5,
+          "open": 0.5
+        }
+      },
+      "persona_card": "Alex Potter (Piper Sandler) asked 2 corpus questions, typically about FSD / autonomy, inference / data center. Claims here are limited to those questions ([tsla-2024-04-23-piper-sandler-potter-2], [tsla-2024-07-23-piper-sandler-potter-2]).",
+      "last_seen": "2024-07-23",
+      "coverage_focus": "FSD / autonomy",
+      "question_style": "direct, historically grounded in their own Q&A",
+      "recurring_concerns": [
+        "FSD / autonomy",
+        "inference / data center"
+      ],
+      "example_questions": [
+        "Great. Thanks. Yes, so I couldn't agree more. The thesis hinges completely on AI, the future of AI, full self-driving neural net training, all of these things. In that context, Elon, you've spoken about your desire to obtain 25% voting control of the company. And I understand completely why that would be. So, I'm not necessarily asking about that. I'm asking if you've come up with any mechanism by which you can ensure that you'll obtain that level of voting control. Because if not, then the core part of the thesis could potentially be at risk. So, any additional commentary you might have on that topic? All right. That's actually all very helpful context. Thank you. Maybe one final question, and I'll pass it on. Opex reductions, thank you for quantifying the impact there. I'd be interested also in potentially more qualitative discussion of what the implications are for these headcount reductions. What are the types of activities that you're presumably sacrificing as a result of parting ways with these folks? Thanks very much. But you shed the tail",
+        "Perfect. Thanks. I wanted to ask a question on FSD licensing. You mentioned that in passing previously, I was just wondering if you can elaborate on the mechanics of how that would work. I guess presumably this would not be some simple plug-and-play proposition. An OEM would need, I don't know, several years to develop its own vehicle platform based on FSD. I imagine they would need to adopt Tesla's electrical architecture, compute, and sensor stack. Correct me if I'm misunderstanding this, but if you had a cooperative agreement of some kind with another OEM, then presumably it would take several years before you'd be able to recognize licensing revenue from that agreement. Is that the right way to think about that? Okay, good. That's more or less what I expected. So then the follow-up here is, if you did sign an FSD licensing agreement with another automaker, when do you think you would disclose that? Would you do it right when you signed the agreement or only after multiple years have passed and the vehicle is ready to be rolled out?"
+      ],
+      "archetype": false
+    },
+    {
+      "name": "Dan Levy",
+      "firm": "Barclays",
+      "slug": "barclays-levy",
+      "ticker": "TSLA",
+      "question_ids": [
+        "tsla-2024-07-23-barclays-levy-3",
+        "tsla-2025-01-29-barclays-levy-3"
+      ],
+      "coverage_themes": [
+        "FSD / autonomy",
+        "regulation",
+        "China / export",
+        "robotics / optimus",
+        "margins / mix"
+      ],
+      "style": {
+        "typical_length_words": 197,
+        "question_type_mix": {
+          "open": 0.5,
+          "numeric": 0.5
+        }
+      },
+      "persona_card": "Dan Levy (Barclays) asked 2 corpus questions, typically about FSD / autonomy, regulation, China / export, robotics / optimus, margins / mix. Claims here are limited to those questions ([tsla-2024-07-23-barclays-levy-3], [tsla-2025-01-29-barclays-levy-3]).",
+      "last_seen": "2025-01-29",
+      "coverage_focus": "FSD / autonomy",
+      "question_style": "direct, historically grounded in their own Q&A",
+      "recurring_concerns": [
+        "FSD / autonomy",
+        "regulation",
+        "China / export",
+        "robotics / optimus",
+        "margins / mix"
+      ],
+      "example_questions": [
+        "Hi, good evening. Thanks for taking the questions. First, wanted to start with a question on Shanghai. You've leveraged Shanghai as an export center due to its lower cost, and that makes sense. But maybe you can just give us a sense of how the strategy changes, if at all, given the implementation of tariffs in Europe. Also to what extent your import of batteries from China into the U.S. might change given the tariffs? Thank you. Great. Thanks. Yes, thank you. As a follow-up, wanted to ask about the Robotaxi strategy and specifically, the shareholder deck here notes that the release is going to be\u2014one of the gating factors is regulatory approval. Can you help us understand which regulations specifically we should be looking for? Is it FMVSS\u2014that standard? To what extent does the strategy shift? You've done with FSD more of a nationwide, no-boundary approach. Is the Robotaxi approach one that's more geofenced and more driven by a state-by-state approach?",
+        "Dan, feel free to unmute yourself. Great. Good evening. Thank you for taking the questions. Elon, you've talked about the need for proliferation of sustainable transport in the past as sort of broader push to sustainable energy. I know we've heard a lot about President Trump's plans to reverse the EV mandate. And I think there's a view that given regulation is a driver of EV uptake, this could slow EV uptake in the U.S. So, what would be your view on the right policy in the U.S., given your comments in the past that the need to push for sustainable transport? Great. And then as a follow-up, in the past, Elon, you had made a comment that you'd be willing to sell cars at effectively no margin to get the cars out there. And there's a comment in the release today of the rate of acceleration of the autonomy efforts does impact volume growth. So, perhaps you could just talk about with your efforts on FSD, how we should think about your desire to put more vehicles out in the market to take advantage of your tech advances? Yes. More so just how much more aggressively you would be willing to sell your cars versus in light of your improvements on FSD?"
+      ],
+      "archetype": false
+    },
+    {
+      "name": "Emmanuel Rosner",
+      "firm": "Wolfe",
+      "slug": "wolfe-rosner",
+      "ticker": "TSLA",
+      "question_ids": [
+        "tsla-2025-04-22-wolfe-rosner-1",
+        "tsla-2025-07-23-wolfe-rosner-0"
+      ],
+      "coverage_themes": [
+        "FSD / autonomy",
+        "robotics / optimus"
+      ],
+      "style": {
+        "typical_length_words": 86,
+        "question_type_mix": {
+          "open": 1.0
+        }
+      },
+      "persona_card": "Emmanuel Rosner (Wolfe) asked 2 corpus questions, typically about FSD / autonomy, robotics / optimus. Claims here are limited to those questions ([tsla-2025-04-22-wolfe-rosner-1], [tsla-2025-07-23-wolfe-rosner-0]).",
+      "last_seen": "2025-07-23",
+      "coverage_focus": "FSD / autonomy",
+      "question_style": "direct, historically grounded in their own Q&A",
+      "recurring_concerns": [
+        "FSD / autonomy",
+        "robotics / optimus"
+      ],
+      "example_questions": [
+        "So, Elon, the public version of the FSD software still requires a fair amount of human intervention. What\u2019s still needed on your end to reach a point where supervision won\u2019t be required? I\u2019m asking considering the June rollout is just a couple of months away. What still needs to happen?",
+        "Great. Thank you so much. Can you hear me? Follow-up: Thanks. So, Elon, are you able to share any KPIs with us in terms of the robotaxi business? How many vehicles are you operating, miles driven autonomously? The number of safety-critical interventions. Just curious, you know, how the rollout is generally going and any sort of targets that you could share more broadly? Follow-up: Great. And longer term, from an economics point of view, you've previously talked about working to drive down the cost per mile on the robotaxis, maybe towards thirty or forty cents per mile over time. Now that your service is live, how should we think about the main milestones to getting there?"
+      ],
+      "archetype": false
+    },
+    {
+      "name": "Mark Delaney",
+      "firm": "Goldman Sachs",
+      "slug": "goldman-sachs-delaney",
+      "ticker": "TSLA",
+      "question_ids": [
+        "tsla-2024-04-23-goldman-sachs-delaney-3",
+        "tsla-2025-07-23-goldman-sachs-delaney-2"
+      ],
+      "coverage_themes": [
+        "FSD / autonomy",
+        "capex / cash",
+        "margins / mix",
+        "demand / volume"
+      ],
+      "style": {
+        "typical_length_words": 178,
+        "question_type_mix": {
+          "numeric": 0.5,
+          "open": 0.5
+        }
+      },
+      "persona_card": "Mark Delaney (Goldman Sachs) asked 2 corpus questions, typically about FSD / autonomy, capex / cash, margins / mix, demand / volume. Claims here are limited to those questions ([tsla-2024-04-23-goldman-sachs-delaney-3], [tsla-2025-07-23-goldman-sachs-delaney-2]).",
+      "last_seen": "2025-07-23",
+      "coverage_focus": "FSD / autonomy",
+      "question_style": "direct, historically grounded in their own Q&A",
+      "recurring_concerns": [
+        "FSD / autonomy",
+        "capex / cash",
+        "margins / mix",
+        "demand / volume"
+      ],
+      "example_questions": [
+        "Yes. Good afternoon. Thanks very much for taking the question. The company previously characterized potential FSD licensing discussions in the early phase and some OEMs had not really been believing in it. Can you elaborate on how much the licensing business opportunity you mentioned today has progressed? And is there anything Tesla needs to achieve with the technology in terms of product milestones in order to be successful at reaching a licensing agreement in your view? Yeah, very helpful. My follow-up was to better understand Tesla's approach to pricing going forward. Previously, the company had said that the price reductions were driving incremental demand with how affordable the cars have become, especially for vehicles that have access to IRA credits and some of the leasing offers that Tesla has in place. Do you still see meaningful incremental price reductions as making sense from here for the existing products? And can the company meaningfully lower prices from here and also stay free cash flow positive on an annual basis with the current product set?",
+        "Yes. Good afternoon. Thank you very much for taking the questions. With the FSD trials that Tesla, Inc. has been offering to consumers and the attention on self-driving more generally, are you able to comment more specifically on what you're seeing with FSD subscription trends and take rates and help us better understand how large FSD revenue may be currently? Follow-up: Yeah. Thanks, Travis. Tesla, Inc. has historically said it would use pricing as one tool to help drive auto vehicle growth as long as free cash flow stayed positive given the ability to monetize products like FSD. I'm curious how you're thinking about pricing from here as a potential tool to drive increased volumes, given where you stand with FSD as well as the fact that the IRA purchase tax credits are poised to go away in the US starting in the fourth quarter. Do we expect more meaningful price reductions given that monetization potential? Or do you envision price reductions being more limited compared to cost down given where free cash flow now stands? Thanks"
+      ],
+      "archetype": false
+    },
+    {
+      "name": "William Stein",
+      "firm": "Truist",
+      "slug": "truist-stein",
+      "ticker": "TSLA",
+      "question_ids": [
+        "tsla-2024-07-23-truist-stein-0",
+        "tsla-2025-07-23-truist-stein-3"
+      ],
+      "coverage_themes": [
+        "margins / mix",
+        "supply / manufacturing",
+        "competition",
+        "demand / volume"
+      ],
+      "style": {
+        "typical_length_words": 338,
+        "question_type_mix": {
+          "open": 0.5,
+          "competitive": 0.5
+        }
+      },
+      "persona_card": "William Stein (Truist) asked 2 corpus questions, typically about margins / mix, supply / manufacturing, competition, demand / volume. Claims here are limited to those questions ([tsla-2024-07-23-truist-stein-0], [tsla-2025-07-23-truist-stein-3]).",
+      "last_seen": "2025-07-23",
+      "coverage_focus": "margins / mix",
+      "question_style": "direct, historically grounded in their own Q&A",
+      "recurring_concerns": [
+        "margins / mix",
+        "supply / manufacturing",
+        "competition",
+        "demand / volume"
+      ],
+      "example_questions": [
+        "Great. Thanks so much for taking my question. This relates a little bit to the last one that was asked. Elon, I share your strong enthusiasm about AI and I recognize Tesla's opportunity to do some great things with the technology. But there are some concerns I have about Tesla's commercialization, and that's what I'd like to ask about specifically. There were some news stories through the quarter that indicated that you redirected some AI compute systems that were destined for Tesla instead to xAI or perhaps it was to X; I'm not sure. And similarly, a few quarters ago, if you recall, I asked about your ability to hire engineers in this area, and you noted that there was a great desire for some of these engineers to work on projects you were involved with, but some of them weren't at Tesla; they were instead at xAI or perhaps even X again. So the question is, when it comes to your capital investments, your AI R&D, your AI engineers, how do you make allocation decisions among these various ventures and how do you make Tesla owners comfortable that you're doing it in a way that really benefits them? Thank you. I really appreciate that clarification. If I can ask one follow-up, it relates to the new vehicles that you're planning to introduce next year. I understand this is not the venue for product announcements, but when we think about the focus, I've heard on the one hand that the focus is on cost reduction. On the other hand, you also said that the Roadster would come out. Should we expect other maybe more limited variants like, similar to the cars that you make today, but with some changes or improvements? Should we expect that to be a significant part of the strategy in the next year or two?",
+        "Great. Thanks so much for taking my questions. First, I'd like to ask for a little bit more detail about the lower-cost model that you talked about having started production in the first half, but you said will ramp later. At the last analyst day, as I recall, you talked about some aspects of this, like two-thirds or three-quarters reduction in silicon carbide and not using rare earths in the motor and perhaps other cost downs. You also had this unboxed architecture that I think you said would not be part of this sort of interim approach. Can you update us on what we should expect this thing to actually look like? Follow-up: Yeah. I mean, fundamentally, the biggest obstacle remains that people just don't have some of the people don't want. The desire to buy the car is very high, just people don't have enough money in the bank account to buy it. Literally, that is the issue. Not a lack of desire, but a lack of ability. The more affordable we can make the car, the better. I think it won't be a very big deal when people can release their car to the fleet and have it earn money for them. Which, like I said, I'm thinking I feel confident in saying that'll happen next year in the US, at least. In the US, where we're legally allowed, appropriate disclaimers. That'll make the affordability dramatically greater. Just like, you know, if you have an Airbnb and you rent out your home when you're not there or rent out a guest room or guest house or something like that, the affordability of your home is much greater. Follow-up: Okay. Trying another topic then. We see all these wonderful developments at XAI like Grok, and obviously, Tesla, Inc. is trying to do quite a bit in AI. Elon, how do you manage the division of efforts and recruiting and talent and capital between these two that seem like there's a very high potential that they can, in fact, compete?"
+      ],
+      "archetype": false
+    },
+    {
+      "name": "Bernstein desk",
+      "firm": "Bernstein",
+      "slug": "bernstein-desk",
+      "ticker": "TSLA",
+      "question_ids": [
+        "tsla-2024-04-23-bernstein-sacconaghi-0",
+        "tsla-2025-01-29-bernstein-roeska-0"
+      ],
+      "coverage_themes": [
+        "general coverage"
+      ],
+      "style": {
+        "typical_length_words": 181,
+        "question_type_mix": {
+          "competitive": 0.5,
+          "open": 0.5
+        }
+      },
+      "persona_card": "Bernstein desk (Bernstein) asked 2 corpus questions, typically about general coverage. Claims here are limited to those questions ([tsla-2024-04-23-bernstein-sacconaghi-0], [tsla-2025-01-29-bernstein-roeska-0]).",
+      "last_seen": "2025-01-29",
+      "coverage_focus": "general coverage",
+      "question_style": "direct, historically grounded in their own Q&A",
+      "recurring_concerns": [
+        "general coverage"
+      ],
+      "example_questions": [
+        "Thank you for taking the question. I was just wondering if you can elaborate a little bit more on kind of the new vehicles that you talked about today. Are these like tweaks on existing models given that they're going to be running on the same lines? Or are these like new models? And how should we think about them in the context of like the Model 3 Highland update what will these models be like relative to that? And given the quick time frame, Model 3 Highland has required a lot of work and a lot of retooling. Maybe you can help put that all in context. And I have a follow-up, please. It's a more personal one for you, Elon, which is that you're leading many important companies right now. Maybe you can just talk about where your heart is at in terms of your interests. And do you expect to lessen your involvement with Tesla at any point over the next three years?",
+        "Hey, good evening, everybody. It's Daniel from Bernstein. Elon, Tesla's share price clearly already includes quite a few of the anticipated benefits you talked about today, yet realizing what you call kind of difficult but achievable will take some time. What are you pushing the Tesla executive team to do differently now to accelerate the innovation in order to realize the value you described for the company? OK. I mean, it sounds like you've got a conviction that the pieces you need, right, are in place. If we kind of go 12 months down the line and we look back and you had some of those, but maybe what are the kind of two or three KPIs that would tell you that you're on track and it's going the right way, and the pieces you put in place are the right pieces, right? That's kind of what I'm looking for. Or other way around, where would it be off most likely in your mind that you say, \"Hey, I need to go back there and I need to change something to enable the team better?\""
+      ],
+      "archetype": true
+    }
+  ]
+}

@@ -1,116 +1,78 @@
-# Earnings-call reaction sim — predict the sell-side analyst Q&A before the call happens.
+# Call temperature — simulated sell-side Q&A, grounded in real transcripts
 
-![Predicted Q&A for ACME in mock mode](docs/screenshots/03-output.png)
+Watch covering analysts light up around NVIDIA or Tesla as they ask the questions this print will actually draw.
 
-_Live demo:_ not deployed yet — [run it in 60 seconds](#quickstart). If you later host the Next.js app, drop the URL here.
+![Landing](docs/screenshots/01-landing-desktop.png)
+
+![Share card](docs/screenshots/08-share-card.png)
+
+_Live demo:_ not deployed yet — [run it locally](#quickstart).
+
+**On NVDA Q1 FY2027 (2026-05-20), grounded personas anticipated 0 of 6 actual question topics (cosine 0.55, fixture-lexical embeddings).** That 0% is the threshold working, not a silent pass. Re-run with a live key for the published-quality table in [`docs/eval.md`](docs/eval.md).
 
 ## The idea
 
-Listed companies rehearse earnings calls blind. Management knows the prepared remarks; they do not know which questions the covering sell-side will ask, or how those remarks will land. This repo simulates a panel of sell-side analyst personas — different banks, coverage angles, and question styles — reacting to the prepared remarks and emitting the questions they would actually ask.
+Companies rehearse earnings calls blind. This app loads **real sell-side analysts** (C.J. Muse, Joe Moore, Adam Jonas, …), retrieves **their own historical questions**, and has them react to prepared remarks: 1–3 questions in their voice, a 0–10 sentiment, three adjectives. The wait is the show — a D3 canvas orbit fills in over SSE.
 
-IR can paste remarks, get a predicted Q&A roster, then (in eval mode) score that roster against the real transcript once the call has happened. The accuracy table is the product; the UI is how you look at it.
-
-This is the same brief → society → simulation workflow as audience simulation, pointed at investor relations: the “society” is a small, coverage-specific analyst panel rather than a consumer population.
-
-The UI is branded **Rehearsal**. The bundled demo ticker is fictional **ACME** (Acme Automation). Analyst names are stock characters, not live coverage.
+Every persona card is labelled: **AI-simulated questions — not statements made by the real individuals.**
 
 ## Quickstart
 
-Verified on macOS with **Python 3.13.3** and **Node v25.5.0**. Python 3.11+ should work.
+Verified on macOS, Python 3.13, Node 25. Python 3.11+ should work.
 
-Mock mode is the default. No API key is required.
+**Live (default):** put an OpenAI key in `.env`, keep `FIXTURE_MODE=0`.
 
 ```bash
 git clone https://github.com/YitianChenJKZ/earnings-call-reaction-sim.git
 cd earnings-call-reaction-sim
 python3 -m venv .venv && source .venv/bin/activate
-cp .env.example .env                          # FIXTURE_MODE=1, empty OPENAI_API_KEY
-cp frontend/.env.local.example frontend/.env.local
-make install                                  # pip + npm + Playwright Chromium
-make dev                                      # API http://127.0.0.1:8000 + UI :3000
+cp .env.example .env                       # add OPENAI_API_KEY
+make install
+PYTHONPATH=backend python scripts/index_embeddings.py   # once, with the key
+make dev                                   # API :8000 + UI :3000
 ```
 
-Open [http://127.0.0.1:3000/access?code=DEMO-2026](http://127.0.0.1:3000/access?code=DEMO-2026). The yellow **MOCK MODE** banner means the fixture LLM is answering — no OpenAI calls.
+Open [http://127.0.0.1:3000](http://127.0.0.1:3000) and tap **Try the sample earnings call**. That runs NVIDIA’s post-cutoff Q1 FY2027 prepared remarks through the live pipeline. Repeat taps are cached.
 
-Seeded invite codes (5 runs/day each): `DEMO-2026`, `FOUNDERS`, `PRESS-KIT`. Eval routes are ungated.
+**Keyless / CI:** `FIXTURE_MODE=1` in `.env`. The UI never mentions the fixture. Generation is a deterministic stand-in; eval coverage will print 0% at the OpenAI cosine threshold.
 
 ```bash
-make test-backend     # 29 pytest, fixture LLM only
-make capture          # writes docs/screenshots/*.png (starts servers if needed)
+make test-backend     # pytest, fixture LLM
+make capture          # docs/screenshots (starts servers if needed)
 ```
 
-Optional live path: put an OpenAI key in `.env`, set `FIXTURE_MODE=0`, restart. Models live in [`backend/config.py`](backend/config.py) (`MODEL_SIM=gpt-5.6-terra`, cutoff `2026-02-16`). Never put the key in `NEXT_PUBLIC_*`; the frontend env is `BACKEND_URL` only.
+Never put the key in `VITE_*` or client bundles. It stays in server `.env`.
 
 ## How it works
 
-1. **Transcripts** live as JSON under [`data/transcripts/{TICKER}/{YYYY-MM-DD}.json`](data/transcripts/ACME/). [`scripts/ingest_transcript.py`](scripts/ingest_transcript.py) calls [`backend/core/ingest.py`](backend/core/ingest.py) to split raw text into prepared remarks vs `qa[]`.
-2. **Personas** are built from that history. [`scripts/build_personas.py`](scripts/build_personas.py) → [`backend/core/personas.py`](backend/core/personas.py) groups Q&A by `(analyst_name, firm)` and writes cards (coverage focus, style, recurring concerns, example questions) to [`data/personas/`](data/personas/ACME/).
-3. **A run** (`POST /api/runs`, [`backend/api/routes.py`](backend/api/routes.py)) loads those cards, then [`backend/core/simulate.py`](backend/core/simulate.py) asks each persona for 3 questions × `seeds` (default 3). Each seed is a JSON chat completion; GPT-5.x diversity is prompt-variation because the API ignores custom temperature.
-4. **Aggregation** ([`backend/core/aggregate.py`](backend/core/aggregate.py)) embeds the seeded questions, greedily clusters by cosine similarity, and ranks by cluster frequency. Confidence = cluster size / seeds.
-5. **Eval** ([`backend/core/evaluate.py`](backend/core/evaluate.py)) is leakage-gated: `call_date` must be after `MODEL_CUTOFF_DATE`. It feeds **only** prepared remarks, then matches simulated vs real `qa[]` at cosine 0.80 (coverage, precision, attribution). Baselines: generic agents with no persona card, and a single 15-question shot. Cached reports: [`data/eval/`](data/eval/ACME/), table in [`notebooks/results.md`](notebooks/results.md).
-6. **LLM routing** ([`backend/core/llm.py`](backend/core/llm.py)): OpenAI if a key is set and `FIXTURE_MODE=0`; otherwise a deterministic fixture client plus hashed TF-IDF-ish embeddings. The UI labels this **MOCK MODE**.
+1. **Corpus** — 8 pre-cutoff quarters each for NVDA and TSLA (`call_date < 2026-02-16`). Sources and robots.txt notes: [`data/raw/MANIFEST.md`](data/raw/MANIFEST.md). Extractor: [`backend/core/extract.py`](backend/core/extract.py).
+2. **Holdout** — post-cutoff calls in [`data/holdout/`](data/holdout/), used only for eval. Sample button = NVDA 2026-05-20 remarks.
+3. **Personas** — ≥2 corpus questions → named card with cited question IDs; leftovers can fold into a firm desk. [`scripts/build_personas.py`](scripts/build_personas.py).
+4. **Retrieval** — SQLite + numpy ([`backend/core/vectors.py`](backend/core/vectors.py)). Each persona retrieves only *their* `question_ids`.
+5. **Generation** — `GENERATION_MODEL` (default `gpt-5.6-sol`) returns 1–3 questions, sentiment 0–10, exactly 3 adjectives. SSE from [`backend/api/routes.py`](backend/api/routes.py).
+6. **Eval** — prepared remarks only vs real Q&A; grounded vs ungrounded ablation. [`docs/eval.md`](docs/eval.md).
 
-Core generation step (persona-grounded, then clustered):
+## Limitations
 
-```157:162:backend/core/simulate.py
-        batches = await asyncio.gather(
-            *[_one_seed(messages, seed, client, budget) for seed in range(seeds)]
-        )
-        flat = [q for batch in batches for q in batch]
-        canonical = await aggregate_questions(flat, seeds, client=client)
-```
+- Persona grounding is only as deep as the extracted Q&A. Tesla named turns are sparser than NVIDIA; some Tesla nodes are firm desks.
+- No guarantee the real analyst would ask these questions. The disclaimer is on every card.
+- Eval n is small (two tickers, four holdout calls). Fixture-lexical numbers are not the live-embedding numbers.
+- Knowledge cutoff used: **2026-02-16**.
 
-`messages` is `_persona_prompt(...)` unless the generic baseline is on. One analyst failing does not fail the run.
+## Architecture
 
-## Example output
+| Piece | Path |
+|---|---|
+| Config / models / cutoff | [`backend/config.py`](backend/config.py) |
+| Extract | [`backend/core/extract.py`](backend/core/extract.py) |
+| Personas | [`backend/core/personas.py`](backend/core/personas.py) |
+| Simulate | [`backend/core/simulate.py`](backend/core/simulate.py) |
+| Eval | [`backend/core/evaluate.py`](backend/core/evaluate.py) |
+| API | [`backend/api/routes.py`](backend/api/routes.py) |
+| UI | [`frontend/src/App.tsx`](frontend/src/App.tsx), [`frontend/src/components/NetworkCanvas.tsx`](frontend/src/components/NetworkCanvas.tsx) |
+| Decisions | [`docs/decisions.md`](docs/decisions.md) |
+| Design thesis | [`docs/design-notes.md`](docs/design-notes.md) |
 
-Input (excerpt of ACME sample remarks, loaded via “Use sample remarks”):
+## License
 
-> Q3 revenue $548 million. Adjusted operating margin 17.1%. Ohio production cells are qualifying; Hyperscaler three is in backlog.
-
-Mock-mode predicted questions (fixture LLM, ACME Q3 2026 remarks):
-
-| Persona | Bank | Question |
-| --- | --- | --- |
-| Sarah Chen | Goldman Sachs | The 180 bps of margin compression — how much is Suzhou under-absorption versus mix versus price, and when does Suzhou absorb again? |
-| David Okonkwo | Bank of America | If a 301 expansion hits before Ohio is qualified, do you surcharge or eat it? |
-| Elena Rossi | Barclays | How much of ARR is actually recurring versus first-year license, and what is net retention? |
-| James Whitfield | Citi | Are you over-ordering into inventory to protect Q4? |
-
-Screenshots: [input](docs/screenshots/01-input.png) · [running](docs/screenshots/02-running.png) · [output](docs/screenshots/03-output.png) · [eval](docs/screenshots/04-eval.png).
-
-## Honest limitations
-
-Personas are built from this repo’s bundled ACME transcripts, not from scraping live sell-side coverage; the names and firms are stock characters on a fictional company. Fixture-mode embeddings are lexical hashes, so the checked-in coverage/precision numbers in [`notebooks/results.md`](notebooks/results.md) are **not** an OpenAI-embedding claim — re-run `make eval` with a real key before quoting them. A proper validation protocol is exactly what [`backend/core/evaluate.py`](backend/core/evaluate.py) already implements: freeze personas on pre-cutoff history, hold out post-cutoff calls, feed remarks only, report coverage / precision / attribution against real Q&A plus the two baselines. What is missing is scale (n = 1 ticker, greedy 1–1 matching) and live-embedding numbers in the committed table.
-
-## Relation to my other work
-
-The network-diffusion counterpart of the same brief→society→simulation workflow is [society-simulation-demo](https://github.com/YitianChenJKZ/society-simulation-demo).
-
-## Author
-
-Yitian Chen — Engineering, Trinity College Cambridge — built as a proof-of-work for an a growth engineer intern application.
-
-## Stack and layout
-
-- Frontend: Next.js 14 App Router, TypeScript, Tailwind (no component library)
-- Backend: Python FastAPI, Pydantic v2, SQLAlchemy + SQLite (`data/rehearsal.db`)
-- LLM: OpenAI, server-side only; mock path needs no key
-
-```
-/backend     FastAPI — core/{personas,simulate,evaluate,aggregate,llm}
-/frontend    Next.js 14
-/data        transcripts, personas, eval JSON
-/notebooks   01_eval.ipynb + results.md
-/scripts     ingest, personas, seed, eval, capture-screenshots.ts
-```
-
-## Deploy (optional)
-
-Frontend is Vercel-ready (`frontend/vercel.json`). Do not put secrets in the frontend. Set `BACKEND_URL` to a public FastAPI origin (Render/Fly via `Dockerfile` + `render.yaml`, with `FIXTURE_MODE=1` if you want a zero-key demo).
-
-```bash
-cd frontend
-npx vercel          # preview
-npx vercel --prod   # production
-```
+Private proof-of-work unless otherwise noted.

@@ -1,0 +1,830 @@
+{
+  "ticker": "NVDA",
+  "call_date": "2026-05-20",
+  "quarter": "Q1 FY2027",
+  "model_cutoff": "2026-02-16",
+  "method": "fixture-lexical-embeddings",
+  "threshold": 0.55,
+  "grounded": {
+    "threshold": 0.55,
+    "coverage": 0.0,
+    "precision": 0.0,
+    "attribution": 0.0,
+    "n_real": 6,
+    "n_simulated": 33,
+    "n_matched_real": 0,
+    "n_matched_sim": 0,
+    "n_attribution_hits": 0,
+    "matches": []
+  },
+  "ungrounded": {
+    "threshold": 0.55,
+    "coverage": 0.0,
+    "precision": 0.0,
+    "attribution": 0.0,
+    "n_real": 6,
+    "n_simulated": 33,
+    "n_matched_real": 0,
+    "n_matched_sim": 0,
+    "n_attribution_hits": 0,
+    "matches": []
+  },
+  "per_analyst": {
+    "Joe Moore": 0.0,
+    "Ben Reitzes": 0.0,
+    "C.J. Muse": 0.0,
+    "Timothy Arcuri": 0.0,
+    "Stacy Rasgon": 0.0,
+    "Jim Schneider": 0.0
+  },
+  "predicted": [
+    {
+      "asker": "C.J. Muse",
+      "firm": "Cantor Fitzgerald",
+      "slug": "cantor-fitzgerald-muse",
+      "text": "On inference / data center, how durable is the pricing print you just posted?",
+      "sentiment": 5.0
+    },
+    {
+      "asker": "C.J. Muse",
+      "firm": "Cantor Fitzgerald",
+      "slug": "cantor-fitzgerald-muse",
+      "text": "What would cause you to miss the software setup you laid out, particularly around inference / data center?",
+      "sentiment": 5.0
+    },
+    {
+      "asker": "C.J. Muse",
+      "firm": "Cantor Fitzgerald",
+      "slug": "cantor-fitzgerald-muse",
+      "text": "Can you quantify the capex impact on inference / data center versus what was in the prepared remarks?",
+      "sentiment": 5.0
+    },
+    {
+      "asker": "Timothy Arcuri",
+      "firm": "UBS",
+      "slug": "ubs-arcuri",
+      "text": "On inference / data center, how durable is the pricing print you just posted?",
+      "sentiment": 6.0
+    },
+    {
+      "asker": "Timothy Arcuri",
+      "firm": "UBS",
+      "slug": "ubs-arcuri",
+      "text": "What would cause you to miss the software setup you laid out, particularly around inference / data center?",
+      "sentiment": 6.0
+    },
+    {
+      "asker": "Timothy Arcuri",
+      "firm": "UBS",
+      "slug": "ubs-arcuri",
+      "text": "Can you quantify the capex impact on inference / data center versus what was in the prepared remarks?",
+      "sentiment": 6.0
+    },
+    {
+      "asker": "Ben Reitzes",
+      "firm": "Melius",
+      "slug": "melius-reitzes",
+      "text": "On inference / data center, how durable is the pricing print you just posted?",
+      "sentiment": 4.0
+    },
+    {
+      "asker": "Ben Reitzes",
+      "firm": "Melius",
+      "slug": "melius-reitzes",
+      "text": "What would cause you to miss the software setup you laid out, particularly around inference / data center?",
+      "sentiment": 4.0
+    },
+    {
+      "asker": "Ben Reitzes",
+      "firm": "Melius",
+      "slug": "melius-reitzes",
+      "text": "Can you quantify the capex impact on inference / data center versus what was in the prepared remarks?",
+      "sentiment": 4.0
+    },
+    {
+      "asker": "Joe Moore",
+      "firm": "Morgan Stanley",
+      "slug": "morgan-stanley-moore",
+      "text": "On inference / data center, how durable is the pricing print you just posted?",
+      "sentiment": 4.0
+    },
+    {
+      "asker": "Joe Moore",
+      "firm": "Morgan Stanley",
+      "slug": "morgan-stanley-moore",
+      "text": "What would cause you to miss the software setup you laid out, particularly around inference / data center?",
+      "sentiment": 4.0
+    },
+    {
+      "asker": "Joe Moore",
+      "firm": "Morgan Stanley",
+      "slug": "morgan-stanley-moore",
+      "text": "Can you quantify the capex impact on inference / data center versus what was in the prepared remarks?",
+      "sentiment": 4.0
+    },
+    {
+      "asker": "Vivek Arya",
+      "firm": "Bank of America",
+      "slug": "bank-of-america-arya",
+      "text": "On inference / data center, how durable is the pricing print you just posted?",
+      "sentiment": 6.0
+    },
+    {
+      "asker": "Vivek Arya",
+      "firm": "Bank of America",
+      "slug": "bank-of-america-arya",
+      "text": "What would cause you to miss the software setup you laid out, particularly around inference / data center?",
+      "sentiment": 6.0
+    },
+    {
+      "asker": "Vivek Arya",
+      "firm": "Bank of America",
+      "slug": "bank-of-america-arya",
+      "text": "Can you quantify the capex impact on inference / data center versus what was in the prepared remarks?",
+      "sentiment": 6.0
+    },
+    {
+      "asker": "Stacy Rasgon",
+      "firm": "Bernstein",
+      "slug": "bernstein-rasgon",
+      "text": "On inference / data center, how durable is the pricing print you just posted?",
+      "sentiment": 4.0
+    },
+    {
+      "asker": "Stacy Rasgon",
+      "firm": "Bernstein",
+      "slug": "bernstein-rasgon",
+      "text": "What would cause you to miss the software setup you laid out, particularly around inference / data center?",
+      "sentiment": 4.0
+    },
+    {
+      "asker": "Stacy Rasgon",
+      "firm": "Bernstein",
+      "slug": "bernstein-rasgon",
+      "text": "Can you quantify the capex impact on inference / data center versus what was in the prepared remarks?",
+      "sentiment": 4.0
+    },
+    {
+      "asker": "Aaron Rakers",
+      "firm": "Wells Fargo",
+      "slug": "wells-fargo-rakers",
+      "text": "On inference / data center, how durable is the pricing print you just posted?",
+      "sentiment": 7.0
+    },
+    {
+      "asker": "Aaron Rakers",
+      "firm": "Wells Fargo",
+      "slug": "wells-fargo-rakers",
+      "text": "What would cause you to miss the software setup you laid out, particularly around inference / data center?",
+      "sentiment": 7.0
+    },
+    {
+      "asker": "Aaron Rakers",
+      "firm": "Wells Fargo",
+      "slug": "wells-fargo-rakers",
+      "text": "Can you quantify the capex impact on inference / data center versus what was in the prepared remarks?",
+      "sentiment": 7.0
+    },
+    {
+      "asker": "Atif Malik",
+      "firm": "Citi",
+      "slug": "citi-malik",
+      "text": "On supply / manufacturing, how durable is the pricing print you just posted?",
+      "sentiment": 7.0
+    },
+    {
+      "asker": "Atif Malik",
+      "firm": "Citi",
+      "slug": "citi-malik",
+      "text": "What would cause you to miss the software setup you laid out, particularly around supply / manufacturing?",
+      "sentiment": 7.0
+    },
+    {
+      "asker": "Atif Malik",
+      "firm": "Citi",
+      "slug": "citi-malik",
+      "text": "Can you quantify the capex impact on supply / manufacturing versus what was in the prepared remarks?",
+      "sentiment": 7.0
+    },
+    {
+      "asker": "Matt Ramsay",
+      "firm": "Cowen",
+      "slug": "cowen-ramsay",
+      "text": "On inference / data center, how durable is the pricing print you just posted?",
+      "sentiment": 7.0
+    },
+    {
+      "asker": "Matt Ramsay",
+      "firm": "Cowen",
+      "slug": "cowen-ramsay",
+      "text": "What would cause you to miss the software setup you laid out, particularly around inference / data center?",
+      "sentiment": 7.0
+    },
+    {
+      "asker": "Matt Ramsay",
+      "firm": "Cowen",
+      "slug": "cowen-ramsay",
+      "text": "Can you quantify the capex impact on inference / data center versus what was in the prepared remarks?",
+      "sentiment": 7.0
+    },
+    {
+      "asker": "Jim Schneider",
+      "firm": "Goldman Sachs",
+      "slug": "goldman-sachs-schneider",
+      "text": "On inference / data center, how durable is the pricing print you just posted?",
+      "sentiment": 4.0
+    },
+    {
+      "asker": "Jim Schneider",
+      "firm": "Goldman Sachs",
+      "slug": "goldman-sachs-schneider",
+      "text": "What would cause you to miss the software setup you laid out, particularly around inference / data center?",
+      "sentiment": 4.0
+    },
+    {
+      "asker": "Jim Schneider",
+      "firm": "Goldman Sachs",
+      "slug": "goldman-sachs-schneider",
+      "text": "Can you quantify the capex impact on inference / data center versus what was in the prepared remarks?",
+      "sentiment": 4.0
+    },
+    {
+      "asker": "Mark Lipacis",
+      "firm": "Evercore ISI",
+      "slug": "evercore-isi-lipacis",
+      "text": "On demand / volume, how durable is the pricing print you just posted?",
+      "sentiment": 6.0
+    },
+    {
+      "asker": "Mark Lipacis",
+      "firm": "Evercore ISI",
+      "slug": "evercore-isi-lipacis",
+      "text": "What would cause you to miss the software setup you laid out, particularly around demand / volume?",
+      "sentiment": 6.0
+    },
+    {
+      "asker": "Mark Lipacis",
+      "firm": "Evercore ISI",
+      "slug": "evercore-isi-lipacis",
+      "text": "Can you quantify the capex impact on demand / volume versus what was in the prepared remarks?",
+      "sentiment": 6.0
+    }
+  ],
+  "persona": {
+    "threshold": 0.55,
+    "coverage": 0.0,
+    "precision": 0.0,
+    "attribution": 0.0,
+    "n_real": 6,
+    "n_simulated": 33,
+    "n_matched_real": 0,
+    "n_matched_sim": 0,
+    "n_attribution_hits": 0,
+    "matches": []
+  },
+  "generic": {
+    "threshold": 0.55,
+    "coverage": 0.0,
+    "precision": 0.0,
+    "attribution": 0.0,
+    "n_real": 6,
+    "n_simulated": 33,
+    "n_matched_real": 0,
+    "n_matched_sim": 0,
+    "n_attribution_hits": 0,
+    "matches": []
+  },
+  "single_shot": null,
+  "sweep": {
+    "0.45": {
+      "coverage": 0.0,
+      "precision": 0.0,
+      "attribution": 0.0
+    },
+    "0.55": {
+      "coverage": 0.0,
+      "precision": 0.0,
+      "attribution": 0.0
+    },
+    "0.65": {
+      "coverage": 0.0,
+      "precision": 0.0,
+      "attribution": 0.0
+    }
+  },
+  "real_qa": [
+    {
+      "analyst_name": "Joe Moore",
+      "firm": "Morgan Stanley",
+      "question": "Great. Thank you for letting me ask the question. I guess I would like to ask what drove the change in segmentation? what is the philosophy behind giving us the numbers that way? And then can you talk about any competitive differences between the 2 segments and this kind of surprising CPU number that you talked about? How do you see that across the 2 segments as well? Thank you",
+      "mgmt_answer": ""
+    },
+    {
+      "analyst_name": "Ben Reitzes",
+      "firm": "Melius",
+      "question": "Hey, guys. Thank you so much. I wanted to ask Jensen I want to ask you about your philosophy on growth. Your data center business ex China grew about 120% in the quarter, and then you are guiding about 100 CapEx at the hyperscalers is forecast by many, including myself, to, like, grow 90 to a 100% this year. And you talked about data center still on track to be $3 trillion to $4 trillion by the end of the decade. I was just wondering the goal for the company to grow faster than hyperscaler CapEx? Do are you still comfortable in kind of endorsing that view? And do you still see hyperscaler CapEx kind of still growing after this year at a very rapid clip? Thanks a lot",
+      "mgmt_answer": ""
+    },
+    {
+      "analyst_name": "C.J. Muse",
+      "firm": "Cantor Fitzgerald",
+      "question": "Vera Rubin coming soon, and you obviously have great insight into coming updates to Frontier models, new techniques to optimize around diverse AI workloads with investors keenly focused on your market share and inference, how do you see Vera Rubin in your extreme co engineering impacting your share of the inference market, you know, as we look into late 26, 27?",
+      "mgmt_answer": ""
+    },
+    {
+      "analyst_name": "Timothy Arcuri",
+      "firm": "UBS",
+      "question": "Thanks a lot. Jensen, I wanted to ask about the traction you are getting with some of these custom merchant things you are doing, stuff like, you know, CPX and LPX. And I just wanted to ask and see sort of you know, you have talked before about fat synthesis being, I think, 20% of the market. So would imagine you are getting pretty good traction with LPX. So can you just talk about that and maybe, you know, also how that fits into your broader platform strategy? Thanks",
+      "mgmt_answer": ""
+    },
+    {
+      "analyst_name": "Stacy Rasgon",
+      "firm": "Bernstein",
+      "question": "I wanted to go back to the segmentation. So first of all, I am just curious. Where do you put the neo clouds across those 2 segments? Are they in hyperscale, or are they in the AI cloud? Part of me assumes the latter, but I am not so sure. And then but just what is the magnitude of them? I mean, they are both about the same the same magnitude now. It almost sounded to me like you were suggesting that you thought the latter, the ACIE, cloud would grow faster. Maybe going forward than hyperscale. Is that what you are trying to say, do you just see, like, the same kind of growth coming from both segments?",
+      "mgmt_answer": ""
+    },
+    {
+      "analyst_name": "Jim Schneider",
+      "firm": "Goldman Sachs",
+      "question": "Good afternoon. Thanks for taking my question. Back at GTC, I believe you discussed a trillion dollars visibility into both your Rubin and Blackwell platform revenue, but I believe that excluded things like LPX Rubin CPX, the Vera CPU racks. Could you maybe give us a sense about whether the Vera CPUs are going to be the biggest source of upside above and beyond that $1 trillion Are you contemplating other sort of combinations of products, including CPUs that would allow you to gain an even greater share of that total TAM. Thank you. In terms of in terms of incremental above the trillion, I would say, 1, the continued growing of share of the frontier AI models I am expecting to, grow more share and so I am expecting that to grow",
+      "mgmt_answer": ""
+    }
+  ],
+  "headline": "On NVDA Q1 FY2027 (2026-05-20), grounded personas anticipated 0 of 6 actual question topics (cosine 0.55).",
+  "personas": [
+    {
+      "name": "C.J. Muse",
+      "firm": "Cantor Fitzgerald",
+      "slug": "cantor-fitzgerald-muse",
+      "ticker": "NVDA",
+      "question_ids": [
+        "nvda-2023-02-22-evercore-isi-muse-2",
+        "nvda-2024-05-22-cantor-fitzgerald-muse-8",
+        "nvda-2024-08-28-cantor-fitzgerald-muse-6",
+        "nvda-2024-11-20-cantor-fitzgerald-muse-0",
+        "nvda-2025-02-26-cantor-fitzgerald-muse-0",
+        "nvda-2025-05-28-cantor-fitzgerald-muse-1",
+        "nvda-2025-08-27-cantor-fitzgerald-muse-0",
+        "nvda-2025-11-19-cantor-fitzgerald-muse-1"
+      ],
+      "coverage_themes": [
+        "inference / data center",
+        "supply / manufacturing",
+        "guidance / outlook",
+        "competition",
+        "demand / volume"
+      ],
+      "style": {
+        "typical_length_words": 146,
+        "question_type_mix": {
+          "forward": 0.125,
+          "numeric": 0.25,
+          "open": 0.625
+        }
+      },
+      "persona_card": "C.J. Muse (Cantor Fitzgerald) asked 8 corpus questions, typically about inference / data center, supply / manufacturing, guidance / outlook, competition, demand / volume. Claims here are limited to those questions ([nvda-2024-05-22-cantor-fitzgerald-muse-8], [nvda-2024-08-28-cantor-fitzgerald-muse-6], [nvda-2024-11-20-cantor-fitzgerald-muse-0], [nvda-2025-02-26-cantor-fitzgerald-muse-0], [nvda-2025-05-28-cantor-fitzgerald-muse-1], [nvda-2025-08-27-cantor-fitzgerald-muse-0]).",
+      "last_seen": "2025-11-19",
+      "coverage_focus": "inference / data center",
+      "question_style": "direct, historically grounded in their own Q&A",
+      "recurring_concerns": [
+        "inference / data center",
+        "supply / manufacturing",
+        "guidance / outlook",
+        "competition",
+        "demand / volume"
+      ],
+      "example_questions": [
+        "Yeah. Good afternoon. Thank you for taking the question. I guess, Jensen, you talked about ChatGPT as an inflection point kind of like the iPhone. And so curious, part A, how have your conversations evolved post ChatGPT with hyperscale and large-scale enterprises? And then secondly, as you think about Hopper with the transformative engine and Grace with high-bandwidth memory, how have you kind of your outlook for growth for those two product cycles evolved in the last few months? Thanks so much",
+        "Yeah, good afternoon. Thank you for taking the question. I guess, Jensen, a bit of a longer-term question. I know Blackwell hasn't even launched yet, but obviously, investors are forward-looking. And amid rising potential competition from GPUs and custom ASICs, how are you thinking about NVIDIA's pace of innovation? And your million-fold scaling over the last decade, truly impressive, CUDA, precision, Grace, Cohere, and connectivity. When you look forward, what frictions need to be solved in the coming decade? And I guess maybe more importantly, what are you willing to share with us today?",
+        "Yeah. Good afternoon. Thank you for taking the question. You've embarked on a remarkable annual product cadence with challenges only likely becoming more and more, given rising complexity in a rather limit advanced package world. So, curious, if you take a step back, how does this backdrop alter your thinking around potentially greater vertical integration, supply chain partnerships, and then taking through a consequential impact to your margin profile? Thank you",
+        "Yeah. Good afternoon. Thank you for taking the question. I guess just a question for you on the debate around whether scaling for large language models have stalled. Obviously, we're very early here, but would love to hear your thoughts on this front. How are you helping your customers as they work through these issues? And then obviously, part of the context here is we're discussing clusters that have yet to benefit from Blackwell. So, is this driving even greater demand for Blackwell? Thank you"
+      ],
+      "archetype": false
+    },
+    {
+      "name": "Timothy Arcuri",
+      "firm": "UBS",
+      "slug": "ubs-arcuri",
+      "ticker": "NVDA",
+      "question_ids": [
+        "nvda-2023-02-22-ubs-arcuri-4",
+        "nvda-2024-05-22-ubs-arcuri-1",
+        "nvda-2024-08-28-ubs-arcuri-3",
+        "nvda-2024-11-20-ubs-arcuri-1",
+        "nvda-2025-02-26-ubs-arcuri-4",
+        "nvda-2025-05-28-ubs-arcuri-3",
+        "nvda-2025-08-27-ubs-arcuri-7",
+        "nvda-2025-11-19-ubs-arcuri-4"
+      ],
+      "coverage_themes": [
+        "inference / data center",
+        "supply / manufacturing",
+        "China / export",
+        "margins / mix",
+        "competition"
+      ],
+      "style": {
+        "typical_length_words": 136,
+        "question_type_mix": {
+          "numeric": 0.5,
+          "competitive": 0.125,
+          "open": 0.375
+        }
+      },
+      "persona_card": "Timothy Arcuri (UBS) asked 8 corpus questions, typically about inference / data center, supply / manufacturing, China / export, margins / mix, competition. Claims here are limited to those questions ([nvda-2024-05-22-ubs-arcuri-1], [nvda-2024-08-28-ubs-arcuri-3], [nvda-2024-11-20-ubs-arcuri-1], [nvda-2025-02-26-ubs-arcuri-4], [nvda-2025-05-28-ubs-arcuri-3], [nvda-2025-08-27-ubs-arcuri-7]).",
+      "last_seen": "2025-11-19",
+      "coverage_focus": "inference / data center",
+      "question_style": "direct, historically grounded in their own Q&A",
+      "recurring_concerns": [
+        "inference / data center",
+        "supply / manufacturing",
+        "China / export",
+        "margins / mix",
+        "competition"
+      ],
+      "example_questions": [
+        "Thanks a lot. Jensen, I had a question about what this all does to your TAM. Most of the focus right now is on text, but obviously, there are companies doing a lot of training on video and music. They're working on models there. And it seems like somebody who's training these big models has maybe, on the high end, at least 10,000 GPUs in the cloud that they've contracted and maybe tens of thousands of more to inference a widely deployed model. So it seems like the incremental TAM is easily in the several hundred thousands of GPUs and easily in the tens of billions of dollars. But I'm kind of wondering what this does to the TAM numbers you gave last year. I think you said $300 billion hardware TAM and $300 billion software TAM. So how do you kind of think about what the new TAM would be? Thanks",
+        "Thanks a lot. I wanted to ask, Jensen, about the deployment of Blackwell versus Hopper just given the system's nature and all the demand for GB that you have. How does the deployment of this stuff differ from Hopper? I guess I ask because liquid cooling at scale hasn't been done before, and there's some engineering challenges both at the node level and within the data center. So, do these complexities sort of elongate the transition? And how do you sort of think about how that's all going? Thanks",
+        "Thanks a lot. I had a question on the shape of the revenue growth, both near and longer term. I know Colette, you did increase opex for the year. And if I look at the increase in your purchase commitments and your supply obligations, that's also quite bullish. On the other hand, there's some school of thought that not that many customers really seem ready for liquid cooling, and I do recognize that some of these racks can be air-cooled. But Jensen, is that something to consider sort of on the shape of how Blackwell is going to ramp? And then I guess when you look beyond next year, which is obviously going to be a great year and you look into '26, do you worry about any other gating factors like, say, the power supply chain or at some point, models start to get smaller? I'm just wondering if you can speak to that. Thanks",
+        "Thanks a lot. I'm wondering if you can talk about the trajectory of how Blackwell is going to ramp this year. I know Jensen, you did just talk about Blackwell being better than -- I think you had said several billions of dollars in January. It sounds like you're going to do more than that. But I think in recent months also, you said that Blackwell crosses over Hopper in the April quarter. So, I guess I had two questions. First of all, is that still the right way to think about it, that Blackwell will cross over Hopper in April? And then Colette, you kind of talked about Blackwell bringing down gross margin to the low 70s as it ramps. So, I guess if April is the crossover, is that the worst of the pressure on gross margin? So, you're going to be kind of in the low 70s as soon as April. I'm just wondering if you can sort of shape that for us. Thanks"
+      ],
+      "archetype": false
+    },
+    {
+      "name": "Ben Reitzes",
+      "firm": "Melius",
+      "slug": "melius-reitzes",
+      "ticker": "NVDA",
+      "question_ids": [
+        "nvda-2024-08-28-melius-reitzes-5",
+        "nvda-2024-11-20-melius-reitzes-7",
+        "nvda-2024-11-20-melius-reitzes-9",
+        "nvda-2025-02-26-melius-reitzes-5",
+        "nvda-2025-05-28-melius-reitzes-2",
+        "nvda-2025-08-27-melius-reitzes-2",
+        "nvda-2025-11-19-melius-reitzes-2"
+      ],
+      "coverage_themes": [
+        "inference / data center",
+        "China / export",
+        "capex / cash",
+        "demand / volume",
+        "supply / manufacturing"
+      ],
+      "style": {
+        "typical_length_words": 239,
+        "question_type_mix": {
+          "open": 0.286,
+          "numeric": 0.714
+        }
+      },
+      "persona_card": "Ben Reitzes (Melius) asked 7 corpus questions, typically about inference / data center, China / export, capex / cash, demand / volume, supply / manufacturing. Claims here are limited to those questions ([nvda-2024-08-28-melius-reitzes-5], [nvda-2024-11-20-melius-reitzes-7], [nvda-2024-11-20-melius-reitzes-9], [nvda-2025-02-26-melius-reitzes-5], [nvda-2025-05-28-melius-reitzes-2], [nvda-2025-08-27-melius-reitzes-2]).",
+      "last_seen": "2025-11-19",
+      "coverage_focus": "inference / data center",
+      "question_style": "direct, historically grounded in their own Q&A",
+      "recurring_concerns": [
+        "inference / data center",
+        "China / export",
+        "capex / cash",
+        "demand / volume",
+        "supply / manufacturing"
+      ],
+      "example_questions": [
+        "Yeah. Hey, thanks a lot for the question. I wanted to ask about the geographies. There was the 10-Q that came out, and the United States was down sequentially while several Asian geographies were up a lot sequentially. Just wondering what the dynamics are there. And obviously, China did very well. You mentioned it in your remarks. What are the puts and takes? And then I just wanted to clarify from Stacy's question if that means the sequential overall revenue growth rates for the company accelerate in the fourth quarter, given all those favorable revenue dynamics. Thanks",
+        "Yeah. Hi. Thanks a lot for the question. I wanted to ask Colette and Jensen with regard to sequential growth. So, very strong sequential growth this quarter, and you're guiding to about 7%. Do your comments on Blackwell imply that we reaccelerate from there as you get more supply just in the first half, there would be some catch-up. So, I was wondering how prescriptive you could be there. And then, Jensen, just overall with the change in administration that's going to take place here in the U.S. and the China situation, have you gotten any sense or any conversations about tariffs or anything with regard to your China business? Any sense of what may or may not go on? It's probably too early, but wondering if you had any thoughts there. Thanks so much",
+        "# Nvidia (NVDA) Q3 2025 Earnings Call Transcript NVDA earnings call for the period ending September 30, 2024. By Motley Fool Transcribing \u2013 Nov 20, 2024 at 9:00PM EST",
+        "Yeah. Hi. Ben Reitzes here. Hey, thanks a lot for the question. Jensen, it's a geography-related question. You did a great job explaining some of the demand underlying factors here on the strength. But U.S. was up about $5 billion or so sequentially. And I think there is a concern about whether U.S. can pick up the slack if there's regulations toward other geographies. And I was just wondering, as we go throughout the year, if this kind of surge in the U.S. continues and it's going to be -- whether that's OK. And if that underlies your growth rate, how can you keep growing so fast with this mix shift toward the U.S.? Your guidance looks like China is probably up sequentially. So, just wondering if you could go through that dynamic and maybe collect can weigh in. Thanks a lot"
+      ],
+      "archetype": false
+    },
+    {
+      "name": "Joe Moore",
+      "firm": "Morgan Stanley",
+      "slug": "morgan-stanley-moore",
+      "ticker": "NVDA",
+      "question_ids": [
+        "nvda-2023-02-22-morgan-stanley-moore-8",
+        "nvda-2024-05-22-morgan-stanley-moore-3",
+        "nvda-2024-08-28-morgan-stanley-moore-1",
+        "nvda-2024-11-20-morgan-stanley-moore-4",
+        "nvda-2025-02-26-jpmorgan-moore-1",
+        "nvda-2025-08-27-morgan-stanley-moore-3",
+        "nvda-2025-11-19-morgan-stanley-moore-0"
+      ],
+      "coverage_themes": [
+        "inference / data center",
+        "demand / volume",
+        "China / export",
+        "margins / mix",
+        "supply / manufacturing"
+      ],
+      "style": {
+        "typical_length_words": 85,
+        "question_type_mix": {
+          "numeric": 0.429,
+          "open": 0.571
+        }
+      },
+      "persona_card": "Joe Moore (Morgan Stanley) asked 7 corpus questions, typically about inference / data center, demand / volume, China / export, margins / mix, supply / manufacturing. Claims here are limited to those questions ([nvda-2024-05-22-morgan-stanley-moore-3], [nvda-2024-08-28-morgan-stanley-moore-1], [nvda-2024-11-20-morgan-stanley-moore-4], [nvda-2025-02-26-jpmorgan-moore-1], [nvda-2025-08-27-morgan-stanley-moore-3], [nvda-2025-11-19-morgan-stanley-moore-0]).",
+      "last_seen": "2025-11-19",
+      "coverage_focus": "inference / data center",
+      "question_style": "direct, historically grounded in their own Q&A",
+      "recurring_concerns": [
+        "inference / data center",
+        "demand / volume",
+        "China / export",
+        "margins / mix",
+        "supply / manufacturing"
+      ],
+      "example_questions": [
+        "Great. Thank you. Jensen, you talked about the sort of 1 million times improvement in your ability to train these models over the last decade. Can you give us some insight into what that looks like in the next few years and to the extent that some of your customers with these large language models are talking about 100x the complexity over that kind of time frame. I know Hopper is six x better transformer performance. But what can you do to scale that up? And how much of that just reflects that it's going to be a much larger hardware expense down the road?",
+        "Great. Thank you. Understanding what you just said about how strong demand is, you have a lot of demand for H200 and for Blackwell products. Do you anticipate any kind of pause with Hopper and H100 as you sort of migrate to those products? Will people wait for those new products, which would be a good product to have? Or do you think there's enough demand for H100 to sustain growth?",
+        "Great. Thank you. Jensen, in the press release, you talked about Blackwell anticipation being incredible. But it seems like Hopper demand is also really strong. I mean, you're guiding for a very strong quarter without Blackwell in October. So, how long do you see sort of coexisting strong demand for both? And can you talk about the transition to Blackwell? Do you see people intermixing clusters? Do you think most of the Blackwell activities, new clusters? Just some sense of what that transition looks like",
+        "Great. Thank you. I wonder if you could talk a little bit about what you're seeing in the inference market. You've talked about Strawberry and some of the ramifications of longer scaling influence projects. But you've also talked about the possibility that as some of these Hopper clusters age, that you could use some of the Hopper chips for inference. So, I guess do you expect inference to outgrow training in the next kind of 12 months time frame? And just generally, your thoughts there"
+      ],
+      "archetype": false
+    },
+    {
+      "name": "Vivek Arya",
+      "firm": "Bank of America",
+      "slug": "bank-of-america-arya",
+      "ticker": "NVDA",
+      "question_ids": [
+        "nvda-2023-02-22-bank-of-america-arya-1",
+        "nvda-2024-05-22-bank-of-america-arya-2",
+        "nvda-2024-08-28-bank-of-america-arya-0",
+        "nvda-2024-11-20-bank-of-america-arya-2",
+        "nvda-2025-02-26-bank-of-america-arya-2",
+        "nvda-2025-05-28-bank-of-america-arya-0",
+        "nvda-2025-08-27-bank-of-america-arya-1"
+      ],
+      "coverage_themes": [
+        "inference / data center",
+        "competition",
+        "China / export",
+        "margins / mix",
+        "robotics / optimus"
+      ],
+      "style": {
+        "typical_length_words": 214,
+        "question_type_mix": {
+          "competitive": 0.286,
+          "numeric": 0.429,
+          "open": 0.286
+        }
+      },
+      "persona_card": "Vivek Arya (Bank of America) asked 7 corpus questions, typically about inference / data center, competition, China / export, margins / mix, robotics / optimus. Claims here are limited to those questions ([nvda-2024-05-22-bank-of-america-arya-2], [nvda-2024-08-28-bank-of-america-arya-0], [nvda-2024-11-20-bank-of-america-arya-2], [nvda-2025-02-26-bank-of-america-arya-2], [nvda-2025-05-28-bank-of-america-arya-0], [nvda-2025-08-27-bank-of-america-arya-1]).",
+      "last_seen": "2025-08-27",
+      "coverage_focus": "inference / data center",
+      "question_style": "direct, historically grounded in their own Q&A",
+      "recurring_concerns": [
+        "inference / data center",
+        "competition",
+        "China / export",
+        "margins / mix",
+        "robotics / optimus"
+      ],
+      "example_questions": [
+        "Thank you. Just wanted to clarify, Colette, if you meant data center could grow on a year-on-year basis also in Q1? And then Jensen, my main question kind of relate to two small related ones. The computing intensity for generative AI, if it is very high, does it limit the market size to just a handful of hyperscalers? And on the other extreme, if the market gets very large, then doesn't it attract more competition for NVIDIA from cloud ASICs or other accelerator options that are out there in the market?",
+        "Thanks for taking my question. Jensen, how are you ensuring that there is enough utilization of your products and that there isn't a pull ahead or a holding behavior because of tight supply, competition, or other factors? Basically, what checks have you built in the system to give us confidence that monetization is keeping pace with your really very strong shipment growth?",
+        "Thanks for taking my question. Jensen, you mentioned in the prepared comments that there's a change in the Blackwell GPU mask. I'm curious, are there any other incremental changes in back-end packaging or anything else? And I think related, you suggested that you could ship several billion dollars of Blackwell in Q4 despite the change in the design. Is it because all these issues will be solved by then? Just help us size what is the overall impact of any changes in Blackwell timing, what that means to your kind of revenue profile and how are customers reacting to it",
+        "Thanks for taking my question. Colette, just to clarify, do you think it's a fair assumption to think NVIDIA could recover to kind of mid-70s gross margin in the back half of calendar '25? Just wanted to clarify that. And then Jensen, my main question, historically, when we have seen hardware deployment cycles, they have inevitably included some digestion along the way. When do you think we get to that phase? Or is it just too premature to discuss that because you're just at the start of Blackwell? So, how many quarters of shipments do you think is required to kind of satisfy this first wave? Can you continue to grow this into calendar '26? Just how should we be prepared to see what we have seen historically, right, a period of digestion along the way of a long-term kind of secular hardware deployment?"
+      ],
+      "archetype": false
+    },
+    {
+      "name": "Stacy Rasgon",
+      "firm": "Bernstein",
+      "slug": "bernstein-rasgon",
+      "ticker": "NVDA",
+      "question_ids": [
+        "nvda-2023-02-22-bernstein-rasgon-5",
+        "nvda-2024-05-22-bernstein-rasgon-0",
+        "nvda-2024-08-28-bernstein-rasgon-4",
+        "nvda-2024-11-20-bernstein-rasgon-3",
+        "nvda-2025-08-27-bernstein-rasgon-5",
+        "nvda-2025-11-19-bernstein-rasgon-5"
+      ],
+      "coverage_themes": [
+        "inference / data center",
+        "margins / mix",
+        "demand / volume",
+        "supply / manufacturing",
+        "China / export"
+      ],
+      "style": {
+        "typical_length_words": 123,
+        "question_type_mix": {
+          "numeric": 0.833,
+          "forward": 0.167
+        }
+      },
+      "persona_card": "Stacy Rasgon (Bernstein) asked 6 corpus questions, typically about inference / data center, margins / mix, demand / volume, supply / manufacturing, China / export. Claims here are limited to those questions ([nvda-2024-05-22-bernstein-rasgon-0], [nvda-2024-08-28-bernstein-rasgon-4], [nvda-2024-11-20-bernstein-rasgon-3], [nvda-2025-08-27-bernstein-rasgon-5], [nvda-2025-11-19-bernstein-rasgon-5], [nvda-2023-02-22-bernstein-rasgon-5]).",
+      "last_seen": "2025-11-19",
+      "coverage_focus": "inference / data center",
+      "question_style": "direct, historically grounded in their own Q&A",
+      "recurring_concerns": [
+        "inference / data center",
+        "margins / mix",
+        "demand / volume",
+        "supply / manufacturing",
+        "China / export"
+      ],
+      "example_questions": [
+        "Hi, guys. Thanks for taking my questions. I have a clarification and then a question both for Colette. The clarification, you said H100 revenue's higher than A100. Was that an overall statement? Or was that at the same point in time like after two-quarters of shipments? And then for my actual question. I wanted to ask about auto, specifically the Mercedes opportunity. The Mercedes had an event today, and they were talking about software revenues for their MB Drive that could be single digit or low billion euros by mid-decade and mid-billion euros by the end of the decade. And I know you guys were supposedly splitting the software revenues 50-50. Is that kind of the order of magnitude of software revenues from the Mercedes deal that you guys are thinking of and over that similar time frame? Is that how we should be modeling that? Thank you",
+        "Hi, guys. Thanks for taking my questions. My first one, I wanted to drill a little bit into the Blackwell comment that it's in full production now. What does that suggest with regard to shipments and delivery timing if that product is -- it doesn't sound like it's sampling anymore. What does that mean when that's actually in customers' hands if it's in production now? Got it. So, this year, we will see Blackwell revenue, it sounds like",
+        "Hi, guys. Thanks for taking my question. So, I have two short questions for Colette. The first several billion dollars of Blackwell revenue in Q4, is that additive? You said you expected Hopper demand to strengthen in the second half. Does that mean Hopper strengthens Q3 to Q4 as well on top of Blackwell adding several billion dollars? And the second question on gross margins. If I have mid-70s for the year, let's say, where I want to draw that, if I have 75 for the year, I'd be something like 71 to 72 for Q4, somewhere in that range. Is that the kind of exit rate for gross margins that you're expecting? And how should we think about the drivers of gross margin evolution into next year as Blackwell ramps? And I mean, hopefully, I guess the yields and the inventory reserves and everything come up",
+        "Hi, guys. Thanks for taking my questions. Colette, I had a clarification and a question for you. The clarification, just when you say low 70s gross margins, does 73.5% count as low 70s, or do you have something else in mind? And for my question, you're guiding total revenues, and so I mean, total data center revenues in the next quarter must be up several billion dollars. But it sounds like Blackwell now should be up more than that. But you also said Hopper was still strong, so like is Hopper down sequentially next quarter? And if it is, like why? Is it because of the supply constraints? China has been pretty strong. Is China is kind of rolling off a bit into Q4? So any color you can give us on sort of the Blackwell ramp and the Blackwell versus Hopper behavior into Q4 would be really helpful. Thank you"
+      ],
+      "archetype": false
+    },
+    {
+      "name": "Aaron Rakers",
+      "firm": "Wells Fargo",
+      "slug": "wells-fargo-rakers",
+      "ticker": "NVDA",
+      "question_ids": [
+        "nvda-2023-02-22-wells-fargo-rakers-0",
+        "nvda-2024-08-28-wells-fargo-rakers-7",
+        "nvda-2024-11-20-wells-fargo-rakers-5",
+        "nvda-2025-02-26-wells-fargo-rakers-6",
+        "nvda-2025-08-27-wells-fargo-rakers-4"
+      ],
+      "coverage_themes": [
+        "inference / data center",
+        "margins / mix",
+        "demand / volume"
+      ],
+      "style": {
+        "typical_length_words": 134,
+        "question_type_mix": {
+          "numeric": 0.6,
+          "open": 0.4
+        }
+      },
+      "persona_card": "Aaron Rakers (Wells Fargo) asked 5 corpus questions, typically about inference / data center, margins / mix, demand / volume. Claims here are limited to those questions ([nvda-2024-08-28-wells-fargo-rakers-7], [nvda-2024-11-20-wells-fargo-rakers-5], [nvda-2025-02-26-wells-fargo-rakers-6], [nvda-2025-08-27-wells-fargo-rakers-4], [nvda-2023-02-22-wells-fargo-rakers-0]).",
+      "last_seen": "2025-08-27",
+      "coverage_focus": "inference / data center",
+      "question_style": "direct, historically grounded in their own Q&A",
+      "recurring_concerns": [
+        "inference / data center",
+        "margins / mix",
+        "demand / volume"
+      ],
+      "example_questions": [
+        "Yeah. Thanks for taking the question. Clearly, on this call, a key focal point is going to be the monetization effect of your software and cloud strategy. I think as we look at it, I think, straight up, the enterprise AI software suite, I think, is priced at around $6,000 per CPU socket. I think you've got pricing metrics a little bit higher for the cloud consumption model. I'm just curious, Colette, how do we start to think about that monetization contribution to the company's business model over the next couple of quarters relative to, I think, in the past, you've talked like a couple of hundred million or so? Just curious if you can unpack that a little bit",
+        "Yes. Thanks for taking the question. I wanted to go back into the Blackwell product cycle. One of the questions that we tend to get asked is how you see the rack scale system mix dynamic as you think about leveraging NVLink, you think about GB NVL72 and how that go-to-market dynamic looks as far as the Blackwell product cycle. I guess to put it simply, how do you see that mix of rack scale systems as we start to think about the Blackwell cycle playing out?",
+        "Yeah. Thanks for taking the question. I wanted to ask you as we kind of focus on the Blackwell cycle and think about the data center business. When I look at the results this last quarter, Colette, you mentioned that obviously, the networking business was down about 15% sequentially. But then your comments were that you were seeing very strong demand. You mentioned also that you had multiple cloud CFP design wins for these large-scale clusters. So, I'm curious if you could unpack what's going on in the Networking business and where maybe you've seen some constraints and just your confidence in the pace of Spectrum-X progressing to that multiple billions of dollars that you previously had talked about. Thank you",
+        "Your next question comes from Mark Lipacis with Evercore ISI. Hi. It's Mark. Thanks for taking the question. I had a clarification and a question. Colette up for the clarification. Did you say that enterprise within the data center grew 2x year on year for the January quarter? And if so, does that -- would that make it the fast faster growing than the hyperscalers? And then, Jensen, for you, the question, hyperscalers are the biggest purchasers of your solutions, but they buy equipment for both internal and external workloads, external workflows being cloud services that enterprise is used. So, the question is, can you give us a sense of how that hyperscaler spend splits between that external workload and internal? And as these new AI workflows and applications come up, would you expect enterprises to become a larger part of that consumption mix? And does that impact how you develop your service, your ecosystem? Thank you Follow-up: Yeah. Thanks for letting me back in. Jensen, I'm curious as we now approach the two-year anniversary of really the Hopper inflection that you saw in 2023 in GenAI in general. And when we think about the road map you have in front of us, how do you think about the infrastructure that's been deployed from a replacement cycle perspective and whether if it's GB300 or if it's the Rubin cycle where we start to see maybe some refresh opportunity? I'm just curious how you look at that"
+      ],
+      "archetype": false
+    },
+    {
+      "name": "Atif Malik",
+      "firm": "Citi",
+      "slug": "citi-malik",
+      "ticker": "NVDA",
+      "question_ids": [
+        "nvda-2023-02-22-citi-malik-7",
+        "nvda-2024-11-20-citi-malik-6",
+        "nvda-2025-02-26-citi-malik-7"
+      ],
+      "coverage_themes": [
+        "supply / manufacturing",
+        "inference / data center",
+        "margins / mix",
+        "demand / volume"
+      ],
+      "style": {
+        "typical_length_words": 86,
+        "question_type_mix": {
+          "open": 0.333,
+          "numeric": 0.333,
+          "forward": 0.333
+        }
+      },
+      "persona_card": "Atif Malik (Citi) asked 3 corpus questions, typically about supply / manufacturing, inference / data center, margins / mix, demand / volume. Claims here are limited to those questions ([nvda-2024-11-20-citi-malik-6], [nvda-2025-02-26-citi-malik-7], [nvda-2023-02-22-citi-malik-7]).",
+      "last_seen": "2025-02-26",
+      "coverage_focus": "supply / manufacturing",
+      "question_style": "direct, historically grounded in their own Q&A",
+      "recurring_concerns": [
+        "supply / manufacturing",
+        "inference / data center",
+        "margins / mix",
+        "demand / volume"
+      ],
+      "example_questions": [
+        "Hi. Thank you for taking my question. Colette, I have a question on data center. You saw some weakness on build plan in the January quarter, but you're guiding to year-over-year acceleration in April and through the year. So if you can just rank order for us the confidence in the acceleration. Is that based on your H100 ramp or generative AI sales coming through or the new AI services model? And also, if you can talk about what you're seeing on the enterprise vertical",
+        "Thank you for taking my question. I have two quick ones for Colette. Colette, on the last earnings call, you mentioned that sovereign demand is in low double-digit billions. Can you provide an update on that? And then can you explain the supply constrained situation in gaming? Is that because you're shifting your supply toward data center?",
+        "Hi. Thank you for taking my question. I have a follow-up question on gross margins for Colette. So, I understand there are many moving parts the Blackwell yields, NVLink 72, and Ethernet mix. And you kind of tipped to the earlier question the April quarter is the bottom, but second half would have to ramp like 200 basis points per quarter to get to the mid-70s range that you're giving for the end of the fiscal year. And we still don't know much about tariff impact to broader semiconductor, so what kind of gives you the confidence in that trajectory in the back half of this year?"
+      ],
+      "archetype": false
+    },
+    {
+      "name": "Matt Ramsay",
+      "firm": "Cowen",
+      "slug": "cowen-ramsay",
+      "ticker": "NVDA",
+      "question_ids": [
+        "nvda-2023-02-22-cowen-ramsay-3",
+        "nvda-2024-05-22-cowen-ramsay-4",
+        "nvda-2024-08-28-cowen-ramsay-2"
+      ],
+      "coverage_themes": [
+        "inference / data center",
+        "margins / mix",
+        "capex / cash",
+        "competition"
+      ],
+      "style": {
+        "typical_length_words": 174,
+        "question_type_mix": {
+          "open": 0.333,
+          "numeric": 0.333,
+          "competitive": 0.333
+        }
+      },
+      "persona_card": "Matt Ramsay (Cowen) asked 3 corpus questions, typically about inference / data center, margins / mix, capex / cash, competition. Claims here are limited to those questions ([nvda-2024-05-22-cowen-ramsay-4], [nvda-2024-08-28-cowen-ramsay-2], [nvda-2023-02-22-cowen-ramsay-3]).",
+      "last_seen": "2024-08-28",
+      "coverage_focus": "inference / data center",
+      "question_style": "direct, historically grounded in their own Q&A",
+      "recurring_concerns": [
+        "inference / data center",
+        "margins / mix",
+        "capex / cash",
+        "competition"
+      ],
+      "example_questions": [
+        "Thank you very much. Good afternoon. Jensen, I wanted to ask a couple of questions on the DGX Cloud. And I guess, we're all talking about the drivers of the services and the compute that you're going to host on top of these services with the different hyperscalers. But I think we've been kind of watching and wondering when your data center business might transition to more of a systems level business, meaning pairing and D-Link InfiniBand with your Hopper product, with your Grace product, and selling things more on a systems level. I wonder if you could step back, over the next two or three years, how do you think the mix of business in your data center segment evolves from maybe selling cards to systems and software? And what can that mean for the margins of that business over time? Thank you",
+        "Thank you very much. Good afternoon, everyone. Jensen, I've been in the data center industry my whole career. I've never seen the velocity that you guys are introducing new platforms at the same combination of the performance jumps that you're getting, I mean, 5x in training, some of the stuff you talked about at GTC up to 30x in inference. And it's an amazing thing to watch but it also creates an interesting juxtaposition where the current generation of product that your customers are spending billions of dollars on is going to be not as competitive with your new stuff very, very much more quickly than the depreciation cycle of that product. So, I'd like you to, if you wouldn't mind, speak a little bit about how you're seeing that situation evolve itself with customers. As you move to Blackwell, they're going to have very large installed bases, obviously software compatible, but large installed bases of product that's not nearly as performant as your new generation stuff. And it'd be interesting to hear what you see happening with customers along that path. Thank you",
+        "Thank you very much. Good afternoon, everybody. Jensen, I wanted to kind of circle back to an earlier question about the debate that investors are having about the ROI on all of this capex. And hopefully, this question and the distinction will make some sense. But what I'm having discussions about is with like the percentage of folks that you see that are spending all of this money and looking to sort of push the frontier toward AGI convergence and, as you just said, a new plateau in capability, and they're going to spend regardless to get to that level of capability because it opens up so many doors for the industry and for their company versus customers that are really, really focused today on capex versus ROI. I don't know if that distinction makes sense. I'm just trying to get a sense of how you're seeing the priorities of people that are putting the dollars in the ground on this new technology and what their priorities are and their time frames are for that investment. Thanks"
+      ],
+      "archetype": false
+    },
+    {
+      "name": "Jim Schneider",
+      "firm": "Goldman Sachs",
+      "slug": "goldman-sachs-schneider",
+      "ticker": "NVDA",
+      "question_ids": [
+        "nvda-2025-08-27-goldman-sachs-schneider-6",
+        "nvda-2025-11-19-goldman-sachs-schneider-3"
+      ],
+      "coverage_themes": [
+        "inference / data center"
+      ],
+      "style": {
+        "typical_length_words": 92,
+        "question_type_mix": {
+          "competitive": 0.5,
+          "numeric": 0.5
+        }
+      },
+      "persona_card": "Jim Schneider (Goldman Sachs) asked 2 corpus questions, typically about inference / data center. Claims here are limited to those questions ([nvda-2025-08-27-goldman-sachs-schneider-6], [nvda-2025-11-19-goldman-sachs-schneider-3]).",
+      "last_seen": "2025-11-19",
+      "coverage_focus": "inference / data center",
+      "question_style": "direct, historically grounded in their own Q&A",
+      "recurring_concerns": [
+        "inference / data center"
+      ],
+      "example_questions": [
+        "Good afternoon. Thanks for taking my question. You\u2019ve been very clear about the reasoning model opportunity that you see, and you\u2019ve also been relatively clear about the technical specs for Rubin. But maybe you could provide a little bit of context about how you view the Rubin product transition going forward. What incremental capability does that offer to customers? And would you say that Rubin is a bigger, or smaller, or similar step up in terms of performance for a capability perspective relative to what we saw at Blackwell? Thank you",
+        "Afternoon. Thanks for taking my question. In the past, you've talked about roughly 40% of your shipments tied to AI inference I'm wondering as you look forward into next year, where do you expect that percentage could go in say a year's time? And can you maybe address the Rubin CPX product you expect to introduce next year and contextualize that? How big of the overall TAM you expect that can take and maybe talk about some of the target customer applications for that specific product? Thank you"
+      ],
+      "archetype": false
+    },
+    {
+      "name": "Mark Lipacis",
+      "firm": "Evercore ISI",
+      "slug": "evercore-isi-lipacis",
+      "ticker": "NVDA",
+      "question_ids": [
+        "nvda-2023-02-22-jefferies-lipacis-6",
+        "nvda-2024-05-22-evercore-isi-lipacis-5"
+      ],
+      "coverage_themes": [
+        "demand / volume",
+        "inference / data center"
+      ],
+      "style": {
+        "typical_length_words": 175,
+        "question_type_mix": {
+          "open": 1.0
+        }
+      },
+      "persona_card": "Mark Lipacis (Evercore ISI) asked 2 corpus questions, typically about demand / volume, inference / data center. Claims here are limited to those questions ([nvda-2024-05-22-evercore-isi-lipacis-5], [nvda-2023-02-22-jefferies-lipacis-6]).",
+      "last_seen": "2024-05-22",
+      "coverage_focus": "demand / volume",
+      "question_style": "direct, historically grounded in their own Q&A",
+      "recurring_concerns": [
+        "demand / volume",
+        "inference / data center"
+      ],
+      "example_questions": [
+        "Hi. Thanks for taking my question. I think for you, Jensen, it seems like every year a new workload comes out and drives demand for your process or your ecosystem cycles. And if I think back facial recognition and then recommendation engines, natural language processing, Omniverse and now generative AI engines, can you share with us your view? Is this what we should expect going forward, like a brand-new workload that drives demand to the next level for your products? And the reason I ask is because I found it interesting your comments in your script where you mentioned that your kind of view about the demand that generative AI is going to drive for your products and now services is -- seems to be a lot, better than what you thought just over the last 90 days. So -- and to the extent that there's new workloads that you're working on or new applications that can drive next levels of demand, would you care to share with us a little bit of what you think could drive it past what you're seeing today? Thank you",
+        "Hi. Thanks for taking my question. Jensen, in the past, you've made the observation that general-purpose computing ecosystems typically dominated each computing era. And I believe the argument was that they could adapt to different workloads, get higher utilization, drive cost of compute cycle down. And this is a motivation for why you were driving to a general-purpose GPU CUDA ecosystem for accelerated computing. And if I mischaracterized that observation, please do let me know. So, the question is, given that the workloads that are driving demand for your solutions are being driven by neural network training and inferencing, which on the surface seem like a limited number of workloads, then it might also seem to lend themselves to custom solutions. And so, then the question is, does the general-purpose computing framework become more at risk or is there enough variability or a rapid enough evolution on these workloads that support that historical general-purpose framework? Thank you"
+      ],
+      "archetype": false
+    }
+  ]
+}
