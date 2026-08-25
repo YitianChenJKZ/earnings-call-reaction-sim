@@ -1,8 +1,35 @@
-from datetime import datetime, timezone
+from datetime import date
 
-import db as dbmod
-from db import InviteCode, Run
+from core.schemas import PersonaCard, Transcript
+from core.storage import save_persona, save_transcript
 import config
+
+
+def _seed_nvda():
+    save_transcript(
+        Transcript(
+            ticker="NVDA",
+            call_date=date(2025, 11, 19),
+            quarter="Q3 FY2026",
+            prepared_remarks="Data center revenue was thirty-five billion. Gross margin held.",
+        )
+    )
+    save_persona(
+        "NVDA",
+        PersonaCard(
+            name="C.J. Muse",
+            firm="Cantor Fitzgerald",
+            coverage_focus="data center",
+            question_style="numeric",
+            recurring_concerns=["inference mix"],
+            example_questions=["How much is inference?"],
+            last_seen=date(2025, 11, 19),
+            slug="cantor-fitzgerald-muse",
+            ticker="NVDA",
+            question_ids=["q1"],
+            persona_card="Asks about mix [q1].",
+        ),
+    )
 
 
 def test_health(client):
@@ -10,102 +37,42 @@ def test_health(client):
     assert r.status_code == 200
     assert r.json()["ok"] is True
     assert "model_cutoff" in r.json()
+    assert "live" in r.json()
 
 
-def test_invite_verify_and_reject(client):
-    ok = client.post("/api/access/verify", json={"code": "DEMO-2026"})
-    assert ok.status_code == 200
-    assert ok.json()["ok"] is True
-    assert ok.json()["token"]
-    bad = client.post("/api/access/verify", json={"code": "NOPE"})
-    assert bad.status_code == 403
-
-
-def test_create_run_requires_invite(client):
-    r = client.post("/api/runs", json={"ticker": "ACME", "prepared_remarks": "hello world"})
-    assert r.status_code == 401
-    assert r.json()["detail"]["code"] == "invite_required"
-
-
-def test_daily_cap_returns_designed_error(client):
-    with dbmod.SessionLocal() as session:
-        invite = session.get(InviteCode, "DEMO-2026")
-        invite.daily_run_cap = 1
-        session.add(
-            Run(
-                id="already",
-                ticker="ACME",
-                status="completed",
-                invite_code="DEMO-2026",
-                tokens_used=10,
-                created_at=datetime.now(timezone.utc),
-            )
-        )
-        session.commit()
+def test_create_run_no_invite_required(client, monkeypatch):
+    _seed_nvda()
     r = client.post(
         "/api/runs",
-        json={"ticker": "ACME", "prepared_remarks": "hello world this is remarks"},
-        headers={"X-Invite-Code": "DEMO-2026"},
+        json={
+            "ticker": "NVDA",
+            "prepared_remarks": "Revenue was $39 billion. Data center growth continued.",
+        },
     )
-    assert r.status_code == 429
-    assert r.json()["detail"]["code"] == "daily_cap"
-
-
-def test_monthly_budget_returns_designed_error(client, monkeypatch):
-    monkeypatch.setattr(config, "GLOBAL_MONTHLY_TOKEN_BUDGET", 100)
-    with dbmod.SessionLocal() as session:
-        session.add(
-            Run(
-                id="fat",
-                ticker="ACME",
-                status="completed",
-                invite_code="FOUNDERS",
-                tokens_used=500,
-                created_at=datetime.now(timezone.utc),
-            )
-        )
-        session.commit()
-        assert dbmod.monthly_tokens_used(session) >= 500
-    r = client.post(
-        "/api/runs",
-        json={"ticker": "ACME", "prepared_remarks": "hello world this is remarks"},
-        headers={"X-Invite-Code": "FOUNDERS"},
-    )
-    assert r.status_code == 429
-    assert r.json()["detail"]["code"] == "monthly_budget"
-
-
-def test_spend_query(client):
-    r = client.get("/api/stats/spend")
     assert r.status_code == 200
-    assert r.json()["sql"] == "SELECT SUM(tokens_used) FROM runs;"
-    assert "tokens_all_time" in r.json()
+    assert r.json()["run_id"]
+    assert r.json()["n_analysts"] == 1
 
 
-def test_eval_leakage_http(client, tmp_path, monkeypatch):
-    from datetime import date
+def test_health_does_not_mention_invite(client):
+    r = client.get("/health").json()
+    blob = str(r).lower()
+    assert "invite" not in blob
+    assert "quota" not in blob
 
-    from core.schemas import Transcript
-    from core.storage import save_transcript
-    import config as cfg
 
-    monkeypatch.setattr(cfg, "TRANSCRIPTS_DIR", tmp_path / "t")
-    monkeypatch.setattr(cfg, "PERSONAS_DIR", tmp_path / "p")
-    monkeypatch.setattr(cfg, "MODEL_CUTOFF_DATE", date(2023, 10, 1))
-    save_transcript(
-        Transcript(
-            ticker="ACME",
-            call_date=date(2020, 1, 15),
-            quarter="Q4 2019",
-            prepared_remarks="Old call.",
-        )
+def test_upload_txt(client):
+    _seed_nvda()
+    r = client.post(
+        "/api/runs/upload",
+        data={"ticker": "NVDA"},
+        files={"file": ("remarks.txt", b"Prepared remarks. Data center revenue grew to thirty billion dollars this quarter with strong inference demand.", "text/plain")},
     )
-    r = client.get("/api/eval/ACME/2020-01-15")
-    assert r.status_code == 400
-    assert r.json()["detail"]["code"] == "eval_leakage"
+    assert r.status_code == 200
+    assert r.json()["run_id"]
 
 
-def test_eval_refuses_acme_q4_2025_under_terra_cutoff(client):
-    r = client.get("/api/eval/ACME/2026-01-28")
+def test_eval_leakage_refused(client):
+    r = client.get("/api/eval/NVDA/2025-11-19")
     assert r.status_code == 400
     assert r.json()["detail"]["code"] == "eval_leakage"

@@ -1,0 +1,34 @@
+{
+  "name": "Alex Potter",
+  "firm": "Piper Sandler",
+  "slug": "piper-sandler-potter",
+  "ticker": "TSLA",
+  "question_ids": [
+    "tsla-2024-04-23-piper-sandler-potter-2",
+    "tsla-2024-07-23-piper-sandler-potter-2"
+  ],
+  "coverage_themes": [
+    "FSD / autonomy",
+    "inference / data center"
+  ],
+  "style": {
+    "typical_length_words": 190,
+    "question_type_mix": {
+      "numeric": 0.5,
+      "open": 0.5
+    }
+  },
+  "persona_card": "Alex Potter (Piper Sandler) asked 2 corpus questions, typically about FSD / autonomy, inference / data center. Claims here are limited to those questions ([tsla-2024-04-23-piper-sandler-potter-2], [tsla-2024-07-23-piper-sandler-potter-2]).",
+  "last_seen": "2024-07-23",
+  "coverage_focus": "FSD / autonomy",
+  "question_style": "direct, historically grounded in their own Q&A",
+  "recurring_concerns": [
+    "FSD / autonomy",
+    "inference / data center"
+  ],
+  "example_questions": [
+    "Great. Thanks. Yes, so I couldn't agree more. The thesis hinges completely on AI, the future of AI, full self-driving neural net training, all of these things. In that context, Elon, you've spoken about your desire to obtain 25% voting control of the company. And I understand completely why that would be. So, I'm not necessarily asking about that. I'm asking if you've come up with any mechanism by which you can ensure that you'll obtain that level of voting control. Because if not, then the core part of the thesis could potentially be at risk. So, any additional commentary you might have on that topic? All right. That's actually all very helpful context. Thank you. Maybe one final question, and I'll pass it on. Opex reductions, thank you for quantifying the impact there. I'd be interested also in potentially more qualitative discussion of what the implications are for these headcount reductions. What are the types of activities that you're presumably sacrificing as a result of parting ways with these folks? Thanks very much. But you shed the tail",
+    "Perfect. Thanks. I wanted to ask a question on FSD licensing. You mentioned that in passing previously, I was just wondering if you can elaborate on the mechanics of how that would work. I guess presumably this would not be some simple plug-and-play proposition. An OEM would need, I don't know, several years to develop its own vehicle platform based on FSD. I imagine they would need to adopt Tesla's electrical architecture, compute, and sensor stack. Correct me if I'm misunderstanding this, but if you had a cooperative agreement of some kind with another OEM, then presumably it would take several years before you'd be able to recognize licensing revenue from that agreement. Is that the right way to think about that? Okay, good. That's more or less what I expected. So then the follow-up here is, if you did sign an FSD licensing agreement with another automaker, when do you think you would disclose that? Would you do it right when you signed the agreement or only after multiple years have passed and the vehicle is ready to be rolled out?"
+  ],
+  "archetype": false
+}

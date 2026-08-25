@@ -1,0 +1,45 @@
+{
+  "name": "Pierre Ferragu",
+  "firm": "New Street",
+  "slug": "new-street-ferragu",
+  "ticker": "TSLA",
+  "question_ids": [
+    "tsla-2024-07-23-new-street-ferragu-5",
+    "tsla-2024-10-23-new-street-ferragu-0",
+    "tsla-2025-01-29-new-street-ferragu-2",
+    "tsla-2025-04-22-new-street-ferragu-0"
+  ],
+  "coverage_themes": [
+    "FSD / autonomy",
+    "robotics / optimus",
+    "supply / manufacturing",
+    "regulation",
+    "competition"
+  ],
+  "style": {
+    "typical_length_words": 184,
+    "question_type_mix": {
+      "competitive": 0.25,
+      "numeric": 0.5,
+      "forward": 0.25
+    }
+  },
+  "persona_card": "Pierre Ferragu (New Street) asked 4 corpus questions, typically about FSD / autonomy, robotics / optimus, supply / manufacturing, regulation, competition. Claims here are limited to those questions ([tsla-2024-07-23-new-street-ferragu-5], [tsla-2024-10-23-new-street-ferragu-0], [tsla-2025-01-29-new-street-ferragu-2], [tsla-2025-04-22-new-street-ferragu-0]).",
+  "last_seen": "2025-04-22",
+  "coverage_focus": "FSD / autonomy",
+  "question_style": "direct, historically grounded in their own Q&A",
+  "recurring_concerns": [
+    "FSD / autonomy",
+    "robotics / optimus",
+    "supply / manufacturing",
+    "regulation",
+    "competition"
+  ],
+  "example_questions": [
+    "Hey, guys. Thank you for taking my question. So it's on Robotaxi again, and I completely get it that with a universal solution, we will get regulatory approval, we'll get there eventually clicking up miles and compute, et cetera. My question is, how do you think about deployments? I'm thinking that once you have a car that can drive anywhere and replace me and can replace a taxi, but to do the ride-hailing service, you need a certain scale. That means a lot of cars on the road, and you need infrastructure to maintain the cars, take care of them, et cetera. My question is, are you already working on that? Do you have an idea of what your deployment plan looks like? Is it like a Tesla-only plan, or are you looking at partners, local partners, global partners? Okay. Do you think that scale is like progressively so you can start in a city with just a handful of cars and grow over time? Or do you think there is a critical mass you need to maintain a competitive service quality compared to what like Uber is already delivering?",
+    "Thanks for that, guys, for taking my question. I was wondering about like the compute you're ramping up. So, you gave like interesting statistics on how much you have and you said you don't feel your compute constrained. And I was wondering how you are putting to work this additional compute. Is that a game for you of creating like larger and larger models like next generation of models that are larger the way OpenAI go from GPT-3 to GPT-4? Or is that more like you're set on your model, and you need to throw more and more compute to accelerate the pace of learning to improve reliability. And then I had a quick follow-up real quick on your rollout in Texas and in California next year. The plan, as you see today, is it to roll out like a fleet or two with cars that will start with like a supervisory like some onboard supervision, someone sitting at the wheel just in case and removing the supervisors progressively? Or are you aiming for going fully fledged without even a human supervisor when you get started?",
+    "Hey, thanks guys for taking the question. So, I have a question, Elon, on deploying like robotaxis in June in Austin, so that's great news. And I was wondering if it means I can drive down to Austin in June and try unsupervised by myself with my car or it's going to be more like your fleet testing it? But then so my follow-up question would be, I have a Tesla, I have FSD, and I have to keep my eyes on the road all the time. It's super boring because I don't really need to intervene anymore. And the really annoying thing is that I can't just check my emails. And so, are you working also on introducing like a kind of like free unsupervised where I could be eyes off, and I would be able to check my email and would just need to, with a five-second notice, have to go back and keep an eye on what's happening? Or is that something you're working on as well because it feels so close with that I wonder if it's something we could expect for this year. It's a very selfish question I ask for myself, to be honest. Significantly less safe",
+    "Hey, guys. Can you hear me? That's great. I'm super excited to hear about robotaxi and Optimus becoming a very tangible future for Tesla. But I have a question regarding the existing auto business. Reflecting on the ramp of Model 3 years ago, it truly felt like the 'iPhone of cars'—a product that reinvigorated the market with an unmatched user experience, significantly expanding the high-end market share for smartphones. Looking at the Model 3 and Model Y today, they still appear superior to other cars, yet they’ve only captured about 15% of their total addressable market—why do you think that is? Furthermore, what do car buyers currently opting for brands like BMW or Mercedes desire that the Model 3 or Y are missing? What strategies are you exploring to overcome these barriers?"
+  ],
+  "archetype": false
+}

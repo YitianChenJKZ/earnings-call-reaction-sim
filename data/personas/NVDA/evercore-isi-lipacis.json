@@ -1,0 +1,33 @@
+{
+  "name": "Mark Lipacis",
+  "firm": "Evercore ISI",
+  "slug": "evercore-isi-lipacis",
+  "ticker": "NVDA",
+  "question_ids": [
+    "nvda-2023-02-22-jefferies-lipacis-6",
+    "nvda-2024-05-22-evercore-isi-lipacis-5"
+  ],
+  "coverage_themes": [
+    "demand / volume",
+    "inference / data center"
+  ],
+  "style": {
+    "typical_length_words": 175,
+    "question_type_mix": {
+      "open": 1.0
+    }
+  },
+  "persona_card": "Mark Lipacis (Evercore ISI) asked 2 corpus questions, typically about demand / volume, inference / data center. Claims here are limited to those questions ([nvda-2024-05-22-evercore-isi-lipacis-5], [nvda-2023-02-22-jefferies-lipacis-6]).",
+  "last_seen": "2024-05-22",
+  "coverage_focus": "demand / volume",
+  "question_style": "direct, historically grounded in their own Q&A",
+  "recurring_concerns": [
+    "demand / volume",
+    "inference / data center"
+  ],
+  "example_questions": [
+    "Hi. Thanks for taking my question. I think for you, Jensen, it seems like every year a new workload comes out and drives demand for your process or your ecosystem cycles. And if I think back facial recognition and then recommendation engines, natural language processing, Omniverse and now generative AI engines, can you share with us your view? Is this what we should expect going forward, like a brand-new workload that drives demand to the next level for your products? And the reason I ask is because I found it interesting your comments in your script where you mentioned that your kind of view about the demand that generative AI is going to drive for your products and now services is -- seems to be a lot, better than what you thought just over the last 90 days. So -- and to the extent that there's new workloads that you're working on or new applications that can drive next levels of demand, would you care to share with us a little bit of what you think could drive it past what you're seeing today? Thank you",
+    "Hi. Thanks for taking my question. Jensen, in the past, you've made the observation that general-purpose computing ecosystems typically dominated each computing era. And I believe the argument was that they could adapt to different workloads, get higher utilization, drive cost of compute cycle down. And this is a motivation for why you were driving to a general-purpose GPU CUDA ecosystem for accelerated computing. And if I mischaracterized that observation, please do let me know. So, the question is, given that the workloads that are driving demand for your solutions are being driven by neural network training and inferencing, which on the surface seem like a limited number of workloads, then it might also seem to lend themselves to custom solutions. And so, then the question is, does the general-purpose computing framework become more at risk or is there enough variability or a rapid enough evolution on these workloads that support that historical general-purpose framework? Thank you"
+  ],
+  "archetype": false
+}

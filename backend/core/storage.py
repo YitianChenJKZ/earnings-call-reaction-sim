@@ -113,8 +113,35 @@ def slugify_persona(firm: str, name: str) -> str:
     return f"{_slug(firm)}-{_slug(last)}"
 
 
+def load_holdout(ticker: str, call_date: date | str) -> Transcript:
+    ticker = ticker.upper()
+    day = call_date if isinstance(call_date, str) else call_date.isoformat()
+    path = config.HOLDOUT_DIR / ticker / f"{day}.json"
+    if not path.exists():
+        raise FileNotFoundError(f"No holdout transcript for {ticker} {day}")
+    return Transcript.model_validate(_read_json(path))
+
+
+def load_holdouts(ticker: str) -> list[Transcript]:
+    folder = config.HOLDOUT_DIR / ticker.upper()
+    if not folder.exists():
+        return []
+    out: list[Transcript] = []
+    for path in sorted(folder.glob("*.json")):
+        out.append(Transcript.model_validate(_read_json(path)))
+    return out
+
+
 def sample_transcript(ticker: str | None = None) -> Transcript:
-    tickers = [ticker.upper()] if ticker else list_tickers()
+    """Public sample = latest NVIDIA holdout remarks (post-cutoff), else bundled sample."""
+    wanted = (ticker or "NVDA").upper()
+    sample_path = config.SAMPLES_DIR / "nvda-2026-05-20.json"
+    if wanted == "NVDA" and sample_path.exists():
+        return Transcript.model_validate(_read_json(sample_path))
+    holdouts = load_holdouts(wanted)
+    if holdouts:
+        return holdouts[-1]
+    tickers = [wanted] if ticker else list_tickers()
     if not tickers:
         raise FileNotFoundError("No bundled transcripts")
     dates = list_transcript_dates(tickers[0])

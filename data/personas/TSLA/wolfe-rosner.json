@@ -1,0 +1,33 @@
+{
+  "name": "Emmanuel Rosner",
+  "firm": "Wolfe",
+  "slug": "wolfe-rosner",
+  "ticker": "TSLA",
+  "question_ids": [
+    "tsla-2025-04-22-wolfe-rosner-1",
+    "tsla-2025-07-23-wolfe-rosner-0"
+  ],
+  "coverage_themes": [
+    "FSD / autonomy",
+    "robotics / optimus"
+  ],
+  "style": {
+    "typical_length_words": 86,
+    "question_type_mix": {
+      "open": 1.0
+    }
+  },
+  "persona_card": "Emmanuel Rosner (Wolfe) asked 2 corpus questions, typically about FSD / autonomy, robotics / optimus. Claims here are limited to those questions ([tsla-2025-04-22-wolfe-rosner-1], [tsla-2025-07-23-wolfe-rosner-0]).",
+  "last_seen": "2025-07-23",
+  "coverage_focus": "FSD / autonomy",
+  "question_style": "direct, historically grounded in their own Q&A",
+  "recurring_concerns": [
+    "FSD / autonomy",
+    "robotics / optimus"
+  ],
+  "example_questions": [
+    "So, Elon, the public version of the FSD software still requires a fair amount of human intervention. What’s still needed on your end to reach a point where supervision won’t be required? I’m asking considering the June rollout is just a couple of months away. What still needs to happen?",
+    "Great. Thank you so much. Can you hear me? Follow-up: Thanks. So, Elon, are you able to share any KPIs with us in terms of the robotaxi business? How many vehicles are you operating, miles driven autonomously? The number of safety-critical interventions. Just curious, you know, how the rollout is generally going and any sort of targets that you could share more broadly? Follow-up: Great. And longer term, from an economics point of view, you've previously talked about working to drive down the cost per mile on the robotaxis, maybe towards thirty or forty cents per mile over time. Now that your service is live, how should we think about the main milestones to getting there?"
+  ],
+  "archetype": false
+}

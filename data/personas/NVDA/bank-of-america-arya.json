@@ -1,0 +1,48 @@
+{
+  "name": "Vivek Arya",
+  "firm": "Bank of America",
+  "slug": "bank-of-america-arya",
+  "ticker": "NVDA",
+  "question_ids": [
+    "nvda-2023-02-22-bank-of-america-arya-1",
+    "nvda-2024-05-22-bank-of-america-arya-2",
+    "nvda-2024-08-28-bank-of-america-arya-0",
+    "nvda-2024-11-20-bank-of-america-arya-2",
+    "nvda-2025-02-26-bank-of-america-arya-2",
+    "nvda-2025-05-28-bank-of-america-arya-0",
+    "nvda-2025-08-27-bank-of-america-arya-1"
+  ],
+  "coverage_themes": [
+    "inference / data center",
+    "competition",
+    "China / export",
+    "margins / mix",
+    "robotics / optimus"
+  ],
+  "style": {
+    "typical_length_words": 214,
+    "question_type_mix": {
+      "competitive": 0.286,
+      "numeric": 0.429,
+      "open": 0.286
+    }
+  },
+  "persona_card": "Vivek Arya (Bank of America) asked 7 corpus questions, typically about inference / data center, competition, China / export, margins / mix, robotics / optimus. Claims here are limited to those questions ([nvda-2024-05-22-bank-of-america-arya-2], [nvda-2024-08-28-bank-of-america-arya-0], [nvda-2024-11-20-bank-of-america-arya-2], [nvda-2025-02-26-bank-of-america-arya-2], [nvda-2025-05-28-bank-of-america-arya-0], [nvda-2025-08-27-bank-of-america-arya-1]).",
+  "last_seen": "2025-08-27",
+  "coverage_focus": "inference / data center",
+  "question_style": "direct, historically grounded in their own Q&A",
+  "recurring_concerns": [
+    "inference / data center",
+    "competition",
+    "China / export",
+    "margins / mix",
+    "robotics / optimus"
+  ],
+  "example_questions": [
+    "Thank you. Just wanted to clarify, Colette, if you meant data center could grow on a year-on-year basis also in Q1? And then Jensen, my main question kind of relate to two small related ones. The computing intensity for generative AI, if it is very high, does it limit the market size to just a handful of hyperscalers? And on the other extreme, if the market gets very large, then doesn't it attract more competition for NVIDIA from cloud ASICs or other accelerator options that are out there in the market?",
+    "Thanks for taking my question. Jensen, how are you ensuring that there is enough utilization of your products and that there isn't a pull ahead or a holding behavior because of tight supply, competition, or other factors? Basically, what checks have you built in the system to give us confidence that monetization is keeping pace with your really very strong shipment growth?",
+    "Thanks for taking my question. Jensen, you mentioned in the prepared comments that there's a change in the Blackwell GPU mask. I'm curious, are there any other incremental changes in back-end packaging or anything else? And I think related, you suggested that you could ship several billion dollars of Blackwell in Q4 despite the change in the design. Is it because all these issues will be solved by then? Just help us size what is the overall impact of any changes in Blackwell timing, what that means to your kind of revenue profile and how are customers reacting to it",
+    "Thanks for taking my question. Colette, just to clarify, do you think it's a fair assumption to think NVIDIA could recover to kind of mid-70s gross margin in the back half of calendar '25? Just wanted to clarify that. And then Jensen, my main question, historically, when we have seen hardware deployment cycles, they have inevitably included some digestion along the way. When do you think we get to that phase? Or is it just too premature to discuss that because you're just at the start of Blackwell? So, how many quarters of shipments do you think is required to kind of satisfy this first wave? Can you continue to grow this into calendar '26? Just how should we be prepared to see what we have seen historically, right, a period of digestion along the way of a long-term kind of secular hardware deployment?"
+  ],
+  "archetype": false
+}

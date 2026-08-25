@@ -1,0 +1,32 @@
+{
+  "name": "Bernstein desk",
+  "firm": "Bernstein",
+  "slug": "bernstein-desk",
+  "ticker": "TSLA",
+  "question_ids": [
+    "tsla-2024-04-23-bernstein-sacconaghi-0",
+    "tsla-2025-01-29-bernstein-roeska-0"
+  ],
+  "coverage_themes": [
+    "general coverage"
+  ],
+  "style": {
+    "typical_length_words": 181,
+    "question_type_mix": {
+      "competitive": 0.5,
+      "open": 0.5
+    }
+  },
+  "persona_card": "Bernstein desk (Bernstein) asked 2 corpus questions, typically about general coverage. Claims here are limited to those questions ([tsla-2024-04-23-bernstein-sacconaghi-0], [tsla-2025-01-29-bernstein-roeska-0]).",
+  "last_seen": "2025-01-29",
+  "coverage_focus": "general coverage",
+  "question_style": "direct, historically grounded in their own Q&A",
+  "recurring_concerns": [
+    "general coverage"
+  ],
+  "example_questions": [
+    "Thank you for taking the question. I was just wondering if you can elaborate a little bit more on kind of the new vehicles that you talked about today. Are these like tweaks on existing models given that they're going to be running on the same lines? Or are these like new models? And how should we think about them in the context of like the Model 3 Highland update what will these models be like relative to that? And given the quick time frame, Model 3 Highland has required a lot of work and a lot of retooling. Maybe you can help put that all in context. And I have a follow-up, please. It's a more personal one for you, Elon, which is that you're leading many important companies right now. Maybe you can just talk about where your heart is at in terms of your interests. And do you expect to lessen your involvement with Tesla at any point over the next three years?",
+    "Hey, good evening, everybody. It's Daniel from Bernstein. Elon, Tesla's share price clearly already includes quite a few of the anticipated benefits you talked about today, yet realizing what you call kind of difficult but achievable will take some time. What are you pushing the Tesla executive team to do differently now to accelerate the innovation in order to realize the value you described for the company? OK. I mean, it sounds like you've got a conviction that the pieces you need, right, are in place. If we kind of go 12 months down the line and we look back and you had some of those, but maybe what are the kind of two or three KPIs that would tell you that you're on track and it's going the right way, and the pieces you put in place are the right pieces, right? That's kind of what I'm looking for. Or other way around, where would it be off most likely in your mind that you say, \"Hey, I need to go back there and I need to change something to enable the team better?\""
+  ],
+  "archetype": true
+}

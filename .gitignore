@@ -25,6 +25,8 @@ frontend/playwright/.cache/
 
 data/rehearsal.db
 data/*.db
+data/run_cache.sqlite
+frontend/dist/
 *.db-journal
 
 .ipynb_checkpoints/

@@ -1,0 +1,46 @@
+{
+  "name": "Stacy Rasgon",
+  "firm": "Bernstein",
+  "slug": "bernstein-rasgon",
+  "ticker": "NVDA",
+  "question_ids": [
+    "nvda-2023-02-22-bernstein-rasgon-5",
+    "nvda-2024-05-22-bernstein-rasgon-0",
+    "nvda-2024-08-28-bernstein-rasgon-4",
+    "nvda-2024-11-20-bernstein-rasgon-3",
+    "nvda-2025-08-27-bernstein-rasgon-5",
+    "nvda-2025-11-19-bernstein-rasgon-5"
+  ],
+  "coverage_themes": [
+    "inference / data center",
+    "margins / mix",
+    "demand / volume",
+    "supply / manufacturing",
+    "China / export"
+  ],
+  "style": {
+    "typical_length_words": 123,
+    "question_type_mix": {
+      "numeric": 0.833,
+      "forward": 0.167
+    }
+  },
+  "persona_card": "Stacy Rasgon (Bernstein) asked 6 corpus questions, typically about inference / data center, margins / mix, demand / volume, supply / manufacturing, China / export. Claims here are limited to those questions ([nvda-2024-05-22-bernstein-rasgon-0], [nvda-2024-08-28-bernstein-rasgon-4], [nvda-2024-11-20-bernstein-rasgon-3], [nvda-2025-08-27-bernstein-rasgon-5], [nvda-2025-11-19-bernstein-rasgon-5], [nvda-2023-02-22-bernstein-rasgon-5]).",
+  "last_seen": "2025-11-19",
+  "coverage_focus": "inference / data center",
+  "question_style": "direct, historically grounded in their own Q&A",
+  "recurring_concerns": [
+    "inference / data center",
+    "margins / mix",
+    "demand / volume",
+    "supply / manufacturing",
+    "China / export"
+  ],
+  "example_questions": [
+    "Hi, guys. Thanks for taking my questions. I have a clarification and then a question both for Colette. The clarification, you said H100 revenue's higher than A100. Was that an overall statement? Or was that at the same point in time like after two-quarters of shipments? And then for my actual question. I wanted to ask about auto, specifically the Mercedes opportunity. The Mercedes had an event today, and they were talking about software revenues for their MB Drive that could be single digit or low billion euros by mid-decade and mid-billion euros by the end of the decade. And I know you guys were supposedly splitting the software revenues 50-50. Is that kind of the order of magnitude of software revenues from the Mercedes deal that you guys are thinking of and over that similar time frame? Is that how we should be modeling that? Thank you",
+    "Hi, guys. Thanks for taking my questions. My first one, I wanted to drill a little bit into the Blackwell comment that it's in full production now. What does that suggest with regard to shipments and delivery timing if that product is -- it doesn't sound like it's sampling anymore. What does that mean when that's actually in customers' hands if it's in production now? Got it. So, this year, we will see Blackwell revenue, it sounds like",
+    "Hi, guys. Thanks for taking my question. So, I have two short questions for Colette. The first several billion dollars of Blackwell revenue in Q4, is that additive? You said you expected Hopper demand to strengthen in the second half. Does that mean Hopper strengthens Q3 to Q4 as well on top of Blackwell adding several billion dollars? And the second question on gross margins. If I have mid-70s for the year, let's say, where I want to draw that, if I have 75 for the year, I'd be something like 71 to 72 for Q4, somewhere in that range. Is that the kind of exit rate for gross margins that you're expecting? And how should we think about the drivers of gross margin evolution into next year as Blackwell ramps? And I mean, hopefully, I guess the yields and the inventory reserves and everything come up",
+    "Hi, guys. Thanks for taking my questions. Colette, I had a clarification and a question for you. The clarification, just when you say low 70s gross margins, does 73.5% count as low 70s, or do you have something else in mind? And for my question, you're guiding total revenues, and so I mean, total data center revenues in the next quarter must be up several billion dollars. But it sounds like Blackwell now should be up more than that. But you also said Hopper was still strong, so like is Hopper down sequentially next quarter? And if it is, like why? Is it because of the supply constraints? China has been pretty strong. Is China is kind of rolling off a bit into Q4? So any color you can give us on sort of the Blackwell ramp and the Blackwell versus Hopper behavior into Q4 would be really helpful. Thank you"
+  ],
+  "archetype": false
+}

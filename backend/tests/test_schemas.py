@@ -1,49 +1,56 @@
 from datetime import date
 
-import pytest
-
-from core.schemas import PersonaCard, QATurn, Transcript
+from core.schemas import AnalystGeneration, PersonaCard, QATurn, Transcript
 from core.storage import slugify_persona
 
 
 def test_transcript_requires_remarks():
+    import pytest
+
     with pytest.raises(Exception):
         Transcript(
-            ticker="ACME",
-            call_date=date(2026, 7, 29),
-            quarter="Q2 2026",
+            ticker="NVDA",
+            call_date=date(2026, 5, 20),
+            quarter="Q1 FY2027",
             prepared_remarks="   ",
         )
 
 
 def test_transcript_uppercases_ticker():
     t = Transcript(
-        ticker="acme",
-        call_date="2026-07-29",
-        quarter="Q2 2026",
+        ticker="nvda",
+        call_date="2026-05-20",
+        quarter="Q1 FY2027",
         prepared_remarks="Hello.",
-        qa=[QATurn(analyst_name="A B", firm="X", question="Why?")],
+        qa=[QATurn(analyst_name="C.J. Muse", firm="Cantor Fitzgerald", question="Why?")],
     )
-    assert t.ticker == "ACME"
-    assert t.call_date == date(2026, 7, 29)
+    assert t.ticker == "NVDA"
+    assert t.call_date == date(2026, 5, 20)
 
 
 def test_persona_slug_is_firm_lastname():
-    assert slugify_persona("Goldman Sachs", "Sarah Chen") == "goldman-sachs-chen"
-    assert slugify_persona("Bank of America", "David Okonkwo") == "bank-of-america-okonkwo"
+    assert slugify_persona("Cantor Fitzgerald", "C.J. Muse") == "cantor-fitzgerald-muse"
+    assert slugify_persona("JPMorgan", "Joe Moore") == "jpmorgan-moore"
+
+
+def test_generation_requires_three_adjectives():
+    g = AnalystGeneration(questions=["How is inference mix?"], sentiment=6.2, adjectives=["a", "b", "c"])
+    assert g.adjectives == ["a", "b", "c"]
 
 
 def test_persona_card_roundtrip():
     card = PersonaCard(
-        name="Sarah Chen",
-        firm="Goldman Sachs",
-        coverage_focus="margins",
+        name="C.J. Muse",
+        firm="Cantor Fitzgerald",
+        coverage_focus="data center",
         question_style="numeric",
-        recurring_concerns=["mix"],
-        example_questions=["How much is mix?"],
-        last_seen=date(2026, 7, 29),
-        slug="goldman-sachs-chen",
-        ticker="ACME",
+        recurring_concerns=["inference mix"],
+        example_questions=["How much is inference?"],
+        last_seen=date(2025, 11, 19),
+        slug="cantor-fitzgerald-muse",
+        ticker="NVDA",
+        question_ids=["nvda-1"],
+        persona_card="C.J. Muse asks about mix [nvda-1].",
     )
     data = card.model_dump()
-    assert PersonaCard.model_validate(data).slug == "goldman-sachs-chen"
+    assert PersonaCard.model_validate(data).slug == "cantor-fitzgerald-muse"

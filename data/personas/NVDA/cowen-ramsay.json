@@ -1,0 +1,41 @@
+{
+  "name": "Matt Ramsay",
+  "firm": "Cowen",
+  "slug": "cowen-ramsay",
+  "ticker": "NVDA",
+  "question_ids": [
+    "nvda-2023-02-22-cowen-ramsay-3",
+    "nvda-2024-05-22-cowen-ramsay-4",
+    "nvda-2024-08-28-cowen-ramsay-2"
+  ],
+  "coverage_themes": [
+    "inference / data center",
+    "margins / mix",
+    "capex / cash",
+    "competition"
+  ],
+  "style": {
+    "typical_length_words": 174,
+    "question_type_mix": {
+      "open": 0.333,
+      "numeric": 0.333,
+      "competitive": 0.333
+    }
+  },
+  "persona_card": "Matt Ramsay (Cowen) asked 3 corpus questions, typically about inference / data center, margins / mix, capex / cash, competition. Claims here are limited to those questions ([nvda-2024-05-22-cowen-ramsay-4], [nvda-2024-08-28-cowen-ramsay-2], [nvda-2023-02-22-cowen-ramsay-3]).",
+  "last_seen": "2024-08-28",
+  "coverage_focus": "inference / data center",
+  "question_style": "direct, historically grounded in their own Q&A",
+  "recurring_concerns": [
+    "inference / data center",
+    "margins / mix",
+    "capex / cash",
+    "competition"
+  ],
+  "example_questions": [
+    "Thank you very much. Good afternoon. Jensen, I wanted to ask a couple of questions on the DGX Cloud. And I guess, we're all talking about the drivers of the services and the compute that you're going to host on top of these services with the different hyperscalers. But I think we've been kind of watching and wondering when your data center business might transition to more of a systems level business, meaning pairing and D-Link InfiniBand with your Hopper product, with your Grace product, and selling things more on a systems level. I wonder if you could step back, over the next two or three years, how do you think the mix of business in your data center segment evolves from maybe selling cards to systems and software? And what can that mean for the margins of that business over time? Thank you",
+    "Thank you very much. Good afternoon, everyone. Jensen, I've been in the data center industry my whole career. I've never seen the velocity that you guys are introducing new platforms at the same combination of the performance jumps that you're getting, I mean, 5x in training, some of the stuff you talked about at GTC up to 30x in inference. And it's an amazing thing to watch but it also creates an interesting juxtaposition where the current generation of product that your customers are spending billions of dollars on is going to be not as competitive with your new stuff very, very much more quickly than the depreciation cycle of that product. So, I'd like you to, if you wouldn't mind, speak a little bit about how you're seeing that situation evolve itself with customers. As you move to Blackwell, they're going to have very large installed bases, obviously software compatible, but large installed bases of product that's not nearly as performant as your new generation stuff. And it'd be interesting to hear what you see happening with customers along that path. Thank you",
+    "Thank you very much. Good afternoon, everybody. Jensen, I wanted to kind of circle back to an earlier question about the debate that investors are having about the ROI on all of this capex. And hopefully, this question and the distinction will make some sense. But what I'm having discussions about is with like the percentage of folks that you see that are spending all of this money and looking to sort of push the frontier toward AGI convergence and, as you just said, a new plateau in capability, and they're going to spend regardless to get to that level of capability because it opens up so many doors for the industry and for their company versus customers that are really, really focused today on capex versus ROI. I don't know if that distinction makes sense. I'm just trying to get a sense of how you're seeing the priorities of people that are putting the dollars in the ground on this new technology and what their priorities are and their time frames are for that investment. Thanks"
+  ],
+  "archetype": false
+}

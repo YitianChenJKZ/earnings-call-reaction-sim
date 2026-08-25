@@ -1,0 +1,41 @@
+{
+  "name": "Atif Malik",
+  "firm": "Citi",
+  "slug": "citi-malik",
+  "ticker": "NVDA",
+  "question_ids": [
+    "nvda-2023-02-22-citi-malik-7",
+    "nvda-2024-11-20-citi-malik-6",
+    "nvda-2025-02-26-citi-malik-7"
+  ],
+  "coverage_themes": [
+    "supply / manufacturing",
+    "inference / data center",
+    "margins / mix",
+    "demand / volume"
+  ],
+  "style": {
+    "typical_length_words": 86,
+    "question_type_mix": {
+      "open": 0.333,
+      "numeric": 0.333,
+      "forward": 0.333
+    }
+  },
+  "persona_card": "Atif Malik (Citi) asked 3 corpus questions, typically about supply / manufacturing, inference / data center, margins / mix, demand / volume. Claims here are limited to those questions ([nvda-2024-11-20-citi-malik-6], [nvda-2025-02-26-citi-malik-7], [nvda-2023-02-22-citi-malik-7]).",
+  "last_seen": "2025-02-26",
+  "coverage_focus": "supply / manufacturing",
+  "question_style": "direct, historically grounded in their own Q&A",
+  "recurring_concerns": [
+    "supply / manufacturing",
+    "inference / data center",
+    "margins / mix",
+    "demand / volume"
+  ],
+  "example_questions": [
+    "Hi. Thank you for taking my question. Colette, I have a question on data center. You saw some weakness on build plan in the January quarter, but you're guiding to year-over-year acceleration in April and through the year. So if you can just rank order for us the confidence in the acceleration. Is that based on your H100 ramp or generative AI sales coming through or the new AI services model? And also, if you can talk about what you're seeing on the enterprise vertical",
+    "Thank you for taking my question. I have two quick ones for Colette. Colette, on the last earnings call, you mentioned that sovereign demand is in low double-digit billions. Can you provide an update on that? And then can you explain the supply constrained situation in gaming? Is that because you're shifting your supply toward data center?",
+    "Hi. Thank you for taking my question. I have a follow-up question on gross margins for Colette. So, I understand there are many moving parts the Blackwell yields, NVLink 72, and Ethernet mix. And you kind of tipped to the earlier question the April quarter is the bottom, but second half would have to ramp like 200 basis points per quarter to get to the mid-70s range that you're giving for the end of the fiscal year. And we still don't know much about tariff impact to broader semiconductor, so what kind of gives you the confidence in that trajectory in the back half of this year?"
+  ],
+  "archetype": false
+}

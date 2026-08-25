@@ -1,0 +1,43 @@
+{
+  "name": "Colin Rusch",
+  "firm": "Oppenheimer",
+  "slug": "oppenheimer-rusch",
+  "ticker": "TSLA",
+  "question_ids": [
+    "tsla-2024-04-23-oppenheimer-rusch-5",
+    "tsla-2024-07-23-oppenheimer-rusch-6",
+    "tsla-2025-10-22-oppenheimer-rusch-1",
+    "tsla-2026-01-28-oppenheimer-rusch-2"
+  ],
+  "coverage_themes": [
+    "supply / manufacturing",
+    "energy / storage",
+    "competition",
+    "demand / volume",
+    "inference / data center"
+  ],
+  "style": {
+    "typical_length_words": 116,
+    "question_type_mix": {
+      "open": 1.0
+    }
+  },
+  "persona_card": "Colin Rusch (Oppenheimer) asked 4 corpus questions, typically about supply / manufacturing, energy / storage, competition, demand / volume, inference / data center. Claims here are limited to those questions ([tsla-2024-04-23-oppenheimer-rusch-5], [tsla-2024-07-23-oppenheimer-rusch-6], [tsla-2025-10-22-oppenheimer-rusch-1], [tsla-2026-01-28-oppenheimer-rusch-2]).",
+  "last_seen": "2026-01-28",
+  "coverage_focus": "supply / manufacturing",
+  "question_style": "direct, historically grounded in their own Q&A",
+  "recurring_concerns": [
+    "supply / manufacturing",
+    "energy / storage",
+    "competition",
+    "demand / volume",
+    "inference / data center"
+  ],
+  "example_questions": [
+    "Thanks so much, guys. Given the pursuit of Tesla really as a leader in AI for the physical world, in your comments around distributed inference, can you talk about what that approach is unlocking beyond what's happening in the vehicle right now? Thanks so much, guys. And just my follow-up is a little bit more mundane. Looking at the 4680 ramp, can you talk about how close you were to target yields and when you might start to accelerate incremental capacity expansions on that technology?",
+    "Sorry about that, guys. I've got two questions around energy storage. With the tight supply in stationary storage, can you talk about your pricing strategy and how you're thinking about saturation in given geographies, considering that some of these larger systems are starting to shift wholesale power markets in a meaningful way? Yes, thanks. And then the follow-up here is on 4680 process technology and the role-to-role process. There’s some news around your equipment suppliers. Can you talk about how far along you are in potentially qualifying an incremental supplier around some of those critical process technology steps? Lars MoravyVice President of Engineering Yes, I can talk about that. Regarding the lawsuit we have with one of our suppliers, I don't think this is going to affect our ability to roll out 4680. We have a very strong IP position in the technology, and most of the equipment we use is in-house designed, and some is in-house built. We can rely on our IP stack and have someone else build it if needed. That's not a real concern right now",
+    "Colin, go ahead and unmute yourself, please. Follow-up: Thanks so much, guys. I appreciate you bringing up the challenges of hand dexterity in humanoids, along with the state of the supply chain and the vertical integration you guys are pursuing. I'm just trying to harmonize the timeline for the start of production next year with the state of the supply chain. What sounds like a fair amount of work remains on the dexterity before you can really freeze the hardware design and start to scale up production",
+    "Thanks so much. You talked a lot about the CapEx spend, but this is an incredibly ambitious technology development program that you're talking about. Can you talk a little bit about the R&D spend and how you're thinking about the synergies of the different components, particularly on the hardware side? If you think about batteries into and the memory and the efficiency of the system, and what sort of advantages you think you'll end up getting out of some of these purpose-built devices that you'll end up integrating into multiple end markets?"
+  ],
+  "archetype": false
+}

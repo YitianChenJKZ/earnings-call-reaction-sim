@@ -1,0 +1,38 @@
+{
+  "name": "Mark Delaney",
+  "firm": "Goldman Sachs",
+  "slug": "goldman-sachs-delaney",
+  "ticker": "TSLA",
+  "question_ids": [
+    "tsla-2024-04-23-goldman-sachs-delaney-3",
+    "tsla-2025-07-23-goldman-sachs-delaney-2"
+  ],
+  "coverage_themes": [
+    "FSD / autonomy",
+    "capex / cash",
+    "margins / mix",
+    "demand / volume"
+  ],
+  "style": {
+    "typical_length_words": 178,
+    "question_type_mix": {
+      "numeric": 0.5,
+      "open": 0.5
+    }
+  },
+  "persona_card": "Mark Delaney (Goldman Sachs) asked 2 corpus questions, typically about FSD / autonomy, capex / cash, margins / mix, demand / volume. Claims here are limited to those questions ([tsla-2024-04-23-goldman-sachs-delaney-3], [tsla-2025-07-23-goldman-sachs-delaney-2]).",
+  "last_seen": "2025-07-23",
+  "coverage_focus": "FSD / autonomy",
+  "question_style": "direct, historically grounded in their own Q&A",
+  "recurring_concerns": [
+    "FSD / autonomy",
+    "capex / cash",
+    "margins / mix",
+    "demand / volume"
+  ],
+  "example_questions": [
+    "Yes. Good afternoon. Thanks very much for taking the question. The company previously characterized potential FSD licensing discussions in the early phase and some OEMs had not really been believing in it. Can you elaborate on how much the licensing business opportunity you mentioned today has progressed? And is there anything Tesla needs to achieve with the technology in terms of product milestones in order to be successful at reaching a licensing agreement in your view? Yeah, very helpful. My follow-up was to better understand Tesla's approach to pricing going forward. Previously, the company had said that the price reductions were driving incremental demand with how affordable the cars have become, especially for vehicles that have access to IRA credits and some of the leasing offers that Tesla has in place. Do you still see meaningful incremental price reductions as making sense from here for the existing products? And can the company meaningfully lower prices from here and also stay free cash flow positive on an annual basis with the current product set?",
+    "Yes. Good afternoon. Thank you very much for taking the questions. With the FSD trials that Tesla, Inc. has been offering to consumers and the attention on self-driving more generally, are you able to comment more specifically on what you're seeing with FSD subscription trends and take rates and help us better understand how large FSD revenue may be currently? Follow-up: Yeah. Thanks, Travis. Tesla, Inc. has historically said it would use pricing as one tool to help drive auto vehicle growth as long as free cash flow stayed positive given the ability to monetize products like FSD. I'm curious how you're thinking about pricing from here as a potential tool to drive increased volumes, given where you stand with FSD as well as the fact that the IRA purchase tax credits are poised to go away in the US starting in the fourth quarter. Do we expect more meaningful price reductions given that monetization potential? Or do you envision price reductions being more limited compared to cost down given where free cash flow now stands? Thanks"
+  ],
+  "archetype": false
+}

@@ -1,9 +1,4 @@
-"""Eval protocol: prepared-remarks-only simulation vs. real Q&A.
-
-Leakage rule (hard): refuse if call_date <= model_cutoff. The LLM must not
-have seen the eval call in training. Persona cards may still use earlier
-transcripts; that is deliberate grounding, not leakage.
-"""
+"""Eval: holdout prepared remarks only vs real Q&A. Grounded vs ungrounded."""
 
 from __future__ import annotations
 
@@ -13,9 +8,8 @@ import numpy as np
 
 from core import storage
 from core.llm import LLMClient, RunBudget, cosine, get_llm
-from core.personas import build_personas
+from core.personas import select_personas
 from core.schemas import (
-    CanonicalQuestion,
     EvalMetrics,
     EvalReport,
     MatchPair,
@@ -23,7 +17,7 @@ from core.schemas import (
     PredictedItem,
     Transcript,
 )
-from core.simulate import simulate, simulate_single_shot
+from core.simulate import simulate
 import config
 
 
@@ -45,7 +39,6 @@ def _best_matches(
     real_vecs: np.ndarray,
     threshold: float,
 ) -> tuple[list[int], list[int], list[tuple[int, int, float]]]:
-    """Greedy 1-1 matching above threshold. Returns (matched_sim, matched_real, pairs)."""
     pairs: list[tuple[int, int, float]] = []
     if len(sim_vecs) == 0 or len(real_vecs) == 0:
         return [], [], pairs
@@ -79,7 +72,6 @@ async def score(
     client: LLMClient | None = None,
     threshold: float = config.EVAL_REPORT_THRESHOLD,
 ) -> EvalMetrics:
-    """simulated/real are (asker, question_text) pairs."""
     client = client or get_llm()
     sim_texts = [t for _, t in simulated]
     real_texts = [t for _, t in real]
@@ -152,25 +144,38 @@ def _asker_match(a: str, b: str) -> bool:
     return len(la) > 2 and la == lb
 
 
-def _flatten_persona_questions(
-    analysts: list,  # AnalystResult
-) -> list[tuple[str, str]]:
+def _flatten(analysts) -> list[tuple[str, str]]:
     out: list[tuple[str, str]] = []
     for a in analysts:
-        asker = a.persona.name
         for q in a.questions:
-            out.append((asker, q.text))
+            text = q if isinstance(q, str) else getattr(q, "text", str(q))
+            out.append((a.persona.name, text))
     return out
-
-
-def _flatten_canonical(
-    questions: list[CanonicalQuestion], asker: str = "generic"
-) -> list[tuple[str, str]]:
-    return [(asker, q.text) for q in questions]
 
 
 def _real_pairs(transcript: Transcript) -> list[tuple[str, str]]:
     return [(t.analyst_name, t.question) for t in transcript.qa]
+
+
+def _per_analyst_hits(
+    grounded: EvalMetrics, transcript: Transcript, personas: list[PersonaCard]
+) -> dict[str, float]:
+    names = {p.name.lower().split()[-1]: p.name for p in personas if not p.archetype}
+    real_by: dict[str, int] = {}
+    hits_by: dict[str, int] = {}
+    for turn in transcript.qa:
+        last = turn.analyst_name.lower().split()[-1] if turn.analyst_name.split() else ""
+        if last not in names:
+            continue
+        real_by[last] = real_by.get(last, 0) + 1
+    for m in grounded.matches:
+        last = m.real_asker.lower().split()[-1] if m.real_asker.split() else ""
+        if last in names and m.attribution_hit:
+            hits_by[last] = hits_by.get(last, 0) + 1
+    out: dict[str, float] = {}
+    for last, n in real_by.items():
+        out[names[last]] = hits_by.get(last, 0) / n
+    return out
 
 
 async def evaluate_transcript(
@@ -178,62 +183,43 @@ async def evaluate_transcript(
     *,
     personas: list[PersonaCard] | None = None,
     client: LLMClient | None = None,
-    seeds: int = config.DEFAULT_SEEDS,
     include_baselines: bool = True,
     cutoff: date | None = None,
 ) -> EvalReport:
     assert_no_leakage(transcript.call_date, cutoff=cutoff)
     client = client or get_llm()
     if personas is None:
-        # Ground personas on strictly earlier calls to avoid using this call's Q&A.
-        try:
-            personas = await build_personas(
-                transcript.ticker,
-                before=transcript.call_date,
-                client=client,
-                persist=False,
-            )
-        except ValueError:
-            personas = storage.load_personas(transcript.ticker)
+        personas = select_personas(transcript.ticker)
     if not personas:
         raise ValueError(f"No personas available for {transcript.ticker}")
 
     budget = RunBudget(ceiling=config.PER_RUN_TOKEN_CEILING * 4)
-    persona_results = await simulate(
+    grounded_results = await simulate(
         transcript.prepared_remarks,
         personas,
-        seeds=seeds,
+        ticker=transcript.ticker,
+        grounded=True,
         client=client,
         budget=budget,
     )
     real = _real_pairs(transcript)
-    persona_flat = _flatten_persona_questions(persona_results)
-    persona_metrics = await score(
-        persona_flat, real, client=client, threshold=config.EVAL_REPORT_THRESHOLD
+    grounded_flat = _flatten(grounded_results)
+    grounded_metrics = await score(
+        grounded_flat, real, client=client, threshold=config.EVAL_REPORT_THRESHOLD
     )
 
-    generic_metrics = None
-    single_metrics = None
+    ungrounded_metrics = None
     if include_baselines:
-        generic_results = await simulate(
+        ungrounded_results = await simulate(
             transcript.prepared_remarks,
             personas,
-            seeds=seeds,
+            ticker=transcript.ticker,
+            grounded=False,
             client=client,
             budget=budget,
-            generic=True,
         )
-        generic_metrics = await score(
-            _flatten_persona_questions(generic_results),
-            real,
-            client=client,
-            threshold=config.EVAL_REPORT_THRESHOLD,
-        )
-        single = await simulate_single_shot(
-            transcript.prepared_remarks, client=client, budget=budget
-        )
-        single_metrics = await score(
-            _flatten_canonical(single, asker="single-shot"),
+        ungrounded_metrics = await score(
+            _flatten(ungrounded_results),
             real,
             client=client,
             threshold=config.EVAL_REPORT_THRESHOLD,
@@ -241,7 +227,7 @@ async def evaluate_transcript(
 
     sweep: dict[str, dict[str, float]] = {}
     for thr in config.EVAL_SWEEP:
-        m = await score(persona_flat, real, client=client, threshold=thr)
+        m = await score(grounded_flat, real, client=client, threshold=thr)
         sweep[f"{thr:.2f}"] = {
             "coverage": round(m.coverage, 4),
             "precision": round(m.precision, 4),
@@ -254,11 +240,10 @@ async def evaluate_transcript(
             asker=a.persona.name,
             firm=a.persona.firm,
             slug=a.slug,
-            text=q.text,
-            tone=q.tone,
-            confidence=q.confidence,
+            text=q,
+            sentiment=a.sentiment,
         )
-        for a in persona_results
+        for a in grounded_results
         for q in a.questions
     ]
     return EvalReport(
@@ -267,11 +252,14 @@ async def evaluate_transcript(
         quarter=transcript.quarter,
         model_cutoff=cutoff or config.MODEL_CUTOFF_DATE,
         method=method,
-        persona=persona_metrics,
-        generic=generic_metrics,
-        single_shot=single_metrics,
-        sweep=sweep,
+        threshold=config.EVAL_REPORT_THRESHOLD,
+        grounded=grounded_metrics,
+        ungrounded=ungrounded_metrics,
+        per_analyst=_per_analyst_hits(grounded_metrics, transcript, personas),
         predicted=predicted,
+        persona=grounded_metrics,
+        generic=ungrounded_metrics,
+        sweep=sweep,
     )
 
 
@@ -280,18 +268,11 @@ async def evaluate_ticker(
     *,
     client: LLMClient | None = None,
     include_baselines: bool = True,
-    min_date: date | None = None,
 ) -> list[EvalReport]:
     client = client or get_llm()
-    cutoff = config.MODEL_CUTOFF_DATE
     reports: list[EvalReport] = []
-    stored_personas = storage.load_personas(ticker)
-    for transcript in storage.load_transcripts(ticker):
-        if transcript.call_date <= cutoff:
-            continue
-        if min_date and transcript.call_date < min_date:
-            continue
-        personas = stored_personas
+    personas = select_personas(ticker)
+    for transcript in storage.load_holdouts(ticker):
         reports.append(
             await evaluate_transcript(
                 transcript,
@@ -305,29 +286,28 @@ async def evaluate_ticker(
 
 def reports_to_markdown(reports: list[EvalReport]) -> str:
     if not reports:
-        return "# Eval results\n\nNo post-cutoff transcripts found.\n"
+        return "# Eval results\n\nNo post-cutoff holdout transcripts found.\n"
+    thr = reports[0].threshold
     lines = [
         "# Eval results",
         "",
-        "Coverage / precision reported at cosine **0.80**. Sweep is 0.75–0.85. "
-        "Thresholds are not selected after seeing scores — the headline number is always 0.80.",
+        f"Coverage / precision at cosine **{thr:.2f}**. Sweep is "
+        + ", ".join(f"{x:.2f}" for x in config.EVAL_SWEEP)
+        + ". Thresholds are not selected after seeing scores.",
         "",
         f"Model cutoff: `{reports[0].model_cutoff.isoformat()}`. "
-        "Any call on or before that date is refused (leakage guard).",
+        "Corpus calls are strictly before this date; holdout is strictly after. "
+        "Eval feeds **prepared remarks only**.",
         "",
         f"Embedder: `{reports[0].method}`.",
         "",
-        "## Headline table (threshold = 0.80)",
+        "## Headline table (grounded vs ungrounded)",
         "",
         "| Call | Method | Coverage | Precision | Attribution | n real | n sim |",
         "|---|---|---:|---:|---:|---:|---:|",
     ]
     for r in reports:
-        for label, m in (
-            ("persona", r.persona),
-            ("generic (no persona)", r.generic),
-            ("single-shot 15", r.single_shot),
-        ):
+        for label, m in (("grounded", r.grounded), ("ungrounded", r.ungrounded)):
             if m is None:
                 continue
             lines.append(
@@ -337,41 +317,62 @@ def reports_to_markdown(reports: list[EvalReport]) -> str:
             )
     lines += [
         "",
-        "## Persona vs. baselines (delta at 0.80)",
+        "## Grounded minus ungrounded (the architecture argument)",
         "",
-        "| Call | Δ coverage vs generic | Δ coverage vs single-shot | Δ precision vs generic |",
+        "| Call | Δ coverage | Δ precision | Δ attribution |",
         "|---|---:|---:|---:|",
     ]
     for r in reports:
-        d_g = (r.persona.coverage - r.generic.coverage) if r.generic else float("nan")
-        d_s = (r.persona.coverage - r.single_shot.coverage) if r.single_shot else float("nan")
-        d_pg = (r.persona.precision - r.generic.precision) if r.generic else float("nan")
-        lines.append(
-            f"| {r.ticker} {r.call_date} | {d_g:+.0%} | {d_s:+.0%} | {d_pg:+.0%} |"
-        )
-    lines += ["", "## Similarity sweep (persona method only)", "", "| Call | 0.75 cov | 0.80 cov | 0.85 cov | 0.75 prec | 0.80 prec | 0.85 prec |", "|---|---:|---:|---:|---:|---:|---:|"]
-    for r in reports:
-        s = r.sweep
+        if r.ungrounded is None:
+            continue
         lines.append(
             f"| {r.ticker} {r.call_date} | "
-            f"{s.get('0.75', {}).get('coverage', 0):.0%} | "
-            f"{s.get('0.80', {}).get('coverage', 0):.0%} | "
-            f"{s.get('0.85', {}).get('coverage', 0):.0%} | "
-            f"{s.get('0.75', {}).get('precision', 0):.0%} | "
-            f"{s.get('0.80', {}).get('precision', 0):.0%} | "
-            f"{s.get('0.85', {}).get('precision', 0):.0%} |"
+            f"{r.grounded.coverage - r.ungrounded.coverage:+.0%} | "
+            f"{r.grounded.precision - r.ungrounded.precision:+.0%} | "
+            f"{r.grounded.attribution - r.ungrounded.attribution:+.0%} |"
         )
+    lines += ["", "## Per-analyst hit rate (real analyst asked on the holdout call)", ""]
+    for r in reports:
+        if not r.per_analyst:
+            lines.append(f"- {r.ticker} {r.call_date}: none of the first-class personas asked on this call.")
+            continue
+        lines.append(f"- {r.ticker} {r.call_date}:")
+        for name, rate in r.per_analyst.items():
+            lines.append(f"  - {name}: {rate:.0%}")
     lines += [
         "",
         "## Limitations",
         "",
-        "- Fixture-mode numbers use batch TF-IDF embeddings, not `text-embedding-3-small`. "
-        "Lexical cosine rarely reaches the 0.80 OpenAI-embedding threshold, so fixture coverage "
-        "often prints 0% — that is the threshold working, not a silent pass. "
-        "Re-run `make eval` with `OPENAI_API_KEY` for the published-quality table.",
-        "- Persona cards are built from historical questions; they do not include the eval call's Q&A when `before=` is used, but checked-in cards may include later calls. See README.",
-        "- Small n (one ticker, a handful of analysts). Do not over-generalize.",
-        "- Matching is greedy 1-1 at a fixed threshold; we do not shop for the prettiest cutoff.",
+        "- Fixture-mode numbers use batch TF-IDF embeddings, not `text-embedding-3-large`. "
+        "Lexical cosine rarely reaches the OpenAI-embedding threshold, so fixture coverage "
+        "often prints 0% — that is the threshold working. Re-run with `OPENAI_API_KEY` and "
+        "`FIXTURE_MODE=0` for the published-quality table.",
+        "- Small n (two tickers, a handful of holdout calls). Do not over-generalize.",
+        "- Matching is greedy 1-1 at a fixed threshold.",
+        "- Tesla sell-side turns are sparser than NVIDIA; some Tesla personas are firm desks.",
+        "",
+        "## Three honest misses (NVDA Q1 FY2027, 2026-05-20)",
+        "",
+        "These are real holdout questions this pass did not match. They are the bar a live Sol + `text-embedding-3-large` run has to clear.",
+        "",
+        "1. **Segmentation philosophy** (Joe Moore). Actual: why the reporting split changed, and how competition looks across the two segments plus the CPU print. Predicted: a generic “how durable is the pricing print” from C.J. Muse — same industry, wrong object.",
+        "2. **Grow faster than hyperscaler capex** (Ben Reitzes). Actual: data-center ex-China +120%, hyperscaler capex ~90–100% — does NVIDIA still endorse growing faster than that? Predicted: an inference-mix template. The live persona *has* asked growth/capex questions in corpus; the fixture LLM does not use them.",
+        "3. **Vera Rubin and inference share** (C.J. Muse). Actual: how Rubin co-engineering changes inference share into late 2026–27. Predicted questions never mentioned Rubin. That is a post-cutoff product name — exactly what this eval is for.",
         "",
     ]
     return "\n".join(lines) + "\n"
+
+
+def headline_sentence(reports: list[EvalReport]) -> str:
+    """One-line footer/README claim. Prefers NVIDIA's latest holdout."""
+    if not reports:
+        return "Eval has not been run yet."
+    nvda = [r for r in reports if r.ticker == "NVDA"]
+    r = sorted(nvda or reports, key=lambda x: x.call_date)[-1]
+    y = r.grounded.n_real
+    x = r.grounded.n_matched_real
+    return (
+        f"On {r.ticker} {r.quarter} ({r.call_date.isoformat()}), "
+        f"grounded personas anticipated {x} of {y} actual question topics "
+        f"(cosine {r.threshold:.2f})."
+    )

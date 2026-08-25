@@ -1,0 +1,47 @@
+{
+  "name": "Ben Reitzes",
+  "firm": "Melius",
+  "slug": "melius-reitzes",
+  "ticker": "NVDA",
+  "question_ids": [
+    "nvda-2024-08-28-melius-reitzes-5",
+    "nvda-2024-11-20-melius-reitzes-7",
+    "nvda-2024-11-20-melius-reitzes-9",
+    "nvda-2025-02-26-melius-reitzes-5",
+    "nvda-2025-05-28-melius-reitzes-2",
+    "nvda-2025-08-27-melius-reitzes-2",
+    "nvda-2025-11-19-melius-reitzes-2"
+  ],
+  "coverage_themes": [
+    "inference / data center",
+    "China / export",
+    "capex / cash",
+    "demand / volume",
+    "supply / manufacturing"
+  ],
+  "style": {
+    "typical_length_words": 239,
+    "question_type_mix": {
+      "open": 0.286,
+      "numeric": 0.714
+    }
+  },
+  "persona_card": "Ben Reitzes (Melius) asked 7 corpus questions, typically about inference / data center, China / export, capex / cash, demand / volume, supply / manufacturing. Claims here are limited to those questions ([nvda-2024-08-28-melius-reitzes-5], [nvda-2024-11-20-melius-reitzes-7], [nvda-2024-11-20-melius-reitzes-9], [nvda-2025-02-26-melius-reitzes-5], [nvda-2025-05-28-melius-reitzes-2], [nvda-2025-08-27-melius-reitzes-2]).",
+  "last_seen": "2025-11-19",
+  "coverage_focus": "inference / data center",
+  "question_style": "direct, historically grounded in their own Q&A",
+  "recurring_concerns": [
+    "inference / data center",
+    "China / export",
+    "capex / cash",
+    "demand / volume",
+    "supply / manufacturing"
+  ],
+  "example_questions": [
+    "Yeah. Hey, thanks a lot for the question. I wanted to ask about the geographies. There was the 10-Q that came out, and the United States was down sequentially while several Asian geographies were up a lot sequentially. Just wondering what the dynamics are there. And obviously, China did very well. You mentioned it in your remarks. What are the puts and takes? And then I just wanted to clarify from Stacy's question if that means the sequential overall revenue growth rates for the company accelerate in the fourth quarter, given all those favorable revenue dynamics. Thanks",
+    "Yeah. Hi. Thanks a lot for the question. I wanted to ask Colette and Jensen with regard to sequential growth. So, very strong sequential growth this quarter, and you're guiding to about 7%. Do your comments on Blackwell imply that we reaccelerate from there as you get more supply just in the first half, there would be some catch-up. So, I was wondering how prescriptive you could be there. And then, Jensen, just overall with the change in administration that's going to take place here in the U.S. and the China situation, have you gotten any sense or any conversations about tariffs or anything with regard to your China business? Any sense of what may or may not go on? It's probably too early, but wondering if you had any thoughts there. Thanks so much",
+    "# Nvidia (NVDA) Q3 2025 Earnings Call Transcript NVDA earnings call for the period ending September 30, 2024. By Motley Fool Transcribing – Nov 20, 2024 at 9:00PM EST",
+    "Yeah. Hi. Ben Reitzes here. Hey, thanks a lot for the question. Jensen, it's a geography-related question. You did a great job explaining some of the demand underlying factors here on the strength. But U.S. was up about $5 billion or so sequentially. And I think there is a concern about whether U.S. can pick up the slack if there's regulations toward other geographies. And I was just wondering, as we go throughout the year, if this kind of surge in the U.S. continues and it's going to be -- whether that's OK. And if that underlies your growth rate, how can you keep growing so fast with this mix shift toward the U.S.? Your guidance looks like China is probably up sequentially. So, just wondering if you could go through that dynamic and maybe collect can weigh in. Thanks a lot"
+  ],
+  "archetype": false
+}

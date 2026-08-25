@@ -12,6 +12,15 @@ import config
 def _isolate_db(tmp_path, monkeypatch):
     db_path = tmp_path / "test.db"
     monkeypatch.setattr(config, "FIXTURE_MODE", True)
+    monkeypatch.setattr(config, "DB_PATH", db_path)
+    monkeypatch.setattr(config, "VECTOR_DB_PATH", tmp_path / "emb.sqlite")
+    monkeypatch.setattr(config, "CACHE_DB_PATH", tmp_path / "cache.sqlite")
+    monkeypatch.setattr(config, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(config, "TRANSCRIPTS_DIR", tmp_path / "transcripts")
+    monkeypatch.setattr(config, "HOLDOUT_DIR", tmp_path / "holdout")
+    monkeypatch.setattr(config, "PERSONAS_DIR", tmp_path / "personas")
+    monkeypatch.setattr(config, "QUESTIONS_DIR", tmp_path / "questions")
+    monkeypatch.setattr(config, "SAMPLES_DIR", tmp_path / "samples")
 
     import db as dbmod
 

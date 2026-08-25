@@ -64,6 +64,7 @@ class LLMClient(Protocol):
         model: str,
         temperature: float,
         budget: RunBudget | None = None,
+        max_tokens: int | None = None,
     ) -> dict[str, Any]:
         ...
 
@@ -152,11 +153,12 @@ class FixtureLLM:
         model: str,
         temperature: float,
         budget: RunBudget | None = None,
+        max_tokens: int | None = None,
     ) -> dict[str, Any]:
         prompt = "\n".join(m.get("content", "") for m in messages)
         # Cheap token estimate so quotas still exercise.
         est = max(1, len(prompt) // 4)
-        completion_est = 400
+        completion_est = min(400, max_tokens or 400)
         if budget is not None:
             budget.charge(est, completion_est)
 
@@ -187,11 +189,9 @@ def _fixture_questions(prompt: str, temperature: float) -> dict[str, Any]:
     firm = _extract(prompt, "Firm") or "Sell-side"
     focus = _extract(prompt, "Coverage focus") or _extract(prompt, "coverage_focus")
     style = _extract(prompt, "Question style") or "direct"
-    examples = re.findall(r"they have asked before:\n((?:- .+\n)+)", prompt, re.I)
-    example_qs: list[str] = []
-    if examples:
-        example_qs = re.findall(r"- (.+)", examples[0])
-    concerns = re.findall(r"- ([^\n]{8,80})", prompt)
+    # Coverage focus only — never splice retrieved history. Those lines often
+    # still carry "Name -- Firm -- Analyst" chrome from the source transcript.
+    concerns = [c.strip() for c in focus.split(",") if len(c.strip()) > 3] if focus else []
     if not concerns:
         concerns = [
             "gross margin trajectory",
@@ -207,22 +207,12 @@ def _fixture_questions(prompt: str, temperature: float) -> dict[str, Any]:
     keywords = list(dict.fromkeys(keywords)) or ["margin"]
     tones = ["skeptical", "neutral", "pressing", "positive"]
     seed_nudge = abs(hash(prompt + str(temperature))) % 4
-    questions = []
-    if example_qs:
-        for i, ex in enumerate(example_qs[:3]):
-            k = keywords[i % len(keywords)]
-            questions.append(
-                {
-                    "text": ex if i == 0 else f"Given the {k} print, {ex[0].lower() + ex[1:] if ex else ex}",
-                    "rationale": f"{name} ({firm}) has asked this shape before; style is {style}.",
-                    "tone": tones[(i + seed_nudge) % len(tones)],
-                }
-            )
     templates = [
         "How should we think about {c} as {k} develops over the next two quarters?",
         "What would cause you to miss the {k} setup you laid out, particularly around {c}?",
         "Can you quantify the {k} impact on {c} versus what was in the prepared remarks?",
     ]
+    questions = []
     while len(questions) < 3:
         i = len(questions)
         c = concerns[i % len(concerns)]
@@ -237,7 +227,13 @@ def _fixture_questions(prompt: str, temperature: float) -> dict[str, Any]:
                 "tone": tones[(i + seed_nudge) % len(tones)],
             }
         )
-    return {"questions": questions[:3]}
+    adjectives = ["numeric", "skeptical", "direct"]
+    sentiment = float(4 + (seed_nudge % 5))
+    return {
+        "questions": [q["text"] for q in questions[:3]],
+        "sentiment": sentiment,
+        "adjectives": adjectives,
+    }
 
 
 def _fixture_single_shot(prompt: str) -> dict[str, Any]:
@@ -291,6 +287,10 @@ def _fixture_persona(prompt: str) -> dict[str, Any]:
             "Can you unpack the margin bridge?",
             "How much of guidance is mix versus price?",
         ],
+        "persona_card": (
+            f"{name} at {firm} focuses on {', '.join(concerns[:2]) or 'coverage'}. "
+            "Claims are limited to the listed historical questions."
+        ),
     }
 
 
@@ -323,6 +323,7 @@ class OpenAILLM:
         model: str,
         temperature: float,
         budget: RunBudget | None = None,
+        max_tokens: int | None = None,
     ) -> dict[str, Any]:
         delay = 1.0
         last_err: Exception | None = None
@@ -333,6 +334,11 @@ class OpenAILLM:
                     "messages": messages,
                     "response_format": {"type": "json_object"},
                 }
+                if max_tokens:
+                    if str(model).startswith("gpt-5"):
+                        kwargs["max_completion_tokens"] = max_tokens
+                    else:
+                        kwargs["max_tokens"] = max_tokens
                 # GPT-5.6 reasoning models reject non-default temperature; vary via prompt seed instead.
                 if str(model).startswith("gpt-5"):
                     kwargs["reasoning_effort"] = config.MODEL_REASONING_EFFORT
@@ -393,4 +399,6 @@ class OpenAILLM:
 def get_llm() -> LLMClient:
     if config.FIXTURE_MODE:
         return FixtureLLM()
+    if not config.OPENAI_API_KEY:
+        raise RuntimeError("OPENAI_API_KEY missing and FIXTURE_MODE is off")
     return OpenAILLM()

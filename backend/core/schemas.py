@@ -1,4 +1,4 @@
-"""Pydantic v2 schemas for transcripts, personas, runs, and eval."""
+"""Pydantic v2 schemas for transcripts, questions, personas, runs, and eval."""
 
 from __future__ import annotations
 
@@ -7,7 +7,6 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
 
-Tone = Literal["neutral", "skeptical", "positive", "pressing"]
 RunStatus = Literal["queued", "running", "completed", "partial", "failed"]
 
 
@@ -43,38 +42,73 @@ class Transcript(BaseModel):
         return v
 
 
+class QuestionRecord(BaseModel):
+    id: str
+    analyst: str
+    firm: str
+    question_text: str
+    company: str
+    quarter: str
+    call_date: date
+    source_url: str
+    analyst_id: str
+
+    @field_validator("company")
+    @classmethod
+    def company_upper(cls, v: str) -> str:
+        return v.strip().upper()
+
+
+class PersonaStyle(BaseModel):
+    typical_length_words: int
+    question_type_mix: dict[str, float] = Field(default_factory=dict)
+
+
 class PersonaCard(BaseModel):
     name: str
     firm: str
-    coverage_focus: str
-    question_style: str
+    slug: str
+    ticker: str
+    question_ids: list[str] = Field(default_factory=list)
+    coverage_themes: list[str] = Field(default_factory=list)
+    style: PersonaStyle = Field(
+        default_factory=lambda: PersonaStyle(typical_length_words=0, question_type_mix={})
+    )
+    persona_card: str = ""
+    last_seen: date
+    coverage_focus: str = ""
+    question_style: str = ""
     recurring_concerns: list[str] = Field(default_factory=list)
     example_questions: list[str] = Field(default_factory=list)
-    last_seen: date
-    slug: str | None = None
-    ticker: str | None = None
+    archetype: bool = False
 
 
 class SimulatedQuestion(BaseModel):
     text: str
-    rationale: str
-    tone: Tone
     seed: int | None = None
 
 
-class CanonicalQuestion(BaseModel):
-    text: str
-    rationale: str
-    tone: Tone
-    confidence: float = Field(ge=0.0, le=1.0)
-    cluster_size: int
-    variants: list[str] = Field(default_factory=list)
+class AnalystGeneration(BaseModel):
+    questions: list[str] = Field(min_length=1, max_length=3)
+    sentiment: float = Field(ge=0.0, le=10.0)
+    adjectives: list[str] = Field(min_length=3, max_length=3)
+
+    @field_validator("adjectives")
+    @classmethod
+    def three_adjectives(cls, v: list[str]) -> list[str]:
+        cleaned = [a.strip() for a in v if a.strip()]
+        if len(cleaned) != 3:
+            raise ValueError("exactly 3 adjectives required")
+        return cleaned[:3]
 
 
 class AnalystResult(BaseModel):
     slug: str
     persona: PersonaCard
-    questions: list[CanonicalQuestion] = Field(default_factory=list)
+    questions: list[str] = Field(default_factory=list)
+    sentiment: float | None = None
+    adjectives: list[str] = Field(default_factory=list)
+    retrieved_ids: list[str] = Field(default_factory=list)
     error: str | None = None
     tokens_used: int = 0
 
@@ -84,19 +118,21 @@ class RunResult(BaseModel):
     ticker: str
     status: RunStatus
     analysts: list[AnalystResult] = Field(default_factory=list)
+    temperature: float | None = None
     tokens_used: int = 0
     prompt_tokens: int = 0
     completion_tokens: int = 0
     fixture_mode: bool = False
+    cached: bool = False
     created_at: datetime | None = None
     error: str | None = None
+    estimated_cost_usd: float | None = None
 
 
 class RunCreate(BaseModel):
     ticker: str
     prepared_remarks: str
-    seeds: int = 3
-    invite_code: str | None = None
+    grounded: bool = True
 
     @field_validator("ticker")
     @classmethod
@@ -108,13 +144,6 @@ class RunCreate(BaseModel):
     def remarks_nonempty(cls, v: str) -> str:
         if not v.strip():
             raise ValueError("prepared_remarks is required")
-        return v
-
-    @field_validator("seeds")
-    @classmethod
-    def seeds_range(cls, v: int) -> int:
-        if v < 1 or v > 8:
-            raise ValueError("seeds must be between 1 and 8")
         return v
 
 
@@ -145,8 +174,7 @@ class PredictedItem(BaseModel):
     firm: str
     slug: str
     text: str
-    tone: Tone
-    confidence: float
+    sentiment: float | None = None
 
 
 class EvalReport(BaseModel):
@@ -155,8 +183,13 @@ class EvalReport(BaseModel):
     quarter: str
     model_cutoff: date
     method: str
-    persona: EvalMetrics
+    threshold: float
+    grounded: EvalMetrics
+    ungrounded: EvalMetrics | None = None
+    per_analyst: dict[str, float] = Field(default_factory=dict)
+    predicted: list[PredictedItem] = Field(default_factory=list)
+    # aliases used by older notebook helpers
+    persona: EvalMetrics | None = None
     generic: EvalMetrics | None = None
     single_shot: EvalMetrics | None = None
     sweep: dict[str, dict[str, float]] = Field(default_factory=dict)
-    predicted: list[PredictedItem] = Field(default_factory=list)

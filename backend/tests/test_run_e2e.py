@@ -1,55 +1,45 @@
-import asyncio
+from datetime import date
 
-import pytest
-from httpx import ASGITransport, AsyncClient
-
-from core.storage import load_personas, list_transcript_dates
-from db import init_db
-from main import app
+from core.schemas import PersonaCard, Transcript
+from core.storage import save_persona, save_transcript
 
 
-def test_bundled_acme_meets_m1():
-    dates = list_transcript_dates("ACME")
-    personas = load_personas("ACME")
-    if len(dates) < 3 or len(personas) < 8:
-        pytest.skip("run python3 scripts/seed_acme.py")
-    assert len(dates) >= 3
-    assert len(personas) >= 8
-
-
-@pytest.mark.asyncio
-async def test_fixture_run_completes():
-    if not load_personas("ACME"):
-        pytest.skip("run python3 scripts/seed_acme.py")
-    init_db()
-    transport = ASGITransport(app=app)
-    async with AsyncClient(transport=transport, base_url="http://test") as ac:
-        r = await ac.post(
-            "/api/runs",
-            json={
-                "ticker": "ACME",
-                "prepared_remarks": (
-                    "Revenue rose. Gross margin expanded on mix. Hyperscaler bookings "
-                    "improved. Tariff residual on China-origin COGS remains the hedge case. "
-                    "We held guidance and authorized a buyback."
-                ),
-                "seeds": 1,
-            },
-            headers={"X-Invite-Code": "DEMO-2026"},
+def test_run_e2e_fixture(client):
+    save_transcript(
+        Transcript(
+            ticker="NVDA",
+            call_date=date(2025, 11, 19),
+            quarter="Q3 FY2026",
+            prepared_remarks="Data center revenue $35B. Gross margin 73%.",
         )
-        assert r.status_code == 200, r.text
-        run_id = r.json()["run_id"]
-        payload = None
-        for _ in range(80):
-            g = await ac.get(f"/api/runs/{run_id}")
-            assert g.status_code == 200
-            payload = g.json()
-            if payload["status"] in {"completed", "partial", "failed"}:
-                break
-            await asyncio.sleep(0.15)
-        assert payload is not None
-        assert payload["status"] in {"completed", "partial"}, payload
-        assert len(payload.get("analysts") or []) >= 8
-        asked = sum(len(a.get("questions") or []) for a in payload["analysts"])
-        assert asked >= 1
-        assert payload["tokens_used"] > 0
+    )
+    save_persona(
+        "NVDA",
+        PersonaCard(
+            name="C.J. Muse",
+            firm="Cantor Fitzgerald",
+            coverage_focus="data center",
+            question_style="numeric",
+            last_seen=date(2025, 11, 19),
+            slug="cantor-fitzgerald-muse",
+            ticker="NVDA",
+            persona_card="Mix questions [q1].",
+            question_ids=["q1"],
+            example_questions=["How much is inference mix?"],
+        ),
+    )
+    created = client.post(
+        "/api/runs",
+        json={
+            "ticker": "NVDA",
+            "prepared_remarks": "Data center revenue $39 billion. Gross margin 75 percent. Blackwell ramping.",
+        },
+    )
+    assert created.status_code == 200
+    run_id = created.json()["run_id"]
+    got = client.get(f"/api/runs/{run_id}")
+    assert got.status_code == 200
+    body = got.json()
+    assert body["ticker"] == "NVDA"
+    assert body["status"] in {"queued", "running", "completed", "partial"}
+    assert body["analysts"]

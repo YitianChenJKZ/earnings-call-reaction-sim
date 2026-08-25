@@ -1,0 +1,38 @@
+{
+  "name": "William Stein",
+  "firm": "Truist",
+  "slug": "truist-stein",
+  "ticker": "TSLA",
+  "question_ids": [
+    "tsla-2024-07-23-truist-stein-0",
+    "tsla-2025-07-23-truist-stein-3"
+  ],
+  "coverage_themes": [
+    "margins / mix",
+    "supply / manufacturing",
+    "competition",
+    "demand / volume"
+  ],
+  "style": {
+    "typical_length_words": 338,
+    "question_type_mix": {
+      "open": 0.5,
+      "competitive": 0.5
+    }
+  },
+  "persona_card": "William Stein (Truist) asked 2 corpus questions, typically about margins / mix, supply / manufacturing, competition, demand / volume. Claims here are limited to those questions ([tsla-2024-07-23-truist-stein-0], [tsla-2025-07-23-truist-stein-3]).",
+  "last_seen": "2025-07-23",
+  "coverage_focus": "margins / mix",
+  "question_style": "direct, historically grounded in their own Q&A",
+  "recurring_concerns": [
+    "margins / mix",
+    "supply / manufacturing",
+    "competition",
+    "demand / volume"
+  ],
+  "example_questions": [
+    "Great. Thanks so much for taking my question. This relates a little bit to the last one that was asked. Elon, I share your strong enthusiasm about AI and I recognize Tesla's opportunity to do some great things with the technology. But there are some concerns I have about Tesla's commercialization, and that's what I'd like to ask about specifically. There were some news stories through the quarter that indicated that you redirected some AI compute systems that were destined for Tesla instead to xAI or perhaps it was to X; I'm not sure. And similarly, a few quarters ago, if you recall, I asked about your ability to hire engineers in this area, and you noted that there was a great desire for some of these engineers to work on projects you were involved with, but some of them weren't at Tesla; they were instead at xAI or perhaps even X again. So the question is, when it comes to your capital investments, your AI R&D, your AI engineers, how do you make allocation decisions among these various ventures and how do you make Tesla owners comfortable that you're doing it in a way that really benefits them? Thank you. I really appreciate that clarification. If I can ask one follow-up, it relates to the new vehicles that you're planning to introduce next year. I understand this is not the venue for product announcements, but when we think about the focus, I've heard on the one hand that the focus is on cost reduction. On the other hand, you also said that the Roadster would come out. Should we expect other maybe more limited variants like, similar to the cars that you make today, but with some changes or improvements? Should we expect that to be a significant part of the strategy in the next year or two?",
+    "Great. Thanks so much for taking my questions. First, I'd like to ask for a little bit more detail about the lower-cost model that you talked about having started production in the first half, but you said will ramp later. At the last analyst day, as I recall, you talked about some aspects of this, like two-thirds or three-quarters reduction in silicon carbide and not using rare earths in the motor and perhaps other cost downs. You also had this unboxed architecture that I think you said would not be part of this sort of interim approach. Can you update us on what we should expect this thing to actually look like? Follow-up: Yeah. I mean, fundamentally, the biggest obstacle remains that people just don't have some of the people don't want. The desire to buy the car is very high, just people don't have enough money in the bank account to buy it. Literally, that is the issue. Not a lack of desire, but a lack of ability. The more affordable we can make the car, the better. I think it won't be a very big deal when people can release their car to the fleet and have it earn money for them. Which, like I said, I'm thinking I feel confident in saying that'll happen next year in the US, at least. In the US, where we're legally allowed, appropriate disclaimers. That'll make the affordability dramatically greater. Just like, you know, if you have an Airbnb and you rent out your home when you're not there or rent out a guest room or guest house or something like that, the affordability of your home is much greater. Follow-up: Okay. Trying another topic then. We see all these wonderful developments at XAI like Grok, and obviously, Tesla, Inc. is trying to do quite a bit in AI. Elon, how do you manage the division of efforts and recruiting and talent and capital between these two that seem like there's a very high potential that they can, in fact, compete?"
+  ],
+  "archetype": false
+}

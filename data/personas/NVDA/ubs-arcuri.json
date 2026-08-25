@@ -1,0 +1,49 @@
+{
+  "name": "Timothy Arcuri",
+  "firm": "UBS",
+  "slug": "ubs-arcuri",
+  "ticker": "NVDA",
+  "question_ids": [
+    "nvda-2023-02-22-ubs-arcuri-4",
+    "nvda-2024-05-22-ubs-arcuri-1",
+    "nvda-2024-08-28-ubs-arcuri-3",
+    "nvda-2024-11-20-ubs-arcuri-1",
+    "nvda-2025-02-26-ubs-arcuri-4",
+    "nvda-2025-05-28-ubs-arcuri-3",
+    "nvda-2025-08-27-ubs-arcuri-7",
+    "nvda-2025-11-19-ubs-arcuri-4"
+  ],
+  "coverage_themes": [
+    "inference / data center",
+    "supply / manufacturing",
+    "China / export",
+    "margins / mix",
+    "competition"
+  ],
+  "style": {
+    "typical_length_words": 136,
+    "question_type_mix": {
+      "numeric": 0.5,
+      "competitive": 0.125,
+      "open": 0.375
+    }
+  },
+  "persona_card": "Timothy Arcuri (UBS) asked 8 corpus questions, typically about inference / data center, supply / manufacturing, China / export, margins / mix, competition. Claims here are limited to those questions ([nvda-2024-05-22-ubs-arcuri-1], [nvda-2024-08-28-ubs-arcuri-3], [nvda-2024-11-20-ubs-arcuri-1], [nvda-2025-02-26-ubs-arcuri-4], [nvda-2025-05-28-ubs-arcuri-3], [nvda-2025-08-27-ubs-arcuri-7]).",
+  "last_seen": "2025-11-19",
+  "coverage_focus": "inference / data center",
+  "question_style": "direct, historically grounded in their own Q&A",
+  "recurring_concerns": [
+    "inference / data center",
+    "supply / manufacturing",
+    "China / export",
+    "margins / mix",
+    "competition"
+  ],
+  "example_questions": [
+    "Thanks a lot. Jensen, I had a question about what this all does to your TAM. Most of the focus right now is on text, but obviously, there are companies doing a lot of training on video and music. They're working on models there. And it seems like somebody who's training these big models has maybe, on the high end, at least 10,000 GPUs in the cloud that they've contracted and maybe tens of thousands of more to inference a widely deployed model. So it seems like the incremental TAM is easily in the several hundred thousands of GPUs and easily in the tens of billions of dollars. But I'm kind of wondering what this does to the TAM numbers you gave last year. I think you said $300 billion hardware TAM and $300 billion software TAM. So how do you kind of think about what the new TAM would be? Thanks",
+    "Thanks a lot. I wanted to ask, Jensen, about the deployment of Blackwell versus Hopper just given the system's nature and all the demand for GB that you have. How does the deployment of this stuff differ from Hopper? I guess I ask because liquid cooling at scale hasn't been done before, and there's some engineering challenges both at the node level and within the data center. So, do these complexities sort of elongate the transition? And how do you sort of think about how that's all going? Thanks",
+    "Thanks a lot. I had a question on the shape of the revenue growth, both near and longer term. I know Colette, you did increase opex for the year. And if I look at the increase in your purchase commitments and your supply obligations, that's also quite bullish. On the other hand, there's some school of thought that not that many customers really seem ready for liquid cooling, and I do recognize that some of these racks can be air-cooled. But Jensen, is that something to consider sort of on the shape of how Blackwell is going to ramp? And then I guess when you look beyond next year, which is obviously going to be a great year and you look into '26, do you worry about any other gating factors like, say, the power supply chain or at some point, models start to get smaller? I'm just wondering if you can speak to that. Thanks",
+    "Thanks a lot. I'm wondering if you can talk about the trajectory of how Blackwell is going to ramp this year. I know Jensen, you did just talk about Blackwell being better than -- I think you had said several billions of dollars in January. It sounds like you're going to do more than that. But I think in recent months also, you said that Blackwell crosses over Hopper in the April quarter. So, I guess I had two questions. First of all, is that still the right way to think about it, that Blackwell will cross over Hopper in April? And then Colette, you kind of talked about Blackwell bringing down gross margin to the low 70s as it ramps. So, I guess if April is the crossover, is that the worst of the pressure on gross margin? So, you're going to be kind of in the low 70s as soon as April. I'm just wondering if you can sort of shape that for us. Thanks"
+  ],
+  "archetype": false
+}

@@ -1,156 +1,88 @@
-"""Access, quotas, runs (SSE), eval, and catalog routes."""
+"""Runs (SSE), sample, eval, catalog. No invite/quota UI."""
 
 from __future__ import annotations
 
 import asyncio
+import html
 import json
 import uuid
 from datetime import datetime, timezone
 from typing import Any
 
-from fastapi import APIRouter, Header, HTTPException, Request
+from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
+from fastapi.responses import HTMLResponse
 from sse_starlette.sse import EventSourceResponse
-from itsdangerous import BadSignature, URLSafeSerializer
-from pydantic import BaseModel, Field
-from sqlalchemy import func, select
 
 import config
-from core import storage
-from core.evaluate import LeakageError, assert_no_leakage, evaluate_transcript
+from core import cache, storage
+from core.document import extract_document
+from core.evaluate import LeakageError, assert_no_leakage, evaluate_transcript, headline_sentence
 from core.llm import QuotaExceeded, RunBudget, get_llm
+from core.personas import select_personas
 from core.schemas import PersonaCard, RunCreate
-from core.simulate import simulate
-from db import InviteCode, Run, SessionLocal, daily_runs_for_code, monthly_tokens_used
+from core.simulate import estimated_cost_usd, simulate
+from db import Run, SessionLocal
 
 router = APIRouter()
-signer = URLSafeSerializer(config.INVITE_SIGNING_SECRET, salt="rehearsal-invite")
-
-# In-process SSE queues and task refs for live runs.
 _LIVE: dict[str, asyncio.Queue] = {}
 _TASKS: set[asyncio.Task] = set()
-
-
-class AccessBody(BaseModel):
-    code: str = Field(min_length=3, max_length=64)
-
-
-def _serialize_cookie(code: str) -> str:
-    return signer.dumps({"code": code})
-
-
-def verify_signed_code(token: str) -> str | None:
-    try:
-        data = signer.loads(token)
-    except BadSignature:
-        return None
-    return str(data.get("code") or "") or None
-
-
-def _require_invite(code: str | None) -> InviteCode:
-    if not code:
-        raise HTTPException(
-            status_code=401,
-            detail={
-                "code": "invite_required",
-                "error": "Invite required",
-                "detail": "Open /access?code=YOUR-CODE to start a run.",
-            },
-        )
-    with SessionLocal() as session:
-        row = session.get(InviteCode, code.strip().upper())
-        if row is None:
-            # allow original casing
-            row = session.get(InviteCode, code.strip())
-        if row is None:
-            raise HTTPException(
-                status_code=403,
-                detail={
-                    "code": "invite_invalid",
-                    "error": "Unknown invite code",
-                    "detail": "That code is not on the list.",
-                },
-            )
-        used = daily_runs_for_code(session, row.code)
-        if used >= row.daily_run_cap:
-            raise HTTPException(
-                status_code=429,
-                detail={
-                    "code": "daily_cap",
-                    "error": "Daily run cap reached",
-                    "detail": f"This invite is limited to {row.daily_run_cap} runs/day.",
-                },
-            )
-        month = monthly_tokens_used(session)
-        if month >= config.GLOBAL_MONTHLY_TOKEN_BUDGET:
-            raise HTTPException(
-                status_code=429,
-                detail={
-                    "code": "monthly_budget",
-                    "error": "Monthly token budget exhausted",
-                    "detail": (
-                        f"Global budget {config.GLOBAL_MONTHLY_TOKEN_BUDGET:,} tokens "
-                        "is spent for this month."
-                    ),
-                },
-            )
-        return row
 
 
 @router.get("/health")
 def health() -> dict[str, Any]:
     return {
         "ok": True,
-        "fixture_mode": config.FIXTURE_MODE,
-        "model_sim": config.MODEL_SIM,
+        "live": bool(config.OPENAI_API_KEY) and not config.FIXTURE_MODE,
+        "generation_model": config.GENERATION_MODEL,
         "model_cutoff": config.MODEL_CUTOFF_DATE.isoformat(),
     }
 
 
-@router.post("/api/access/verify")
-def verify_access(body: AccessBody) -> dict[str, Any]:
-    code = body.code.strip()
-    with SessionLocal() as session:
-        row = session.get(InviteCode, code) or session.get(InviteCode, code.upper())
-        if row is None:
-            raise HTTPException(
-                status_code=403,
-                detail={
-                    "code": "invite_invalid",
-                    "error": "Unknown invite code",
-                    "detail": "That code is not on the list.",
-                },
-            )
-        remaining = max(0, row.daily_run_cap - daily_runs_for_code(session, row.code))
-        return {
-            "ok": True,
-            "token": _serialize_cookie(row.code),
-            "email_label": row.email_label,
-            "daily_remaining": remaining,
-            "code": row.code,
-        }
+@router.get("/api/meta")
+def meta() -> dict[str, Any]:
+    headline = "Eval has not been run yet."
+    eval_dir = config.DATA_DIR / "eval"
+    reports = []
+    if eval_dir.exists():
+        from core.schemas import EvalReport
+
+        for path in sorted(eval_dir.glob("*/*.json")):
+            try:
+                reports.append(EvalReport.model_validate_json(path.read_text(encoding="utf-8")))
+            except Exception:
+                continue
+        if reports:
+            headline = headline_sentence(reports)
+    return {
+        "headline": headline,
+        "disclaimer": "AI-simulated questions — not statements made by the real individuals.",
+        "model_cutoff": config.MODEL_CUTOFF_DATE.isoformat(),
+        "max_personas": config.MAX_PERSONAS_PER_RUN,
+    }
 
 
 @router.get("/api/tickers")
 def tickers() -> dict[str, Any]:
     out = []
-    for t in storage.list_tickers():
+    seen = set(storage.list_tickers())
+    if config.PERSONAS_DIR.exists():
+        seen |= {p.name for p in config.PERSONAS_DIR.iterdir() if p.is_dir()}
+    for t in sorted(seen):
         personas = storage.load_personas(t)
         if not personas:
             continue
         dates = [d.isoformat() for d in storage.list_transcript_dates(t)]
+        holdouts = [h.call_date.isoformat() for h in storage.load_holdouts(t)]
         out.append(
             {
                 "ticker": t,
                 "n_personas": len(personas),
                 "n_transcripts": len(dates),
                 "dates": dates,
+                "holdouts": holdouts,
             }
         )
-    return {
-        "tickers": out,
-        "model_cutoff": config.MODEL_CUTOFF_DATE.isoformat(),
-        "fixture_mode": config.FIXTURE_MODE,
-    }
+    return {"tickers": out, "model_cutoff": config.MODEL_CUTOFF_DATE.isoformat()}
 
 
 @router.get("/api/sample")
@@ -158,7 +90,7 @@ def sample(ticker: str | None = None) -> dict[str, Any]:
     t = storage.sample_transcript(ticker)
     return {
         "ticker": t.ticker,
-        "call_date": t.call_date.isoformat(),
+        "call_date": t.call_date.isoformat() if hasattr(t.call_date, "isoformat") else str(t.call_date),
         "quarter": t.quarter,
         "prepared_remarks": t.prepared_remarks,
     }
@@ -166,7 +98,7 @@ def sample(ticker: str | None = None) -> dict[str, Any]:
 
 @router.get("/api/personas/{ticker}")
 def personas(ticker: str) -> dict[str, Any]:
-    cards = storage.load_personas(ticker)
+    cards = select_personas(ticker)
     return {"ticker": ticker.upper(), "personas": [c.model_dump(mode="json") for c in cards]}
 
 
@@ -185,23 +117,21 @@ def _run_to_result(row: Run) -> dict[str, Any]:
             "completion_tokens": row.completion_tokens,
             "created_at": row.created_at.isoformat() if row.created_at else None,
             "error": row.error,
-            "fixture_mode": config.FIXTURE_MODE,
         }
     )
     return payload
 
 
+def _temperature(analysts: list[dict[str, Any]]) -> float | None:
+    vals = [a.get("sentiment") for a in analysts if a.get("sentiment") is not None]
+    if not vals:
+        return None
+    return round(sum(float(v) for v in vals) / len(vals), 2)
+
+
 @router.post("/api/runs")
-async def create_run(
-    body: RunCreate,
-    x_invite_code: str | None = Header(default=None, alias="X-Invite-Code"),
-    x_invite_token: str | None = Header(default=None, alias="X-Invite-Token"),
-) -> dict[str, Any]:
-    code = body.invite_code or x_invite_code
-    if not code and x_invite_token:
-        code = verify_signed_code(x_invite_token)
-    invite = _require_invite(code)
-    personas = storage.load_personas(body.ticker)
+async def create_run(body: RunCreate) -> dict[str, Any]:
+    personas = select_personas(body.ticker)
     if not personas:
         raise HTTPException(
             status_code=400,
@@ -211,14 +141,45 @@ async def create_run(
                 "detail": f"{body.ticker} has no persona cards. Build them first.",
             },
         )
+    key = cache.document_key(
+        body.ticker,
+        body.prepared_remarks,
+        grounded=body.grounded,
+        model=config.GENERATION_MODEL,
+        persona_slugs=[p.slug for p in personas],
+    )
+    cached = cache.get(key)
     run_id = str(uuid.uuid4())
+    if cached:
+        cached = dict(cached)
+        cached["run_id"] = run_id
+        cached["cached"] = True
+        cached["status"] = "completed"
+        with SessionLocal() as session:
+            session.add(
+                Run(
+                    id=run_id,
+                    ticker=body.ticker,
+                    status="completed",
+                    prepared_remarks=body.prepared_remarks,
+                    result_json=json.dumps(cached),
+                    completed_at=datetime.now(timezone.utc),
+                )
+            )
+            session.commit()
+        queue: asyncio.Queue = asyncio.Queue()
+        _LIVE[run_id] = queue
+        task = asyncio.create_task(_replay_cached(run_id, cached))
+        _TASKS.add(task)
+        task.add_done_callback(_TASKS.discard)
+        return {"run_id": run_id, "status": "queued", "n_analysts": len(personas), "cached": True}
+
     with SessionLocal() as session:
         session.add(
             Run(
                 id=run_id,
                 ticker=body.ticker,
                 status="queued",
-                invite_code=invite.code,
                 prepared_remarks=body.prepared_remarks,
                 result_json=json.dumps(
                     {
@@ -226,11 +187,7 @@ async def create_run(
                         "ticker": body.ticker,
                         "status": "queued",
                         "analysts": [
-                            {
-                                "slug": p.slug,
-                                "persona": p.model_dump(mode="json"),
-                                "questions": [],
-                            }
+                            {"slug": p.slug, "persona": p.model_dump(mode="json"), "questions": []}
                             for p in personas
                         ],
                     }
@@ -238,14 +195,28 @@ async def create_run(
             )
         )
         session.commit()
-    queue: asyncio.Queue = asyncio.Queue()
+    queue = asyncio.Queue()
     _LIVE[run_id] = queue
     task = asyncio.create_task(
-        _execute_run(run_id, body.ticker, body.prepared_remarks, body.seeds, personas)
+        _execute_run(run_id, body.ticker, body.prepared_remarks, personas, body.grounded, key)
     )
     _TASKS.add(task)
     task.add_done_callback(_TASKS.discard)
-    return {"run_id": run_id, "status": "queued", "n_analysts": len(personas)}
+    return {"run_id": run_id, "status": "queued", "n_analysts": len(personas), "cached": False}
+
+
+@router.post("/api/runs/upload")
+async def upload_run(
+    ticker: str = Form(...),
+    grounded: bool = Form(True),
+    file: UploadFile = File(...),
+) -> dict[str, Any]:
+    data = await file.read()
+    try:
+        text = extract_document(file.filename or "upload.txt", data)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return await create_run(RunCreate(ticker=ticker, prepared_remarks=text, grounded=grounded))
 
 
 async def _publish(run_id: str, event: str, data: dict[str, Any]) -> None:
@@ -254,44 +225,84 @@ async def _publish(run_id: str, event: str, data: dict[str, Any]) -> None:
         await q.put({"event": event, "data": json.dumps(data)})
 
 
+async def _replay_cached(run_id: str, payload: dict[str, Any]) -> None:
+    analysts = payload.get("analysts") or []
+    await _publish(run_id, "roster", {"analysts": [a.get("persona") for a in analysts], "run_id": run_id, "cached": True})
+    for a in analysts:
+        await asyncio.sleep(0.08)
+        await _publish(
+            run_id,
+            "analyst_done",
+            {
+                "analyst_slug": a.get("slug"),
+                "questions": a.get("questions") or [],
+                "sentiment": a.get("sentiment"),
+                "adjectives": a.get("adjectives") or [],
+                "retrieved_ids": a.get("retrieved_ids") or [],
+                "error": a.get("error"),
+            },
+        )
+        await _publish(run_id, "temperature", {"value": _temperature(analysts)})
+    await _publish(run_id, "done", payload)
+    q = _LIVE.get(run_id)
+    if q is not None:
+        await q.put(None)
+
+
 async def _execute_run(
     run_id: str,
     ticker: str,
     remarks: str,
-    seeds: int,
     personas: list[PersonaCard],
+    grounded: bool,
+    cache_key: str,
 ) -> None:
     client = get_llm()
     budget = RunBudget(ceiling=config.PER_RUN_TOKEN_CEILING)
     analysts_payload: list[dict[str, Any]] = [
-        {"slug": p.slug, "persona": p.model_dump(mode="json"), "questions": [], "error": None}
+        {
+            "slug": p.slug,
+            "persona": p.model_dump(mode="json"),
+            "questions": [],
+            "sentiment": None,
+            "adjectives": [],
+            "error": None,
+        }
         for p in personas
     ]
 
-    def persist(status: str, error: str | None = None) -> None:
+    def persist(status: str, error: str | None = None) -> dict[str, Any]:
+        payload = {
+            "run_id": run_id,
+            "ticker": ticker,
+            "status": status,
+            "analysts": analysts_payload,
+            "temperature": _temperature(analysts_payload),
+            "tokens_used": budget.usage.total_tokens,
+            "prompt_tokens": budget.usage.prompt_tokens,
+            "completion_tokens": budget.usage.completion_tokens,
+            "estimated_cost_usd": estimated_cost_usd(
+                config.GENERATION_MODEL,
+                budget.usage.prompt_tokens,
+                budget.usage.completion_tokens,
+            ),
+            "cached": False,
+            "error": error,
+        }
         with SessionLocal() as session:
             row = session.get(Run, run_id)
             if row is None:
-                return
+                return payload
             row.status = status
             row.tokens_used = budget.usage.total_tokens
             row.prompt_tokens = budget.usage.prompt_tokens
             row.completion_tokens = budget.usage.completion_tokens
             row.error = error
-            row.result_json = json.dumps(
-                {
-                    "run_id": run_id,
-                    "ticker": ticker,
-                    "status": status,
-                    "analysts": analysts_payload,
-                    "tokens_used": budget.usage.total_tokens,
-                    "fixture_mode": client.fixture_mode,
-                    "error": error,
-                }
-            )
+            row.result_json = json.dumps(payload)
             if status in {"completed", "partial", "failed"}:
                 row.completed_at = datetime.now(timezone.utc)
             session.commit()
+        return payload
 
     persist("running")
     await _publish(
@@ -307,9 +318,13 @@ async def _execute_run(
             for row in analysts_payload:
                 if row["slug"] == slug:
                     row["questions"] = msg.get("questions") or []
+                    row["sentiment"] = msg.get("sentiment")
+                    row["adjectives"] = msg.get("adjectives") or []
+                    row["retrieved_ids"] = msg.get("retrieved_ids") or []
                     row["error"] = msg.get("error")
                     break
             persist("running")
+            await _publish(run_id, "temperature", {"value": _temperature(analysts_payload)})
         await _publish(run_id, event, msg)
 
     error: str | None = None
@@ -318,7 +333,8 @@ async def _execute_run(
         results = await simulate(
             remarks,
             personas,
-            seeds=seeds,
+            ticker=ticker,
+            grounded=grounded,
             client=client,
             budget=budget,
             on_progress=on_progress,
@@ -327,7 +343,10 @@ async def _execute_run(
             {
                 "slug": r.slug,
                 "persona": r.persona.model_dump(mode="json"),
-                "questions": [q.model_dump(mode="json") for q in r.questions],
+                "questions": r.questions,
+                "sentiment": r.sentiment,
+                "adjectives": r.adjectives,
+                "retrieved_ids": r.retrieved_ids,
                 "error": r.error,
                 "tokens_used": r.tokens_used,
             }
@@ -341,21 +360,56 @@ async def _execute_run(
     except Exception as exc:  # noqa: BLE001
         status = "failed"
         error = str(exc)
-    persist(status, error)
-    await _publish(
-        run_id,
-        "done" if status != "failed" else "error",
-        {
-            "run_id": run_id,
-            "status": status,
-            "tokens_used": budget.usage.total_tokens,
-            "error": error,
-            "analysts": analysts_payload,
-        },
+    payload = persist(status, error)
+    if status in {"completed", "partial"}:
+        cache.put(cache_key, payload)
+    print(
+        f"[run {run_id[:8]}] {status} {ticker} tokens={budget.usage.total_tokens} "
+        f"est=${payload.get('estimated_cost_usd') or 0:.4f} grounded={grounded}",
+        flush=True,
     )
+    await _publish(run_id, "done" if status != "failed" else "run_failed", payload)
     q = _LIVE.get(run_id)
     if q is not None:
         await q.put(None)
+
+
+@router.get("/share/{run_id}", response_class=HTMLResponse)
+def share_page(run_id: str, request: Request) -> str:
+    with SessionLocal() as session:
+        row = session.get(Run, run_id)
+        if row is None:
+            raise HTTPException(status_code=404, detail="Run not found")
+        payload = _run_to_result(row)
+    ticker = html.escape(str(payload.get("ticker") or "NVDA"))
+    temp = payload.get("temperature")
+    temp_s = f"{temp:.1f}" if isinstance(temp, (int, float)) else "—"
+    qs: list[str] = []
+    for a in payload.get("analysts") or []:
+        for q in a.get("questions") or []:
+            qs.append(str(q))
+    spicy = html.escape(" / ".join(qs[:3])[:180] or "Simulated sell-side Q&A")
+    origin = str(request.base_url).rstrip("/")
+    desc = html.escape(f"Call temperature {temp_s}/10. {spicy}")
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>{ticker} call temperature {temp_s} · simulated analyst Q&A</title>
+<meta name="description" content="{desc}"/>
+<meta property="og:title" content="{ticker} · call temperature {temp_s}/10"/>
+<meta property="og:description" content="{desc}"/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="{origin}/share/{run_id}"/>
+<meta property="og:image" content="{origin}/og.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta http-equiv="refresh" content="0;url=/?run={run_id}"/>
+</head>
+<body>
+<p>Opening simulation… <a href="/?run={run_id}">continue</a></p>
+<p>AI-simulated questions — not statements made by the real individuals.</p>
+</body>
+</html>"""
 
 
 @router.get("/api/runs/{run_id}")
@@ -377,7 +431,6 @@ async def stream_run(run_id: str, request: Request) -> EventSourceResponse:
         already_done = row.status in {"completed", "partial", "failed"}
 
     async def gen():
-        # Always emit current snapshot first so a late subscriber still renders.
         yield {"event": "snapshot", "data": json.dumps(snapshot)}
         if already_done:
             yield {"event": "done", "data": json.dumps(snapshot)}
@@ -402,9 +455,7 @@ async def stream_run(run_id: str, request: Request) -> EventSourceResponse:
 
 
 @router.get("/api/eval/{ticker}/{call_date}")
-async def get_eval(
-    ticker: str, call_date: str, baselines: bool = True, fresh: bool = False
-) -> dict[str, Any]:
+async def get_eval(ticker: str, call_date: str, fresh: bool = False) -> dict[str, Any]:
     from datetime import date as date_cls
 
     try:
@@ -422,14 +473,13 @@ async def get_eval(
     if not fresh and cache_path.exists():
         return json.loads(cache_path.read_text(encoding="utf-8"))
     try:
-        transcript = storage.load_transcript(ticker, call_date)
+        transcript = storage.load_holdout(ticker, call_date)
     except FileNotFoundError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     try:
         report = await evaluate_transcript(
             transcript,
-            personas=storage.load_personas(ticker),
-            include_baselines=baselines,
+            personas=select_personas(ticker),
         )
     except LeakageError as exc:
         raise HTTPException(
@@ -438,23 +488,7 @@ async def get_eval(
         ) from exc
     payload = report.model_dump(mode="json")
     payload["real_qa"] = [t.model_dump(mode="json") for t in transcript.qa]
-    payload["prepared_remarks"] = transcript.prepared_remarks
-    payload["personas"] = [p.model_dump(mode="json") for p in storage.load_personas(ticker)]
+    payload["headline"] = headline_sentence([report])
     cache_path.parent.mkdir(parents=True, exist_ok=True)
     cache_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     return payload
-
-
-@router.get("/api/stats/spend")
-def spend() -> dict[str, Any]:
-    with SessionLocal() as session:
-        total = session.scalar(select(func.coalesce(func.sum(Run.tokens_used), 0)))
-        month = monthly_tokens_used(session)
-        n = session.scalar(select(func.count(Run.id)))
-    return {
-        "tokens_all_time": int(total or 0),
-        "tokens_this_month": int(month or 0),
-        "monthly_budget": config.GLOBAL_MONTHLY_TOKEN_BUDGET,
-        "n_runs": int(n or 0),
-        "sql": "SELECT SUM(tokens_used) FROM runs;",
-    }
