@@ -14,7 +14,7 @@ _Live demo:_ not deployed yet — [run it locally](#quickstart).
 
 ## The idea
 
-Companies rehearse earnings calls blind. This app loads **real sell-side analysts** (C.J. Muse, Joe Moore, Adam Jonas, …), retrieves **their own historical questions**, and has them react to prepared remarks: 1–3 questions in their voice, a 0–10 sentiment, three adjectives. The wait is the show — a D3 canvas orbit fills in over SSE.
+Companies rehearse earnings calls blind. This app loads **real sell-side analysts** (C.J. Muse, Joe Moore, Adam Jonas, …), retrieves **their own historical questions**, and has them react to prepared remarks: 1–3 questions in their voice, a 0–10 sentiment, three adjectives. The wait is the show — the terrain starts at sea level and rises as each persona's stance streams in over SSE. A "map view" toggle gives a flat 2-D contour rendering of the same data (also the automatic fallback when WebGL is unavailable).
 
 Every persona card is labelled: **AI-simulated questions — not statements made by the real individuals.**
 
@@ -30,8 +30,19 @@ cd earnings-call-reaction-sim
 python3 -m venv .venv && source .venv/bin/activate
 cp .env.example .env                       # add OPENAI_API_KEY
 make install
-PYTHONPATH=backend python scripts/index_embeddings.py   # once, with the key
 make dev                                   # API :8000 + UI :3000
+```
+
+The question embeddings and terrain coordinates ship in the repo, so a fresh
+clone runs as-is. Regenerate them only after changing the corpus (both are
+idempotent; `compute_traits` re-scores nothing that is already cached):
+
+```bash
+PYTHONPATH=backend python scripts/index_embeddings.py
+```
+
+```bash
+PYTHONPATH=backend python scripts/compute_traits.py
 ```
 
 Open [http://127.0.0.1:3000](http://127.0.0.1:3000) and tap **Try the sample earnings call**. That runs NVIDIA’s post-cutoff Q1 FY2027 prepared remarks through the live pipeline. Repeat taps are cached.
@@ -72,7 +83,8 @@ Never put the key in `VITE_*` or client bundles. It stays in server `.env`.
 | Simulate | [`backend/core/simulate.py`](backend/core/simulate.py) |
 | Eval | [`backend/core/evaluate.py`](backend/core/evaluate.py) |
 | API | [`backend/api/routes.py`](backend/api/routes.py) |
-| UI | [`frontend/src/App.tsx`](frontend/src/App.tsx), [`frontend/src/components/NetworkCanvas.tsx`](frontend/src/components/NetworkCanvas.tsx) |
+| Terrain traits | [`backend/core/traits.py`](backend/core/traits.py), [`scripts/compute_traits.py`](scripts/compute_traits.py) |
+| UI | [`frontend/src/App.tsx`](frontend/src/App.tsx), [`frontend/src/components/TerrainView.tsx`](frontend/src/components/TerrainView.tsx), [`frontend/src/components/TerrainMap2D.tsx`](frontend/src/components/TerrainMap2D.tsx) |
 | Decisions | [`docs/decisions.md`](docs/decisions.md) |
 | Design thesis | [`docs/design-notes.md`](docs/design-notes.md) |
 
