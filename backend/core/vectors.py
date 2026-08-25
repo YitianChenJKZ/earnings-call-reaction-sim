@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sqlite3
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -129,8 +130,18 @@ async def retrieve_for_persona(
     )
     if not stored or topic_vecs.size == 0:
         return []
+    query_dim = int(topic_vecs.shape[1])
+    usable = [(qid, text, vec) for qid, text, vec in stored if vec.shape[0] == query_dim]
+    if len(usable) < len(stored):
+        print(
+            f"[vectors] {analyst_id}: skipped {len(stored) - len(usable)}/{len(stored)} "
+            f"stored vectors with dim != {query_dim} — the index was built with a "
+            "different embedder; re-run scripts/index_embeddings.py",
+            file=sys.stderr,
+            flush=True,
+        )
     scored: list[tuple[str, str, float]] = []
-    for qid, text, vec in stored:
+    for qid, text, vec in usable:
         best = max(cosine(vec, topic_vecs[i]) for i in range(topic_vecs.shape[0]))
         scored.append((qid, text, best))
     scored.sort(key=lambda x: x[2], reverse=True)

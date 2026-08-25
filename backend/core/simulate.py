@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import re
+import sys
 from collections.abc import Awaitable, Callable
 from typing import Any
 
@@ -186,8 +187,22 @@ async def simulate(
                     k=config.RETRIEVE_K,
                     question_ids=p.question_ids,
                 )
-        except Exception:  # noqa: BLE001 — generate without retrieval rather than fail the run
-            pass
+        except Exception as exc:  # noqa: BLE001 — generate without retrieval rather than fail the run
+            print(
+                f"[simulate] retrieval failed for {ticker}; generating ungrounded: "
+                f"{type(exc).__name__}: {exc}",
+                file=sys.stderr,
+                flush=True,
+            )
+        else:
+            if not any(retrieved_map.values()):
+                print(
+                    f"[simulate] retrieval returned 0 questions for all {len(personas)} "
+                    f"personas ({ticker}) — is the embeddings index built with the same "
+                    "embedder as this run?",
+                    file=sys.stderr,
+                    flush=True,
+                )
 
     if on_progress:
         await on_progress(
