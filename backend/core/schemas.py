@@ -123,6 +123,7 @@ class RunResult(BaseModel):
     prompt_tokens: int = 0
     completion_tokens: int = 0
     fixture_mode: bool = False
+    fixture: bool = False
     cached: bool = False
     created_at: datetime | None = None
     error: str | None = None

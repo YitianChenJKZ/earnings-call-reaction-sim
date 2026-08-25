@@ -41,6 +41,18 @@
   margin-left: 10px;
 }
 
+.fixture-badge {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--warm);
+  border: 1px solid var(--warm);
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+
 .stage-wrap {
   position: relative;
   min-height: 0;
@@ -303,15 +315,59 @@
   left: 16px;
   z-index: 6;
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 8px;
 }
 
-.share-bar button {
+.share-bar-row {
+  display: flex;
+  gap: 8px;
+}
+
+.share-bar-row > button {
   background: var(--paper);
   color: var(--ink);
   border: 1px solid var(--line);
   padding: 6px 10px;
   font-size: 12px;
+}
+
+.share-menu {
+  min-width: 220px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+}
+
+.share-menu a,
+.share-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-family: var(--font-mono);
+  text-decoration: none;
+}
+
+.share-menu a:hover,
+.share-menu button:hover,
+.share-menu a:focus,
+.share-menu button:focus {
+  background: var(--bg);
+  outline: none;
+}
+
+.share-sep {
+  height: 1px;
+  background: var(--line);
+  margin: 4px 8px;
 }
 
 .error-banner {
@@ -332,6 +388,11 @@
   }
   .brand span {
     display: none;
+  }
+  .fixture-badge {
+    font-size: 9px;
+    padding: 2px 6px;
+    letter-spacing: 0.02em;
   }
   .sheet {
     left: 0 !important;

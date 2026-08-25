@@ -13,15 +13,25 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(REPO_ROOT / ".env")
 load_dotenv(Path(__file__).resolve().parent / ".env")
 
-DATA_DIR = REPO_ROOT / "data"
+
+def _path_from_env(var: str, default: Path) -> Path:
+    raw = os.getenv(var, "").strip()
+    if not raw:
+        return default
+    path = Path(raw)
+    return path if path.is_absolute() else REPO_ROOT / path
+
+
+DATA_DIR = _path_from_env("DATA_DIR", REPO_ROOT / "data")
 TRANSCRIPTS_DIR = DATA_DIR / "transcripts"
 HOLDOUT_DIR = DATA_DIR / "holdout"
 PERSONAS_DIR = DATA_DIR / "personas"
 QUESTIONS_DIR = DATA_DIR / "questions"
 SAMPLES_DIR = DATA_DIR / "samples"
-DB_PATH = DATA_DIR / "rehearsal.db"
-VECTOR_DB_PATH = DATA_DIR / "embeddings.sqlite"
-CACHE_DB_PATH = DATA_DIR / "run_cache.sqlite"
+SHARE_CARDS_DIR = _path_from_env("SHARE_CARDS_DIR", DATA_DIR / "share_cards")
+DB_PATH = _path_from_env("DB_PATH", DATA_DIR / "rehearsal.db")
+VECTOR_DB_PATH = _path_from_env("VECTOR_DB_PATH", DATA_DIR / "embeddings.sqlite")
+CACHE_DB_PATH = _path_from_env("CACHE_DB_PATH", DATA_DIR / "run_cache.sqlite")
 
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
 
@@ -71,3 +81,4 @@ def require_live_or_fixture() -> None:
             file=sys.stderr,
         )
         raise SystemExit(2)
+    print(f"Live mode: model={GENERATION_MODEL}", file=sys.stderr)

@@ -1,5 +1,11 @@
 import type { Meta, RunResult, SampleDoc } from './types';
 
+export async function getHealth(): Promise<{ ok: boolean; live: boolean }> {
+  const r = await fetch('/health');
+  if (!r.ok) throw new Error('health');
+  return r.json();
+}
+
 export async function getMeta(): Promise<Meta> {
   const r = await fetch('/api/meta');
   if (!r.ok) throw new Error('meta');
@@ -38,6 +44,13 @@ export async function getRun(id: string): Promise<RunResult> {
   const r = await fetch(`/api/runs/${id}`);
   if (!r.ok) throw new Error('run');
   return r.json();
+}
+
+export async function uploadShareCard(runId: string, dataUrl: string): Promise<void> {
+  const blob = await (await fetch(dataUrl)).blob();
+  const body = new FormData();
+  body.append('file', blob, 'og.png');
+  await fetch(`/api/runs/${runId}/card`, { method: 'POST', body });
 }
 
 export function streamRun(id: string, onEvent: (event: string, data: Record<string, unknown>) => void): () => void {

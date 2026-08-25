@@ -184,6 +184,13 @@ def _extract(prompt: str, label: str) -> str:
     return rest.split("\n", 1)[0].strip().strip('"')
 
 
+def _rotate(items: list[str], n: int) -> list[str]:
+    if not items:
+        return items
+    k = n % len(items)
+    return items[k:] + items[:k]
+
+
 def _fixture_questions(prompt: str, temperature: float) -> dict[str, Any]:
     name = _extract(prompt, "Name") or _extract(prompt, "Analyst") or "Analyst"
     firm = _extract(prompt, "Firm") or "Sell-side"
@@ -206,29 +213,51 @@ def _fixture_questions(prompt: str, temperature: float) -> dict[str, Any]:
     )
     keywords = list(dict.fromkeys(keywords)) or ["margin"]
     tones = ["skeptical", "neutral", "pressing", "positive"]
-    seed_nudge = abs(hash(prompt + str(temperature))) % 4
-    templates = [
-        "How should we think about {c} as {k} develops over the next two quarters?",
-        "What would cause you to miss the {k} setup you laid out, particularly around {c}?",
-        "Can you quantify the {k} impact on {c} versus what was in the prepared remarks?",
-    ]
+    offset = int.from_bytes(hashlib.sha256(f"{name}|{firm}|{temperature}".encode()).digest()[:8], "big")
+    templates = _rotate(
+        [
+            "How should we think about {c} as {k} develops over the next two quarters?",
+            "What would cause you to miss the {k} setup you laid out, particularly around {c}?",
+            "Can you quantify the {k} impact on {c} versus what was in the prepared remarks?",
+            "Is the {k} print on {c} a run-rate you would underwrite, or a one-quarter mix effect?",
+            "Walk us from this {k} number to what it implies for {c} into year-end.",
+            "What is the sensitivity of {c} if {k} comes in 200 bps lighter than this quarter?",
+        ],
+        offset,
+    )
+    leads = _rotate(
+        [
+            "On {focus}, how durable is the {k} print you just posted?",
+            "On {focus}, what has to go right for this {k} setup to hold?",
+            "On {focus}, where is the {k} beat coming from versus last quarter?",
+            "On {focus}, how much of the {k} print is mix versus price?",
+            "On {focus}, can you bridge the {k} number to the guide you just gave?",
+            "On {focus}, what would make you less confident in this {k} trajectory?",
+            "On {focus}, is this {k} print the new baseline or an over-earn?",
+            "On {focus}, how should we haircut the {k} result for seasonality?",
+        ],
+        offset >> 8,
+    )
+    concerns = _rotate(concerns, offset >> 16)
+    keywords = _rotate(keywords, offset >> 24)
     questions = []
     while len(questions) < 3:
         i = len(questions)
         c = concerns[i % len(concerns)]
         k = keywords[i % len(keywords)]
-        text = templates[i % len(templates)].format(c=c, k=k)
         if focus and i == 0:
-            text = f"On {focus.split(',')[0].strip()}, how durable is the {keywords[0]} print you just posted?"
+            text = leads[0].format(focus=focus.split(",")[0].strip(), k=k)
+        else:
+            text = templates[i % len(templates)].format(c=c, k=k)
         questions.append(
             {
                 "text": text,
                 "rationale": f"{name} ({firm}) historically hammers {c}; style is {style or 'direct'}.",
-                "tone": tones[(i + seed_nudge) % len(tones)],
+                "tone": tones[(i + offset) % len(tones)],
             }
         )
     adjectives = ["numeric", "skeptical", "direct"]
-    sentiment = float(4 + (seed_nudge % 5))
+    sentiment = float(4 + (offset % 5))
     return {
         "questions": [q["text"] for q in questions[:3]],
         "sentiment": sentiment,

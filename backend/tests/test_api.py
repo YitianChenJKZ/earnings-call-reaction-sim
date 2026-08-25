@@ -76,3 +76,31 @@ def test_eval_leakage_refused(client):
     r = client.get("/api/eval/NVDA/2025-11-19")
     assert r.status_code == 400
     assert r.json()["detail"]["code"] == "eval_leakage"
+
+
+PNG_1X1 = bytes.fromhex(
+    "89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c489"
+    "0000000a49444154789c63000100000500010d0a2db40000000049454e44ae426082"
+)
+
+
+def test_share_card_upload_and_og(client):
+    _seed_nvda()
+    created = client.post(
+        "/api/runs",
+        json={"ticker": "NVDA", "prepared_remarks": "Revenue was $39 billion this quarter."},
+    )
+    run_id = created.json()["run_id"]
+    missing = client.post("/api/runs/not-a-run/card", files={"file": ("og.png", PNG_1X1, "image/png")})
+    assert missing.status_code == 404
+    bad = client.post(f"/api/runs/{run_id}/card", files={"file": ("og.png", b"not-png", "image/png")})
+    assert bad.status_code == 400
+    ok = client.post(f"/api/runs/{run_id}/card", files={"file": ("og.png", PNG_1X1, "image/png")})
+    assert ok.status_code == 200
+    png = client.get(f"/share/{run_id}/og.png")
+    assert png.status_code == 200
+    assert png.content.startswith(b"\x89PNG")
+    page = client.get(f"/share/{run_id}")
+    assert page.status_code == 200
+    assert f"/share/{run_id}/og.png" in page.text
+    assert 'twitter:card' in page.text

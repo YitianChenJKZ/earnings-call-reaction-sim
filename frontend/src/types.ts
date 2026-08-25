@@ -31,6 +31,7 @@ export interface RunResult {
   analysts: AnalystResult[];
   temperature: number | null;
   cached?: boolean;
+  fixture?: boolean;
   error?: string | null;
 }
 

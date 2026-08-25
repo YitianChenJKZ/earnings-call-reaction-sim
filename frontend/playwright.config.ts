@@ -14,16 +14,19 @@ export default defineConfig({
   webServer: [
     {
       command:
-        'PYTHONPATH=backend FIXTURE_MODE=1 .venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8000',
+        'PYTHONPATH=backend FIXTURE_MODE=1 ' +
+        'DB_PATH=data-e2e/rehearsal.db CACHE_DB_PATH=data-e2e/run_cache.sqlite ' +
+        'SHARE_CARDS_DIR=data-e2e/share_cards ' +
+        '.venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8010',
       cwd: '..',
-      url: 'http://127.0.0.1:8000/health',
-      reuseExistingServer: true,
+      url: 'http://127.0.0.1:8010/health',
+      reuseExistingServer: false,
       timeout: 120_000,
     },
     {
-      command: 'npm run dev',
+      command: 'BACKEND_URL=http://127.0.0.1:8010 npm run dev',
       url: 'http://127.0.0.1:3000',
-      reuseExistingServer: true,
+      reuseExistingServer: false,
       timeout: 120_000,
     },
   ],

@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { getMeta, getRun, streamRun } from './api';
+import { getHealth, getMeta, getRun, streamRun, uploadShareCard } from './api';
 import type { AnalystResult, Meta } from './types';
 import { DISCLAIMER } from './types';
 import { Landing } from './components/Landing';
 import { NetworkCanvas, sentimentColor } from './components/NetworkCanvas';
 import { PersonaSheet } from './components/PersonaSheet';
+import { ShareMenu } from './components/ShareMenu';
 import { drawShareCard } from './components/ShareCard';
 
 export default function App() {
@@ -16,13 +17,19 @@ export default function App() {
   const [status, setStatus] = useState<string>('idle');
   const [selected, setSelected] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [offlineDemo, setOfflineDemo] = useState(false);
   const [mobile, setMobile] = useState(() => window.matchMedia('(max-width: 720px)').matches);
 
   useEffect(() => {
     void getMeta()
       .then(setMeta)
       .catch(() => setMeta({ headline: '', disclaimer: DISCLAIMER, model_cutoff: '2026-02-16' }));
+    void getHealth()
+      .then((h) => {
+        if (!h.live) setOfflineDemo(true);
+      })
+      .catch(() => undefined);
     const mq = window.matchMedia('(max-width: 720px)');
     const on = () => setMobile(mq.matches);
     mq.addEventListener('change', on);
@@ -35,6 +42,7 @@ export default function App() {
         setAnalysts(r.analysts || []);
         setTemperature(r.temperature);
         setStatus(r.status);
+        if (r.fixture) setOfflineDemo(true);
       });
     }
     return () => mq.removeEventListener('change', on);
@@ -50,6 +58,7 @@ export default function App() {
         if (typeof data.ticker === 'string') setTicker(data.ticker);
         if (typeof data.status === 'string') setStatus(data.status);
         if (data.error) setError(String(data.error));
+        if (data.fixture === true) setOfflineDemo(true);
       }
       if (event === 'roster') {
         const roster = (data.analysts as AnalystResult['persona'][]) || [];
@@ -94,34 +103,36 @@ export default function App() {
     setTicker(t);
     setError(null);
     setSelected(null);
+    setShareOpen(false);
     setStatus('queued');
     const url = new URL(window.location.href);
     url.searchParams.set('run', id);
     window.history.replaceState({}, '', url);
   }, []);
 
+  const onHome = useCallback(() => {
+    setRunId(null);
+    setAnalysts([]);
+    setTemperature(null);
+    setStatus('idle');
+    setSelected(null);
+    setShareOpen(false);
+    setError(null);
+    const url = new URL(window.location.href);
+    url.searchParams.delete('run');
+    window.history.replaceState({}, '', url);
+  }, []);
+
+  useEffect(() => {
+    if (!runId || status !== 'completed' || !analysts.some((a) => a.questions.length)) return;
+    const href = drawShareCard(ticker, temperature, analysts);
+    if (href) void uploadShareCard(runId, href);
+  }, [runId, status, ticker, temperature, analysts]);
+
   const selectedAnalyst = useMemo(
     () => analysts.find((a) => a.slug === selected) || null,
     [analysts, selected],
   );
-
-  const share = async () => {
-    if (!runId) return;
-    const url = `${window.location.origin}/share/${runId}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1600);
-    } catch {
-      /* download still happens */
-    }
-    const href = drawShareCard(ticker, temperature, analysts);
-    if (!href) return;
-    const a = document.createElement('a');
-    a.href = href;
-    a.download = `${ticker}-call-temperature.png`;
-    a.click();
-  };
 
   const running = status === 'queued' || status === 'running';
 
@@ -132,6 +143,11 @@ export default function App() {
           Call temperature
           <span>grounded sell-side Q&amp;A</span>
         </div>
+        {offlineDemo && (
+          <span className="fixture-badge" data-testid="fixture-badge">
+            offline demo mode — canned output
+          </span>
+        )}
       </header>
       <div className="stage-wrap">
         {!runId && <Landing onStart={onStart} />}
@@ -151,9 +167,33 @@ export default function App() {
               </div>
             </div>
             <div className="share-bar">
-              <button type="button" data-testid="share-btn" onClick={() => void share()}>
-                {copied ? 'Link copied' : 'Share this simulation'}
-              </button>
+              <div className="share-bar-row">
+                <button
+                  type="button"
+                  data-testid="home-btn"
+                  onClick={onHome}
+                >
+                  Home
+                </button>
+                <button
+                  type="button"
+                  data-testid="share-btn"
+                  aria-expanded={shareOpen}
+                  aria-haspopup="menu"
+                  onClick={() => setShareOpen((open) => !open)}
+                >
+                  Share this simulation
+                </button>
+              </div>
+              {shareOpen && runId && (
+                <ShareMenu
+                  runId={runId}
+                  ticker={ticker}
+                  temperature={temperature}
+                  analysts={analysts}
+                  onClose={() => setShareOpen(false)}
+                />
+              )}
             </div>
             <div className="name-rail" data-testid="name-rail">
               {analysts.map((a) => (

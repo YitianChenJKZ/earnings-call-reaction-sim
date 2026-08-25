@@ -34,7 +34,7 @@ make dev                                   # API :8000 + UI :3000
 
 Open [http://127.0.0.1:3000](http://127.0.0.1:3000) and tap **Try the sample earnings call**. That runs NVIDIA’s post-cutoff Q1 FY2027 prepared remarks through the live pipeline. Repeat taps are cached.
 
-**Keyless / CI:** `FIXTURE_MODE=1` in `.env`. The UI never mentions the fixture. Generation is a deterministic stand-in; eval coverage will print 0% at the OpenAI cosine threshold.
+**Keyless / CI:** `FIXTURE_MODE=1` in `.env`. The header shows an **offline demo mode** badge. Generation is a deterministic stand-in; eval coverage will print 0% at the OpenAI cosine threshold.
 
 ```bash
 make test-backend     # pytest, fixture LLM

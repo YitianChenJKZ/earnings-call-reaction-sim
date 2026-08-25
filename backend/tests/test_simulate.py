@@ -60,3 +60,4 @@ async def test_simulate_roster_order(fixture_llm):
         budget=RunBudget(ceiling=80_000),
     )
     assert [r.slug for r in results] == ["cantor-fitzgerald-muse", "jpmorgan-moore"]
+    assert results[0].questions != results[1].questions

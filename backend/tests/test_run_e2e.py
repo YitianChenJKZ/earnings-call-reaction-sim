@@ -1,10 +1,11 @@
 from datetime import date
+import time
 
 from core.schemas import PersonaCard, Transcript
 from core.storage import save_persona, save_transcript
 
 
-def test_run_e2e_fixture(client):
+def _seed():
     save_transcript(
         Transcript(
             ticker="NVDA",
@@ -28,6 +29,21 @@ def test_run_e2e_fixture(client):
             example_questions=["How much is inference mix?"],
         ),
     )
+
+
+def _wait_run(client, run_id: str, timeout: float = 8.0) -> dict:
+    deadline = time.time() + timeout
+    body: dict | None = None
+    while time.time() < deadline:
+        body = client.get(f"/api/runs/{run_id}").json()
+        if body.get("status") in {"completed", "partial", "failed"}:
+            return body
+        time.sleep(0.05)
+    raise AssertionError(f"run {run_id} did not finish: {body}")
+
+
+def test_run_e2e_fixture(client):
+    _seed()
     created = client.post(
         "/api/runs",
         json={
@@ -43,3 +59,24 @@ def test_run_e2e_fixture(client):
     assert body["ticker"] == "NVDA"
     assert body["status"] in {"queued", "running", "completed", "partial"}
     assert body["analysts"]
+
+
+def test_run_records_fixture_and_cache_hit(client):
+    _seed()
+    remarks = "Data center revenue $39 billion. Gross margin 75 percent. Blackwell ramping."
+    first = client.post("/api/runs", json={"ticker": "NVDA", "prepared_remarks": remarks})
+    assert first.status_code == 200
+    assert first.json()["cached"] is False
+    body = _wait_run(client, first.json()["run_id"])
+    assert body["status"] == "completed"
+    assert body["fixture"] is True
+    assert body["estimated_cost_usd"] == 0.0
+    assert body["analysts"][0]["questions"]
+
+    second = client.post("/api/runs", json={"ticker": "NVDA", "prepared_remarks": remarks})
+    assert second.json()["cached"] is True
+    cached = _wait_run(client, second.json()["run_id"])
+    assert cached["fixture"] is True
+    assert cached["cached"] is True
+    assert cached["analysts"][0]["questions"] == body["analysts"][0]["questions"]
+

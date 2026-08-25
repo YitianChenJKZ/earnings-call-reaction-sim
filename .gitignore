@@ -26,6 +26,8 @@ frontend/playwright/.cache/
 data/rehearsal.db
 data/*.db
 data/run_cache.sqlite
+data/share_cards/
+data-e2e/
 frontend/dist/
 *.db-journal
 

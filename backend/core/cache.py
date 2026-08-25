@@ -19,14 +19,16 @@ def document_key(
     grounded: bool,
     model: str,
     persona_slugs: list[str],
+    fixture: bool,
 ) -> str:
     payload = json.dumps(
         {
-            "v": 2,
+            "v": 3,  # bumped: v2 keys may hold fixture-generated results
             "ticker": ticker.upper(),
             "remarks": remarks.strip(),
             "grounded": grounded,
             "model": model,
+            "fixture": fixture,
             "personas": sorted(persona_slugs),
         },
         ensure_ascii=False,

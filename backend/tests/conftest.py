@@ -21,6 +21,7 @@ def _isolate_db(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "PERSONAS_DIR", tmp_path / "personas")
     monkeypatch.setattr(config, "QUESTIONS_DIR", tmp_path / "questions")
     monkeypatch.setattr(config, "SAMPLES_DIR", tmp_path / "samples")
+    monkeypatch.setattr(config, "SHARE_CARDS_DIR", tmp_path / "share_cards")
 
     import db as dbmod
 

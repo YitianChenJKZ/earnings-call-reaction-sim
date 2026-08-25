@@ -7,17 +7,18 @@ import html
 import json
 import uuid
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any
 
 from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse
 from sse_starlette.sse import EventSourceResponse
 
 import config
 from core import cache, storage
 from core.document import extract_document
 from core.evaluate import LeakageError, assert_no_leakage, evaluate_transcript, headline_sentence
-from core.llm import QuotaExceeded, RunBudget, get_llm
+from core.llm import LLMClient, QuotaExceeded, RunBudget, get_llm
 from core.personas import select_personas
 from core.schemas import PersonaCard, RunCreate
 from core.simulate import estimated_cost_usd, simulate
@@ -141,12 +142,14 @@ async def create_run(body: RunCreate) -> dict[str, Any]:
                 "detail": f"{body.ticker} has no persona cards. Build them first.",
             },
         )
+    client = get_llm()
     key = cache.document_key(
         body.ticker,
         body.prepared_remarks,
         grounded=body.grounded,
         model=config.GENERATION_MODEL,
         persona_slugs=[p.slug for p in personas],
+        fixture=client.fixture_mode,
     )
     cached = cache.get(key)
     run_id = str(uuid.uuid4())
@@ -155,6 +158,7 @@ async def create_run(body: RunCreate) -> dict[str, Any]:
         cached["run_id"] = run_id
         cached["cached"] = True
         cached["status"] = "completed"
+        cached["fixture"] = cached.get("fixture", client.fixture_mode)
         with SessionLocal() as session:
             session.add(
                 Run(
@@ -198,7 +202,9 @@ async def create_run(body: RunCreate) -> dict[str, Any]:
     queue = asyncio.Queue()
     _LIVE[run_id] = queue
     task = asyncio.create_task(
-        _execute_run(run_id, body.ticker, body.prepared_remarks, personas, body.grounded, key)
+        _execute_run(
+            run_id, body.ticker, body.prepared_remarks, personas, body.grounded, key, client
+        )
     )
     _TASKS.add(task)
     task.add_done_callback(_TASKS.discard)
@@ -256,8 +262,8 @@ async def _execute_run(
     personas: list[PersonaCard],
     grounded: bool,
     cache_key: str,
+    client: LLMClient,
 ) -> None:
-    client = get_llm()
     budget = RunBudget(ceiling=config.PER_RUN_TOKEN_CEILING)
     analysts_payload: list[dict[str, Any]] = [
         {
@@ -281,12 +287,18 @@ async def _execute_run(
             "tokens_used": budget.usage.total_tokens,
             "prompt_tokens": budget.usage.prompt_tokens,
             "completion_tokens": budget.usage.completion_tokens,
-            "estimated_cost_usd": estimated_cost_usd(
-                config.GENERATION_MODEL,
-                budget.usage.prompt_tokens,
-                budget.usage.completion_tokens,
+            "estimated_cost_usd": (
+                0.0
+                if client.fixture_mode
+                else estimated_cost_usd(
+                    config.GENERATION_MODEL,
+                    budget.usage.prompt_tokens,
+                    budget.usage.completion_tokens,
+                )
             ),
             "cached": False,
+            "fixture": client.fixture_mode,
+            "fixture_mode": client.fixture_mode,
             "error": error,
         }
         with SessionLocal() as session:
@@ -374,6 +386,44 @@ async def _execute_run(
         await q.put(None)
 
 
+_PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
+_MAX_CARD_BYTES = 1_500_000
+
+
+def _card_path(run_id: str) -> Path:
+    config.SHARE_CARDS_DIR.mkdir(parents=True, exist_ok=True)
+    return config.SHARE_CARDS_DIR / f"{run_id}.png"
+
+
+def _og_image_url(origin: str, run_id: str) -> str:
+    if _card_path(run_id).exists():
+        return f"{origin}/share/{run_id}/og.png"
+    return f"{origin}/og.png"
+
+
+@router.post("/api/runs/{run_id}/card")
+async def upload_share_card(run_id: str, file: UploadFile = File(...)) -> dict[str, str]:
+    with SessionLocal() as session:
+        if session.get(Run, run_id) is None:
+            raise HTTPException(status_code=404, detail="Run not found")
+    blob = await file.read()
+    if len(blob) > _MAX_CARD_BYTES or not blob.startswith(_PNG_MAGIC):
+        raise HTTPException(status_code=400, detail="PNG card required")
+    _card_path(run_id).write_bytes(blob)
+    return {"ok": "uploaded"}
+
+
+@router.get("/share/{run_id}/og.png")
+def share_og_png(run_id: str) -> FileResponse:
+    path = _card_path(run_id)
+    if not path.exists():
+        fallback = config.REPO_ROOT / "frontend" / "public" / "og.png"
+        if fallback.exists():
+            return FileResponse(fallback, media_type="image/png")
+        raise HTTPException(status_code=404, detail="No share card")
+    return FileResponse(path, media_type="image/png")
+
+
 @router.get("/share/{run_id}", response_class=HTMLResponse)
 def share_page(run_id: str, request: Request) -> str:
     with SessionLocal() as session:
@@ -391,6 +441,7 @@ def share_page(run_id: str, request: Request) -> str:
     spicy = html.escape(" / ".join(qs[:3])[:180] or "Simulated sell-side Q&A")
     origin = str(request.base_url).rstrip("/")
     desc = html.escape(f"Call temperature {temp_s}/10. {spicy}")
+    image = _og_image_url(origin, run_id)
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -401,8 +452,13 @@ def share_page(run_id: str, request: Request) -> str:
 <meta property="og:description" content="{desc}"/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="{origin}/share/{run_id}"/>
-<meta property="og:image" content="{origin}/og.png"/>
+<meta property="og:image" content="{image}"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="{ticker} · call temperature {temp_s}/10"/>
+<meta name="twitter:description" content="{desc}"/>
+<meta name="twitter:image" content="{image}"/>
 <meta http-equiv="refresh" content="0;url=/?run={run_id}"/>
 </head>
 <body>

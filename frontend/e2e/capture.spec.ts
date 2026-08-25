@@ -20,12 +20,13 @@ test('capture desktop and mobile', async ({ page }) => {
   await page.getByRole('button', { name: 'Close' }).click();
   await rail.nth(1).click();
   await page.waitForTimeout(300);
-  const download = page.waitForEvent('download');
   await page.getByTestId('share-btn').click();
+  await page.getByTestId('share-menu').waitFor();
+  await page.screenshot({ path: path.join(out, '04-share-desktop.png') });
+  const download = page.waitForEvent('download');
+  await page.getByTestId('share-download').click();
   const file = await download;
   await file.saveAs(path.join(out, '08-share-card.png'));
-  await page.waitForTimeout(200);
-  await page.screenshot({ path: path.join(out, '04-share-desktop.png') });
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
