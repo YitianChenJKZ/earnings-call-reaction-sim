@@ -28,13 +28,13 @@ test-frontend:
 build: test-frontend
 
 eval:
-	$(PYTHON) scripts/run_eval.py --write notebooks/results.md
+	FIXTURE_MODE=1 $(PYTHON) scripts/run_eval.py --write docs/eval.md
 
 lint:
-	cd frontend && npm run lint
+	cd frontend && npx tsc --noEmit
 
 smoke:
 	cd frontend && npx playwright test
 
 capture:
-	cd frontend && npm run capture
+	cd frontend && npx playwright test e2e/capture.spec.ts
