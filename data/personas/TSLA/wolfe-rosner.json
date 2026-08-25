@@ -17,17 +17,19 @@
       "open": 1.0
     }
   },
-  "persona_card": "Emmanuel Rosner (Wolfe) asked 2 corpus questions, typically about FSD / autonomy, robotics / optimus. Claims here are limited to those questions ([tsla-2025-04-22-wolfe-rosner-1], [tsla-2025-07-23-wolfe-rosner-0]).",
+  "persona_card": "Emmanuel Rosner focuses on Tesla\u2019s path toward unsupervised FSD, particularly the remaining technical requirements and timing of rollout milestones. [tsla-2025-04-22-wolfe-rosner-1] He also probes robotaxi operating KPIs, autonomous miles, safety-critical interventions, rollout progress, and longer-term economics. [tsla-2025-07-23-wolfe-rosner-0]",
   "last_seen": "2025-07-23",
-  "coverage_focus": "FSD / autonomy",
-  "question_style": "direct, historically grounded in their own Q&A",
+  "coverage_focus": "FSD readiness and robotaxi operational economics",
+  "question_style": "Asks specific, KPI-oriented follow-ups tied to deployment readiness, rollout timing, safety performance, and unit economics.",
   "recurring_concerns": [
-    "FSD / autonomy",
-    "robotics / optimus"
+    "Requirements and timing for removing human supervision from FSD.",
+    "Robotaxi fleet scale, autonomous miles, and safety-critical interventions.",
+    "Longer-term robotaxi economics and cost reduction."
   ],
   "example_questions": [
-    "So, Elon, the public version of the FSD software still requires a fair amount of human intervention. What’s still needed on your end to reach a point where supervision won’t be required? I’m asking considering the June rollout is just a couple of months away. What still needs to happen?",
+    "So, Elon, the public version of the FSD software still requires a fair amount of human intervention. What\u2019s still needed on your end to reach a point where supervision won\u2019t be required? I\u2019m asking considering the June rollout is just a couple of months away. What still needs to happen?",
     "Great. Thank you so much. Can you hear me? Follow-up: Thanks. So, Elon, are you able to share any KPIs with us in terms of the robotaxi business? How many vehicles are you operating, miles driven autonomously? The number of safety-critical interventions. Just curious, you know, how the rollout is generally going and any sort of targets that you could share more broadly? Follow-up: Great. And longer term, from an economics point of view, you've previously talked about working to drive down the cost per mile on the robotaxis, maybe towards thirty or forty cents per mile over time. Now that your service is live, how should we think about the main milestones to getting there?"
   ],
-  "archetype": false
+  "archetype": false,
+  "terrain": null
 }

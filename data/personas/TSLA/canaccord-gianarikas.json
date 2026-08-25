@@ -23,22 +23,28 @@
       "competitive": 0.5
     }
   },
-  "persona_card": "George Gianarikas (Canaccord) asked 4 corpus questions, typically about FSD / autonomy, robotics / optimus, regulation, margins / mix, competition. Claims here are limited to those questions ([tsla-2024-04-23-canaccord-gianarikas-4], [tsla-2024-07-23-canaccord-gianarikas-4], [tsla-2025-04-22-canaccord-gianarikas-3], [tsla-2026-01-28-canaccord-gianarikas-1]).",
+  "persona_card": "George Gianarikas focuses on Tesla\u2019s autonomy roadmap, including FSD pricing, regulatory approval, and expansion into new geographies such as China and India. [tsla-2024-04-23-canaccord-gianarikas-4] [tsla-2024-07-23-canaccord-gianarikas-4] [tsla-2025-04-22-canaccord-gianarikas-3] He also probes execution and competitive positioning in areas including vehicle supply constraints, robotaxis, and Optimus. [tsla-2024-04-23-canaccord-gianarikas-4] [tsla-2024-07-23-canaccord-gianarikas-4] [tsla-2026-01-28-canaccord-gianarikas-1]",
   "last_seen": "2026-01-28",
-  "coverage_focus": "FSD / autonomy",
-  "question_style": "direct, historically grounded in their own Q&A",
+  "coverage_focus": "Autonomy, geographic expansion, robotics, and execution",
+  "question_style": "Asks detailed, comparative follow-ups that test regulatory assumptions, market-entry timing, pricing models, operational impacts, and competitive advantages.",
   "recurring_concerns": [
-    "FSD / autonomy",
-    "robotics / optimus",
-    "regulation",
-    "margins / mix",
-    "competition"
+    "Timing and feasibility of FSD expansion into additional geographies.",
+    "Regulatory uncertainty surrounding autonomous and robotaxi vehicles.",
+    "FSD monetization and differentiated pricing for supervised versus unsupervised functionality.",
+    "Tesla\u2019s competitive advantages in humanoid robotics."
   ],
   "example_questions": [
     "Hi. Thank you for taking my question. First, could you please help us understand some of the timing of launching FSD in additional geographies, including maybe clarifying your recent comment about China? Thank you. And FSD new markets? Yeah. So, my follow-up has to do with the first quarter deliveries and I'm curious as to whether or not you feel that supply constraints that you mentioned throughout the release impacted the results, and maybe can you help us quantify that? And is that why you have some confidence in unit growth in 2024?",
     "Hi, everyone. Thank you for taking my questions. Maybe just to expand on the regulatory question for a second. I could be comparing apples and oranges, but GM canceled their pedal-less, wheel-less vehicle. According to the company this morning, their decision was driven by uncertainty about the regulatory environment. From what we understand, and again, maybe I'm wrong here, but the Robotaxi that has been shown, at least in images of the public, is also pedal-less and wheel-less. Is there a different regulatory concern if you deploy a vehicle like that that doesn't have pedals or a wheel, and that may not be different from regular FSD on a traditional Tesla vehicle? Thank you. Right. And maybe just as a follow-up, I think you mentioned that FSD take rates were up materially after you reduced the price. Is there any way you can help us quantify what that means exactly? Thank you",
-    "Thank you for taking my question. Regarding FSD pricing, do you envision a multi-tiered pricing structure for unsupervised versus supervised versions similar to your previous approach with autopilot and FSD? I’d like to follow up on geographic expansions, particularly regarding any recent developments on entering markets like India. Can you discuss upcoming plans there?",
+    "Thank you for taking my question. Regarding FSD pricing, do you envision a multi-tiered pricing structure for unsupervised versus supervised versions similar to your previous approach with autopilot and FSD? I\u2019d like to follow up on geographic expansions, particularly regarding any recent developments on entering markets like India. Can you discuss upcoming plans there?",
     "Hi, everyone. Thank you for taking my question. There's been a surge of startups, particularly from China entering the humanoid market. Wondering what the long-term competitive advantages that keep Tesla, Inc. ahead are and how based on what you've seen will Optimus fundamentally differ from these competitors? Thank you"
   ],
-  "archetype": false
+  "archetype": false,
+  "terrain": {
+    "focus": 5.92,
+    "edge": 5.37,
+    "raw_focus": 7.5,
+    "raw_edge": 6.0,
+    "n_scored": 4
+  }
 }

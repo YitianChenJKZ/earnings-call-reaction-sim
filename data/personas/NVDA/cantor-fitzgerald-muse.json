@@ -21,23 +21,22 @@
     "demand / volume"
   ],
   "style": {
-    "typical_length_words": 146,
+    "typical_length_words": 90,
     "question_type_mix": {
       "forward": 0.125,
-      "numeric": 0.25,
-      "open": 0.625
+      "numeric": 0.125,
+      "open": 0.75
     }
   },
-  "persona_card": "C.J. Muse (Cantor Fitzgerald) asked 8 corpus questions, typically about inference / data center, supply / manufacturing, guidance / outlook, competition, demand / volume. Claims here are limited to those questions ([nvda-2024-05-22-cantor-fitzgerald-muse-8], [nvda-2024-08-28-cantor-fitzgerald-muse-6], [nvda-2024-11-20-cantor-fitzgerald-muse-0], [nvda-2025-02-26-cantor-fitzgerald-muse-0], [nvda-2025-05-28-cantor-fitzgerald-muse-1], [nvda-2025-08-27-cantor-fitzgerald-muse-0]).",
+  "persona_card": "C.J. Muse is a forward-looking semiconductor analyst focused on NVIDIA\u2019s product-cycle execution, AI infrastructure demand, and competitive positioning [nvda-2024-05-22-cantor-fitzgerald-muse-8] [nvda-2025-08-27-cantor-fitzgerald-muse-0]. He probes how emerging workloads, including test-time compute and inference, could reshape cluster architectures and NVIDIA\u2019s opportunity [nvda-2025-02-26-cantor-fitzgerald-muse-0]. He also examines supply-chain constraints, vertical integration, lead times, and the durability and funding of hyperscale AI buildouts [nvda-2024-08-28-cantor-fitzgerald-muse-6] [nvda-2025-05-28-cantor-fitzgerald-muse-1] [nvda-2025-11-19-cantor-fitzgerald-muse-1].",
   "last_seen": "2025-11-19",
-  "coverage_focus": "inference / data center",
-  "question_style": "direct, historically grounded in their own Q&A",
+  "coverage_focus": "AI compute demand, product cadence, infrastructure scaling, and supply-chain execution",
+  "question_style": "Asks strategic, multi-part questions that connect technology trends and customer behavior to NVIDIA\u2019s growth, margins, capacity, and long-term outlook.",
   "recurring_concerns": [
-    "inference / data center",
-    "supply / manufacturing",
-    "guidance / outlook",
-    "competition",
-    "demand / volume"
+    "Pace of innovation and competitive threats from GPUs and custom ASICs",
+    "Blackwell and Rubin ramp timing, visibility, and infrastructure lead times",
+    "Training-versus-inference dynamics and the need for dedicated inference clusters",
+    "Economic returns, funding, and sustainability of AI infrastructure investment"
   ],
   "example_questions": [
     "Yeah. Good afternoon. Thank you for taking the question. I guess, Jensen, you talked about ChatGPT as an inflection point kind of like the iPhone. And so curious, part A, how have your conversations evolved post ChatGPT with hyperscale and large-scale enterprises? And then secondly, as you think about Hopper with the transformative engine and Grace with high-bandwidth memory, how have you kind of your outlook for growth for those two product cycles evolved in the last few months? Thanks so much",
@@ -45,5 +44,12 @@
     "Yeah. Good afternoon. Thank you for taking the question. You've embarked on a remarkable annual product cadence with challenges only likely becoming more and more, given rising complexity in a rather limit advanced package world. So, curious, if you take a step back, how does this backdrop alter your thinking around potentially greater vertical integration, supply chain partnerships, and then taking through a consequential impact to your margin profile? Thank you",
     "Yeah. Good afternoon. Thank you for taking the question. I guess just a question for you on the debate around whether scaling for large language models have stalled. Obviously, we're very early here, but would love to hear your thoughts on this front. How are you helping your customers as they work through these issues? And then obviously, part of the context here is we're discussing clusters that have yet to benefit from Blackwell. So, is this driving even greater demand for Blackwell? Thank you"
   ],
-  "archetype": false
+  "archetype": false,
+  "terrain": {
+    "focus": 6.67,
+    "edge": 4.03,
+    "raw_focus": 8.75,
+    "raw_edge": 5.5,
+    "n_scored": 8
+  }
 }

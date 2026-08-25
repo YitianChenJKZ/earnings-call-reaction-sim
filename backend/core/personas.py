@@ -29,6 +29,11 @@ THEME_KEYWORDS = {
 }
 
 
+def _strip_citations(text: str) -> str:
+    """Drop [question-id] citations from short display fields."""
+    return re.sub(r"\s*\[[^\[\]]{1,80}\]", "", text).strip()
+
+
 def _classify_type(text: str) -> str:
     t = text.lower()
     if any(k in t for k in ("how much", "what percent", "%", "quantify", "bps", "million", "billion")):
@@ -205,6 +210,10 @@ async def build_personas_from_questions(
         by_firm[firm].extend(recs)
 
     cards: list[PersonaCard] = []
+    # Rebuilds must not silently wipe terrain: carry it forward when the
+    # persona's question set is unchanged, warn when it is stale.
+    previous = {c.slug: c for c in storage.load_personas(ticker)} if persist else {}
+    terrain_stale: list[str] = []
 
     async def fill(name: str, firm: str, recs: list[QuestionRecord], archetype: bool) -> PersonaCard:
         prose = _heuristic_card(name, firm, recs)
@@ -214,10 +223,11 @@ async def build_personas_from_questions(
         if not client.fixture_mode:
             try:
                 prose, raw = await _llm_card(ticker, name, firm, recs, client, budget)
-                focus = str(raw.get("coverage_focus") or focus)
-                style_s = str(raw.get("question_style") or style_s)
+                # citations belong in the persona card prose, not the short fields
+                focus = _strip_citations(str(raw.get("coverage_focus") or focus))
+                style_s = _strip_citations(str(raw.get("question_style") or style_s))
                 if isinstance(raw.get("recurring_concerns"), list):
-                    concerns = [str(x) for x in raw["recurring_concerns"][:6]]
+                    concerns = [_strip_citations(str(x)) for x in raw["recurring_concerns"][:6]]
             except Exception:  # noqa: BLE001 — keep heuristic card
                 pass
         return _card_from_records(
@@ -225,10 +235,19 @@ async def build_personas_from_questions(
             prose=prose, focus=focus, style_s=style_s, concerns=concerns,
         )
 
+    def _persist(card: PersonaCard) -> None:
+        old = previous.get(card.slug)
+        if old is not None and old.terrain is not None:
+            if old.question_ids == card.question_ids:
+                card.terrain = old.terrain
+            else:
+                terrain_stale.append(card.slug)
+        storage.save_persona(ticker, card)
+
     for name, firm, recs in first:
         card = await fill(name, firm, recs, False)
         if persist:
-            storage.save_persona(ticker, card)
+            _persist(card)
         cards.append(card)
 
     for firm, recs in sorted(by_firm.items(), key=lambda kv: -len(kv[1])):
@@ -236,9 +255,15 @@ async def build_personas_from_questions(
             continue
         card = await fill(f"{firm} desk", firm, recs, True)
         if persist:
-            storage.save_persona(ticker, card)
+            _persist(card)
         cards.append(card)
 
+    if terrain_stale:
+        print(
+            f"note: question sets changed for {', '.join(terrain_stale)} — terrain "
+            "dropped; re-run scripts/compute_traits.py (cached scores make it cheap).",
+            file=sys.stderr,
+        )
     return cards
 
 

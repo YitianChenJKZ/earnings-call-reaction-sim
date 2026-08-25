@@ -14,6 +14,9 @@ export default defineConfig({
   webServer: [
     {
       command:
+        // fresh run cache each session: cached payloads freeze persona shapes
+        // (e.g. pre-terrain cards) and would replay stale rosters
+        'rm -f data-e2e/run_cache.sqlite && ' +
         'PYTHONPATH=backend FIXTURE_MODE=1 ' +
         'DB_PATH=data-e2e/rehearsal.db CACHE_DB_PATH=data-e2e/run_cache.sqlite ' +
         'SHARE_CARDS_DIR=data-e2e/share_cards ' +

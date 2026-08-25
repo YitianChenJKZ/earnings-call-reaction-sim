@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getHealth, getMeta, getRun, streamRun, uploadShareCard } from './api';
 import type { AnalystResult, Meta } from './types';
 import { DISCLAIMER } from './types';
+import { sentimentColor } from './color';
 import { Landing } from './components/Landing';
-import { NetworkCanvas, sentimentColor } from './components/NetworkCanvas';
+import { TerrainStage } from './components/TerrainStage';
 import { PersonaSheet } from './components/PersonaSheet';
 import { ShareMenu } from './components/ShareMenu';
 import { drawShareCard } from './components/ShareCard';
@@ -20,6 +21,20 @@ export default function App() {
   const [shareOpen, setShareOpen] = useState(false);
   const [offlineDemo, setOfflineDemo] = useState(false);
   const [mobile, setMobile] = useState(() => window.matchMedia('(max-width: 720px)').matches);
+  const snapshotRef = useRef<(() => string | null) | null>(null);
+  // runs started in this session — the ?run= restore path must never
+  // overwrite a stored share card with a snapshot-less one
+  const startedHereRef = useRef<string | null>(null);
+  // bumped when TerrainView (re)registers its snapshot fn, so the completion
+  // upload re-runs and upgrades a terrain-less card once the 3-D view mounts
+  const [snapshotReady, setSnapshotReady] = useState(0);
+
+  const onSnapshot = useCallback((fn: () => string | null) => {
+    snapshotRef.current = fn;
+    setSnapshotReady((n) => n + 1);
+  }, []);
+
+  const getSnapshot = useCallback(() => snapshotRef.current?.() ?? null, []);
 
   useEffect(() => {
     void getMeta()
@@ -37,13 +52,21 @@ export default function App() {
     const existing = params.get('run');
     if (existing) {
       setRunId(existing);
-      void getRun(existing).then((r) => {
-        setTicker(r.ticker);
-        setAnalysts(r.analysts || []);
-        setTemperature(r.temperature);
-        setStatus(r.status);
-        if (r.fixture) setOfflineDemo(true);
-      });
+      void getRun(existing)
+        .then((r) => {
+          setTicker(r.ticker);
+          setAnalysts(r.analysts || []);
+          setTemperature(r.temperature);
+          setStatus(r.status);
+          if (r.fixture) setOfflineDemo(true);
+        })
+        .catch(() => {
+          setRunId(null);
+          setError('That simulation was not found — it may have expired.');
+          const url = new URL(window.location.href);
+          url.searchParams.delete('run');
+          window.history.replaceState({}, '', url);
+        });
     }
     return () => mq.removeEventListener('change', on);
   }, []);
@@ -99,6 +122,7 @@ export default function App() {
   }, [runId]);
 
   const onStart = useCallback((id: string, t: string) => {
+    startedHereRef.current = id;
     setRunId(id);
     setTicker(t);
     setError(null);
@@ -125,16 +149,19 @@ export default function App() {
 
   useEffect(() => {
     if (!runId || status !== 'completed' || !analysts.some((a) => a.questions.length)) return;
-    const href = drawShareCard(ticker, temperature, analysts);
-    if (href) void uploadShareCard(runId, href);
-  }, [runId, status, ticker, temperature, analysts]);
+    // only for runs started here — restoring ?run= must not clobber the card
+    if (startedHereRef.current !== runId) return;
+    const terrainPng = getSnapshot();
+    void drawShareCard(ticker, temperature, analysts, terrainPng).then((href) => {
+      if (href) void uploadShareCard(runId, href);
+    });
+    // snapshotReady re-runs this to upgrade the card once the 3-D view mounts
+  }, [runId, status, ticker, temperature, analysts, getSnapshot, snapshotReady]);
 
   const selectedAnalyst = useMemo(
     () => analysts.find((a) => a.slug === selected) || null,
     [analysts, selected],
   );
-
-  const running = status === 'queued' || status === 'running';
 
   return (
     <div className="app">
@@ -153,12 +180,11 @@ export default function App() {
         {!runId && <Landing onStart={onStart} />}
         {runId && (
           <>
-            <NetworkCanvas
-              ticker={ticker}
+            <TerrainStage
               analysts={analysts}
               selected={selected}
               onSelect={setSelected}
-              pulse={running}
+              onSnapshot={onSnapshot}
             />
             <div className="dial">
               <div className="label">call temperature</div>
@@ -192,6 +218,7 @@ export default function App() {
                   temperature={temperature}
                   analysts={analysts}
                   onClose={() => setShareOpen(false)}
+                  getSnapshot={getSnapshot}
                 />
               )}
             </div>

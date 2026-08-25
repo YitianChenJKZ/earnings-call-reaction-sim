@@ -12,6 +12,13 @@ export interface PersonaCard {
   adjectives?: string[];
   archetype?: boolean;
   example_questions?: string[];
+  terrain?: {
+    focus: number;
+    edge: number;
+    raw_focus?: number;
+    raw_edge?: number;
+    n_scored?: number;
+  };
 }
 
 export interface AnalystResult {

@@ -1,12 +1,15 @@
 import { test, expect } from '@playwright/test';
 
-test('sample run lights the network and opens two personas', async ({ page }) => {
+test('sample run shapes the terrain and opens two personas', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /what will they actually ask/i })).toBeVisible();
   await expect(page.getByTestId('fixture-badge')).toBeVisible();
   await page.getByTestId('sample-btn').click();
-  await page.getByTestId('network-canvas').waitFor({ timeout: 30_000 });
+  await page.getByTestId('terrain-stage').waitFor({ timeout: 30_000 });
   await page.waitForTimeout(800);
+  await page.getByTestId('view-toggle').click();
+  await expect(page.getByTestId('terrain-2d')).toBeVisible();
+  await page.getByTestId('view-toggle').click();
   const rail = page.getByTestId('name-rail').locator('button');
   await rail.nth(0).click();
   await expect(page.getByRole('dialog')).toBeVisible();

@@ -22,20 +22,21 @@
       "forward": 0.333
     }
   },
-  "persona_card": "Atif Malik (Citi) asked 3 corpus questions, typically about supply / manufacturing, inference / data center, margins / mix, demand / volume. Claims here are limited to those questions ([nvda-2024-11-20-citi-malik-6], [nvda-2025-02-26-citi-malik-7], [nvda-2023-02-22-citi-malik-7]).",
+  "persona_card": "Atif Malik of Citi focuses on NVIDIA's data-center growth drivers, including sovereign demand, H100 and generative-AI adoption, AI services, and enterprise demand. [nvda-2024-11-20-citi-malik-6] [nvda-2023-02-22-citi-malik-7] He also probes gross-margin progression, product mix, Blackwell yields, NVLink, Ethernet, and potential tariff effects. [nvda-2025-02-26-citi-malik-7]",
   "last_seen": "2025-02-26",
-  "coverage_focus": "supply / manufacturing",
-  "question_style": "direct, historically grounded in their own Q&A",
+  "coverage_focus": "Data-center growth, sovereign AI demand, and gross-margin trajectory.",
+  "question_style": "Asks layered follow-ups that seek quantitative updates, rank-ordered drivers, and explanations for operational constraints.",
   "recurring_concerns": [
-    "supply / manufacturing",
-    "inference / data center",
-    "margins / mix",
-    "demand / volume"
+    "Sovereign demand and its scale.",
+    "Data-center acceleration and the relative contribution of H100, generative AI, AI services, and enterprise demand.",
+    "Gross-margin recovery, product mix, Blackwell yields, NVLink, Ethernet, and tariff exposure.",
+    "Gaming supply constraints and possible data-center supply prioritization."
   ],
   "example_questions": [
     "Hi. Thank you for taking my question. Colette, I have a question on data center. You saw some weakness on build plan in the January quarter, but you're guiding to year-over-year acceleration in April and through the year. So if you can just rank order for us the confidence in the acceleration. Is that based on your H100 ramp or generative AI sales coming through or the new AI services model? And also, if you can talk about what you're seeing on the enterprise vertical",
     "Thank you for taking my question. I have two quick ones for Colette. Colette, on the last earnings call, you mentioned that sovereign demand is in low double-digit billions. Can you provide an update on that? And then can you explain the supply constrained situation in gaming? Is that because you're shifting your supply toward data center?",
     "Hi. Thank you for taking my question. I have a follow-up question on gross margins for Colette. So, I understand there are many moving parts the Blackwell yields, NVLink 72, and Ethernet mix. And you kind of tipped to the earlier question the April quarter is the bottom, but second half would have to ramp like 200 basis points per quarter to get to the mid-70s range that you're giving for the end of the fiscal year. And we still don't know much about tariff impact to broader semiconductor, so what kind of gives you the confidence in that trajectory in the back half of this year?"
   ],
-  "archetype": false
+  "archetype": false,
+  "terrain": null
 }

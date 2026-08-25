@@ -5,6 +5,15 @@ const backend = process.env.BACKEND_URL || 'http://127.0.0.1:8000';
 
 export default defineConfig({
   plugins: [react()],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          three: ['three'],
+        },
+      },
+    },
+  },
   server: {
     host: '127.0.0.1',
     port: 3000,

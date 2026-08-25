@@ -21,20 +21,19 @@
       "numeric": 0.5
     }
   },
-  "persona_card": "Dan Levy (Barclays) asked 2 corpus questions, typically about FSD / autonomy, regulation, China / export, robotics / optimus, margins / mix. Claims here are limited to those questions ([tsla-2024-07-23-barclays-levy-3], [tsla-2025-01-29-barclays-levy-3]).",
+  "persona_card": "Dan Levy focuses on Tesla\u2019s global manufacturing and trade strategy, including Shanghai\u2019s role as an export hub and the impact of European tariffs on sourcing and exports [tsla-2024-07-23-barclays-levy-3]. He also examines U.S. EV-policy direction and how changes to regulation could affect EV adoption [tsla-2025-01-29-barclays-levy-3].",
   "last_seen": "2025-01-29",
-  "coverage_focus": "FSD / autonomy",
-  "question_style": "direct, historically grounded in their own Q&A",
+  "coverage_focus": "Trade policy, supply-chain localization, and EV regulation",
+  "question_style": "Asks concise, strategic questions linking policy changes to Tesla\u2019s manufacturing footprint, sourcing decisions, and demand outlook.",
   "recurring_concerns": [
-    "FSD / autonomy",
-    "regulation",
-    "China / export",
-    "robotics / optimus",
-    "margins / mix"
+    "Tariff exposure and the role of Shanghai in Tesla\u2019s export strategy",
+    "Potential changes to U.S. imports of batteries from China",
+    "The effect of U.S. EV-policy changes on EV adoption"
   ],
   "example_questions": [
-    "Hi, good evening. Thanks for taking the questions. First, wanted to start with a question on Shanghai. You've leveraged Shanghai as an export center due to its lower cost, and that makes sense. But maybe you can just give us a sense of how the strategy changes, if at all, given the implementation of tariffs in Europe. Also to what extent your import of batteries from China into the U.S. might change given the tariffs? Thank you. Great. Thanks. Yes, thank you. As a follow-up, wanted to ask about the Robotaxi strategy and specifically, the shareholder deck here notes that the release is going to be—one of the gating factors is regulatory approval. Can you help us understand which regulations specifically we should be looking for? Is it FMVSS—that standard? To what extent does the strategy shift? You've done with FSD more of a nationwide, no-boundary approach. Is the Robotaxi approach one that's more geofenced and more driven by a state-by-state approach?",
+    "Hi, good evening. Thanks for taking the questions. First, wanted to start with a question on Shanghai. You've leveraged Shanghai as an export center due to its lower cost, and that makes sense. But maybe you can just give us a sense of how the strategy changes, if at all, given the implementation of tariffs in Europe. Also to what extent your import of batteries from China into the U.S. might change given the tariffs? Thank you. Great. Thanks. Yes, thank you. As a follow-up, wanted to ask about the Robotaxi strategy and specifically, the shareholder deck here notes that the release is going to be\u2014one of the gating factors is regulatory approval. Can you help us understand which regulations specifically we should be looking for? Is it FMVSS\u2014that standard? To what extent does the strategy shift? You've done with FSD more of a nationwide, no-boundary approach. Is the Robotaxi approach one that's more geofenced and more driven by a state-by-state approach?",
     "Dan, feel free to unmute yourself. Great. Good evening. Thank you for taking the questions. Elon, you've talked about the need for proliferation of sustainable transport in the past as sort of broader push to sustainable energy. I know we've heard a lot about President Trump's plans to reverse the EV mandate. And I think there's a view that given regulation is a driver of EV uptake, this could slow EV uptake in the U.S. So, what would be your view on the right policy in the U.S., given your comments in the past that the need to push for sustainable transport? Great. And then as a follow-up, in the past, Elon, you had made a comment that you'd be willing to sell cars at effectively no margin to get the cars out there. And there's a comment in the release today of the rate of acceleration of the autonomy efforts does impact volume growth. So, perhaps you could just talk about with your efforts on FSD, how we should think about your desire to put more vehicles out in the market to take advantage of your tech advances? Yes. More so just how much more aggressively you would be willing to sell your cars versus in light of your improvements on FSD?"
   ],
-  "archetype": false
+  "archetype": false,
+  "terrain": null
 }

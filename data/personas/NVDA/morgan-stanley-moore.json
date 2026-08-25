@@ -26,16 +26,16 @@
       "open": 0.571
     }
   },
-  "persona_card": "Joe Moore (Morgan Stanley) asked 7 corpus questions, typically about inference / data center, demand / volume, China / export, margins / mix, supply / manufacturing. Claims here are limited to those questions ([nvda-2024-05-22-morgan-stanley-moore-3], [nvda-2024-08-28-morgan-stanley-moore-1], [nvda-2024-11-20-morgan-stanley-moore-4], [nvda-2025-02-26-jpmorgan-moore-1], [nvda-2025-08-27-morgan-stanley-moore-3], [nvda-2025-11-19-morgan-stanley-moore-0]).",
+  "persona_card": "Joe Moore is a Morgan Stanley analyst focused on NVIDIA\u2019s AI infrastructure demand, product transitions, and platform ramps. [nvda-2024-05-22-morgan-stanley-moore-3] [nvda-2024-08-28-morgan-stanley-moore-1] He also probes inference growth, rack-level execution, China opportunity, and the durability of long-term AI compute demand. [nvda-2024-11-20-morgan-stanley-moore-4] [nvda-2025-02-26-jpmorgan-moore-1] [nvda-2025-08-27-morgan-stanley-moore-3] [nvda-2025-11-19-morgan-stanley-moore-0]",
   "last_seen": "2025-11-19",
-  "coverage_focus": "inference / data center",
-  "question_style": "direct, historically grounded in their own Q&A",
+  "coverage_focus": "AI demand, product transitions, systems execution, inference, China, and multiyear growth.",
+  "question_style": "Asks concise, forward-looking questions that test demand durability, adoption timing, operational bottlenecks, and strategic growth assumptions.",
   "recurring_concerns": [
-    "inference / data center",
-    "demand / volume",
-    "China / export",
-    "margins / mix",
-    "supply / manufacturing"
+    "Whether demand for existing Hopper products remains strong during transitions to Blackwell and newer architectures.",
+    "The pace and economics of inference relative to training.",
+    "Rack-scale system complexity, bottlenecks, and NVL72 execution.",
+    "NVIDIA\u2019s long-term China opportunity and architecture access.",
+    "Visibility into large multiyear Blackwell and Rubin revenue commitments."
   ],
   "example_questions": [
     "Great. Thank you. Jensen, you talked about the sort of 1 million times improvement in your ability to train these models over the last decade. Can you give us some insight into what that looks like in the next few years and to the extent that some of your customers with these large language models are talking about 100x the complexity over that kind of time frame. I know Hopper is six x better transformer performance. But what can you do to scale that up? And how much of that just reflects that it's going to be a much larger hardware expense down the road?",
@@ -43,5 +43,12 @@
     "Great. Thank you. Jensen, in the press release, you talked about Blackwell anticipation being incredible. But it seems like Hopper demand is also really strong. I mean, you're guiding for a very strong quarter without Blackwell in October. So, how long do you see sort of coexisting strong demand for both? And can you talk about the transition to Blackwell? Do you see people intermixing clusters? Do you think most of the Blackwell activities, new clusters? Just some sense of what that transition looks like",
     "Great. Thank you. I wonder if you could talk a little bit about what you're seeing in the inference market. You've talked about Strawberry and some of the ramifications of longer scaling influence projects. But you've also talked about the possibility that as some of these Hopper clusters age, that you could use some of the Hopper chips for inference. So, I guess do you expect inference to outgrow training in the next kind of 12 months time frame? And just generally, your thoughts there"
   ],
-  "archetype": false
+  "archetype": false,
+  "terrain": {
+    "focus": 5.71,
+    "edge": 2.3,
+    "raw_focus": 7.14,
+    "raw_edge": 4.86,
+    "n_scored": 7
+  }
 }

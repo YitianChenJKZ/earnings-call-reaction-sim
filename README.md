@@ -1,8 +1,10 @@
 # Call temperature — simulated sell-side Q&A, grounded in real transcripts
 
-Watch covering analysts light up around NVIDIA or Tesla as they ask the questions this print will actually draw.
+Watch covering analysts light up across a 3-D terrain of the analyst community as they ask the questions this print will actually draw.
 
-![Landing](docs/screenshots/01-landing-desktop.png)
+![Analyst terrain](docs/screenshots/03-terrain-desktop.png)
+
+**The terrain, in four sentences.** Each analyst sits at a fixed spot on the ground plane computed from their real historical questions: X is **Focus** (0 numbers ↔ 10 narrative, the share of strategic vs financial-mechanical questions they ask) and Z is **Edge** (0 softball ↔ 10 grilling, how hard each question presses, scored 0–10 per question). Both traits are classified per corpus question by the extraction model at temperature 0, averaged per analyst (only analysts with ≥4 scored questions get positions), then z-scored across the analyst population and clamped at ±2.5σ onto a 0–10 scale so the map doesn't collapse to the middle. Elevation and color are the live **Stance** — the 0–10 sentiment each persona expresses about *this* document — interpolated with a Gaussian kernel so peaks are enthusiasm and valleys are skepticism. Ten audited scoring examples with rationales: [`docs/trait-scoring-samples.md`](docs/trait-scoring-samples.md); positions are derived from each analyst's public questioning history and re-running the scorer costs zero LLM calls on an unchanged corpus.
 
 ![Share card](docs/screenshots/08-share-card.png)
 
@@ -50,7 +52,8 @@ Never put the key in `VITE_*` or client bundles. It stays in server `.env`.
 3. **Personas** — ≥2 corpus questions → named card with cited question IDs; leftovers can fold into a firm desk. [`scripts/build_personas.py`](scripts/build_personas.py).
 4. **Retrieval** — SQLite + numpy ([`backend/core/vectors.py`](backend/core/vectors.py)). Each persona retrieves only *their* `question_ids`.
 5. **Generation** — `GENERATION_MODEL` (default `gpt-5.6-sol`) returns 1–3 questions, sentiment 0–10, exactly 3 adjectives. SSE from [`backend/api/routes.py`](backend/api/routes.py).
-6. **Eval** — prepared remarks only vs real Q&A; grounded vs ungrounded ablation. [`docs/eval.md`](docs/eval.md).
+6. **Terrain traits** — `scripts/compute_traits.py` classifies every corpus question (focus class + edge score) with `EXTRACTION_MODEL`, caches scores in `data/traits/question_scores.jsonl`, and writes normalized `terrain` coordinates into each persona card. Rendering: three.js contour mesh in [`frontend/src/components/TerrainView.tsx`](frontend/src/components/TerrainView.tsx) with a d3-contour 2-D fallback ("map view", auto-selected if WebGL fails).
+7. **Eval** — prepared remarks only vs real Q&A; grounded vs ungrounded ablation. [`docs/eval.md`](docs/eval.md).
 
 ## Limitations
 

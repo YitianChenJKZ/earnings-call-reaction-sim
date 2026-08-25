@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import html
 import json
 import uuid
@@ -148,7 +149,11 @@ async def create_run(body: RunCreate) -> dict[str, Any]:
         body.prepared_remarks,
         grounded=body.grounded,
         model=config.GENERATION_MODEL,
-        persona_slugs=[p.slug for p in personas],
+        # slug + content hash: a persona rebuild (cards, terrain) misses the old cache
+        persona_slugs=[
+            f"{p.slug}:{hashlib.sha256(p.model_dump_json().encode()).hexdigest()[:12]}"
+            for p in personas
+        ],
         fixture=client.fixture_mode,
     )
     cached = cache.get(key)
@@ -231,6 +236,18 @@ async def _publish(run_id: str, event: str, data: dict[str, Any]) -> None:
         await q.put({"event": event, "data": json.dumps(data)})
 
 
+def _expire_live(run_id: str, delay: float = 900.0) -> None:
+    """Reap a queue no stream ever consumed (client never connected)."""
+
+    async def _reap() -> None:
+        await asyncio.sleep(delay)
+        _LIVE.pop(run_id, None)
+
+    task = asyncio.create_task(_reap())
+    _TASKS.add(task)
+    task.add_done_callback(_TASKS.discard)
+
+
 async def _replay_cached(run_id: str, payload: dict[str, Any]) -> None:
     analysts = payload.get("analysts") or []
     await _publish(run_id, "roster", {"analysts": [a.get("persona") for a in analysts], "run_id": run_id, "cached": True})
@@ -253,6 +270,7 @@ async def _replay_cached(run_id: str, payload: dict[str, Any]) -> None:
     q = _LIVE.get(run_id)
     if q is not None:
         await q.put(None)
+    _expire_live(run_id)
 
 
 async def _execute_run(
@@ -384,6 +402,7 @@ async def _execute_run(
     q = _LIVE.get(run_id)
     if q is not None:
         await q.put(None)
+    _expire_live(run_id)
 
 
 _PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
@@ -484,7 +503,11 @@ async def stream_run(run_id: str, request: Request) -> EventSourceResponse:
         if row is None:
             raise HTTPException(status_code=404, detail="Run not found")
         snapshot = _run_to_result(row)
-        already_done = row.status in {"completed", "partial", "failed"}
+        # a live queue means a replay/execute task is still publishing —
+        # consume it (cached runs stage their events so the terrain animates)
+        already_done = (
+            row.status in {"completed", "partial", "failed"} and run_id not in _LIVE
+        )
 
     async def gen():
         yield {"event": "snapshot", "data": json.dumps(snapshot)}
@@ -497,6 +520,8 @@ async def stream_run(run_id: str, request: Request) -> EventSourceResponse:
             return
         while True:
             if await request.is_disconnected():
+                # leave the queue: the producer may still be publishing and a
+                # reconnect re-attaches; _expire_live reaps abandoned queues
                 break
             try:
                 item = await asyncio.wait_for(q.get(), timeout=20.0)
@@ -504,6 +529,7 @@ async def stream_run(run_id: str, request: Request) -> EventSourceResponse:
                 yield {"event": "ping", "data": "{}"}
                 continue
             if item is None:
+                _LIVE.pop(run_id, None)
                 break
             yield item
 

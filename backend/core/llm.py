@@ -163,6 +163,12 @@ class FixtureLLM:
             budget.charge(est, completion_est)
 
         lowered = prompt.lower()
+        if "classify one sell-side analyst question" in lowered:
+            user = next(
+                (m.get("content", "") for m in reversed(messages) if m.get("role") == "user"),
+                prompt,
+            )
+            return _fixture_trait_score(user)
         if "produce a persona card" in lowered:
             return _fixture_persona(prompt)
         if "segment" in lowered and "prepared_remarks" in lowered:
@@ -292,6 +298,32 @@ def _fixture_single_shot(prompt: str) -> dict[str, Any]:
             }
             for t in topics
         ]
+    }
+
+
+def _fixture_trait_score(user_prompt: str) -> dict[str, Any]:
+    """Deterministic keyword heuristic for trait classification (fixture mode)."""
+    qid_match = re.search(r"question_id:\s*(\S+)", user_prompt)
+    qid = qid_match.group(1) if qid_match else "unknown"
+    text_idx = user_prompt.find("question_text:")
+    text = user_prompt[text_idx + len("question_text:") :] if text_idx >= 0 else user_prompt
+    lowered = text.lower().strip()
+    mechanical_kw = ("margin", "guide", "guidance", "opex", "buyback", "gross", "segment mix")
+    focus_class = "mechanical" if any(k in lowered for k in mechanical_kw) else "strategic"
+    challenge_kw = ("why should we believe", "versus", " vs ", "competitor", "missed", "contradict")
+    if any(k in lowered for k in challenge_kw):
+        edge = 7.0
+    elif lowered.startswith(("thanks", "thank you", "congrat")) or "congrat" in lowered[:120]:
+        edge = 2.0
+    elif "?" in lowered:
+        edge = 4.0
+    else:
+        edge = 5.0
+    return {
+        "question_id": qid,
+        "focus_class": focus_class,
+        "edge_score": edge,
+        "rationale": "fixture keyword heuristic",
     }
 
 

@@ -23,7 +23,8 @@ def document_key(
 ) -> str:
     payload = json.dumps(
         {
-            "v": 3,  # bumped: v2 keys may hold fixture-generated results
+            "v": 4,  # v4: persona entries carry content fingerprints, so persona
+            # rebuilds (traits, cards) invalidate cached runs
             "ticker": ticker.upper(),
             "remarks": remarks.strip(),
             "grounded": grounded,

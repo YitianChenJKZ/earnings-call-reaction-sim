@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { uploadShareCard } from '../api';
 import { isLocalHost, shareCaption, shareIntents, simulationUrl } from '../share';
 import type { AnalystResult } from '../types';
@@ -10,12 +10,16 @@ interface Props {
   temperature: number | null;
   analysts: AnalystResult[];
   onClose: () => void;
+  getSnapshot?: () => string | null;
 }
 
-export function ShareMenu({ runId, ticker, temperature, analysts, onClose }: Props) {
+export function ShareMenu({ runId, ticker, temperature, analysts, onClose, getSnapshot }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
   const [native, setNative] = useState(false);
+  // recapture whenever the terrain can have changed (analyst_done streams in)
+  // — a menu opened mid-run must not keep uploading a stale early snapshot
+  const snapshot = useMemo(() => getSnapshot?.() ?? null, [getSnapshot, analysts]);
   const url = simulationUrl(runId);
   const caption = shareCaption(ticker, temperature);
   const intents = shareIntents(url, caption);
@@ -23,9 +27,10 @@ export function ShareMenu({ runId, ticker, temperature, analysts, onClose }: Pro
 
   useEffect(() => {
     setNative(typeof navigator.share === 'function');
-    const href = drawShareCard(ticker, temperature, analysts);
-    if (href) void uploadShareCard(runId, href);
-  }, [runId, ticker, temperature, analysts]);
+    void drawShareCard(ticker, temperature, analysts, snapshot).then((href) => {
+      if (href) void uploadShareCard(runId, href);
+    });
+  }, [runId, ticker, temperature, analysts, snapshot]);
 
   useEffect(() => {
     const onDoc = (e: MouseEvent) => {
@@ -54,8 +59,8 @@ export function ShareMenu({ runId, ticker, temperature, analysts, onClose }: Pro
     }
   };
 
-  const download = () => {
-    const href = drawShareCard(ticker, temperature, analysts);
+  const download = async (withTerrain: boolean) => {
+    const href = await drawShareCard(ticker, temperature, analysts, withTerrain ? snapshot : null);
     if (!href) return;
     const a = document.createElement('a');
     a.href = href;
@@ -64,7 +69,7 @@ export function ShareMenu({ runId, ticker, temperature, analysts, onClose }: Pro
   };
 
   const more = async () => {
-    const href = drawShareCard(ticker, temperature, analysts);
+    const href = await drawShareCard(ticker, temperature, analysts, snapshot);
     const data: ShareData = { title: caption, text: caption, url };
     if (href && navigator.canShare) {
       const blob = await (await fetch(href)).blob();
@@ -102,9 +107,19 @@ export function ShareMenu({ runId, ticker, temperature, analysts, onClose }: Pro
       <button type="button" role="menuitem" onClick={() => void copy()}>
         {copied ? 'Link copied' : 'Copy link'}
       </button>
-      <button type="button" role="menuitem" data-testid="share-download" onClick={download}>
+      <button type="button" role="menuitem" data-testid="share-download" onClick={() => void download(false)}>
         Download image
       </button>
+      {snapshot && (
+        <button
+          type="button"
+          role="menuitem"
+          data-testid="share-download-terrain"
+          onClick={() => void download(true)}
+        >
+          Download terrain card
+        </button>
+      )}
       {native && (
         <button type="button" role="menuitem" onClick={() => void more()}>
           More…

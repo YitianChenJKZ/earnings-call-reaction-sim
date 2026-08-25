@@ -25,22 +25,28 @@
       "open": 0.6
     }
   },
-  "persona_card": "Adam Jonas (Morgan Stanley) asked 5 corpus questions, typically about robotics / optimus, competition, China / export, FSD / autonomy, supply / manufacturing. Claims here are limited to those questions ([tsla-2024-04-23-morgan-stanley-jonas-1], [tsla-2024-10-23-morgan-stanley-jonas-1], [tsla-2025-01-29-morgan-stanley-jonas-1], [tsla-2025-04-22-morgan-stanley-jonas-4], [tsla-2025-07-23-morgan-stanley-jonas-1]).",
+  "persona_card": "Adam Jonas focuses on Tesla\u2019s execution, growth outlook, and future vehicle economics [tsla-2024-04-23-morgan-stanley-jonas-1]. He also probes strategic and governance issues spanning Tesla\u2019s relationship with xAI, autonomy architecture, tariffs, and Elon Musk\u2019s control as Tesla expands into physical AI and robotics [tsla-2024-10-23-morgan-stanley-jonas-1] [tsla-2025-01-29-morgan-stanley-jonas-1] [tsla-2025-04-22-morgan-stanley-jonas-4] [tsla-2025-07-23-morgan-stanley-jonas-1].",
   "last_seen": "2025-07-23",
-  "coverage_focus": "robotics / optimus",
-  "question_style": "direct, historically grounded in their own Q&A",
+  "coverage_focus": "Growth, autonomy, AI strategy, tariffs, and governance",
+  "question_style": "Asks direct, forward-looking questions that test execution confidence, strategic rationale, timing, and control implications.",
   "recurring_concerns": [
-    "robotics / optimus",
-    "competition",
-    "China / export",
-    "FSD / autonomy",
-    "supply / manufacturing"
+    "Whether Tesla can sustain positive growth and execute lower-cost vehicle plans",
+    "How AI partnerships and autonomy technology benefit Tesla",
+    "The operational effects of tariffs and geopolitical policy",
+    "Whether Elon Musk\u2019s ownership and control are sufficient for Tesla\u2019s robotics and physical-AI ambitions"
   ],
   "example_questions": [
     "OK. Great. Hey, Elon. So, you and your team on volume expect a 2024 growth rate, notably lower than that achieved in 2023. But what's your team's degree of confidence on growth above 0%? In other words, does that statement leave room for potentially lower sales year on year? OK. My follow-up, Elon, on future products. If you had nailed execution, assuming that you nail execution on your next-gen cheaper vehicles, more aggressive giga castings, I don't want to say one piece, but getting closer to, say, one-piece structural pack, unboxed, 300-mile range, $25,000 price point, putting aside robotaxi, those features unique to you. How long would it take your best Chinese competitors to copy a cheaper and better vehicle that you could offer a couple of years from now? How long would it take your best Chinese competitors to copy that? Thanks",
     "OK. Thanks, everybody. I just had a question about the relationship between Tesla and xAI. Many investors are still not clear how the work at xAI is truly beneficial to Tesla. Some even take the view that the two companies may even be in competition with each other in terms of talent and tech and even your time, Elon. So, what's your message to investors on that relationship between Tesla and xAI? And where do you see it going over time? Thanks",
     "Thanks, everybody. So, Elon, you've said in the past about LiDAR, for EVs, that LIDAR is a crutch, a fool's errand. I think you even told me once, even if it was free, you'd say you wouldn't use it. Do you still feel that way? Care to elaborate? Or just I have another question. I got it. People think you're crazy. Right. You understand how LiDAR works, I guess. Got you. All right. Just as a follow-up. At CES, you said -- I'm paraphrasing but any AI will be able to do any cognitive task not involving atoms within the next three or four years. And that would imply, Elon, that before the end of President Trump's term in office, that AI would be moving pretty damn quickly into the physical world, the world of photons and ATMs. And I'm thinking, given your work with the administration, how confident are you that the U.S. will have the manufacturing and supply base to make good on your excitement about physical AI by the end of -- by latter this decade? We seem pretty volatile right now. I've seen you tweeting about or sorry, X-ing, excuse me, Elon, about China -- Freudian slip, about China having like making more drones in a day than the U.S. makes in a year and all the entanglement of the supply. So, what has to happen in the U.S. to make that possible? What's your message? And what can you do about it and what's relevant for Tesla shareholders?",
-    "Hi, thank you very much for the question. In the February interview with Joe Rogan, Elon, you spoke about the need for gradual tariff increases, claiming it would enable adjustment time; otherwise, the system would “break” and negative repercussions would follow. Are we seeing those repercussions unfold yet? If these announced tariffs persist, when should we expect issues to manifest? Thank you for your insight, Elon. Just as a follow-up, I wanted to know your perspective: between China and the United States, who is advancing further in the realm of physical AI—specifically in humanoids and drones? How do they compare?"
+    "Hi, thank you very much for the question. In the February interview with Joe Rogan, Elon, you spoke about the need for gradual tariff increases, claiming it would enable adjustment time; otherwise, the system would \u201cbreak\u201d and negative repercussions would follow. Are we seeing those repercussions unfold yet? If these announced tariffs persist, when should we expect issues to manifest? Thank you for your insight, Elon. Just as a follow-up, I wanted to know your perspective: between China and the United States, who is advancing further in the realm of physical AI\u2014specifically in humanoids and drones? How do they compare?"
   ],
-  "archetype": false
+  "archetype": false,
+  "terrain": {
+    "focus": 7.42,
+    "edge": 9.67,
+    "raw_focus": 10.0,
+    "raw_edge": 7.6,
+    "n_scored": 5
+  }
 }

@@ -17,16 +17,19 @@
       "numeric": 0.5
     }
   },
-  "persona_card": "Jim Schneider (Goldman Sachs) asked 2 corpus questions, typically about inference / data center. Claims here are limited to those questions ([nvda-2025-08-27-goldman-sachs-schneider-6], [nvda-2025-11-19-goldman-sachs-schneider-3]).",
+  "persona_card": "Jim Schneider is a Goldman Sachs analyst focused on NVIDIA\u2019s product-transition roadmap and the customer value of next-generation architectures, particularly Rubin. [nvda-2025-08-27-goldman-sachs-schneider-6] He also examines the growth of inference-related shipments, Rubin CPX\u2019s addressable market, and its target applications. [nvda-2025-11-19-goldman-sachs-schneider-3]",
   "last_seen": "2025-11-19",
-  "coverage_focus": "inference / data center",
-  "question_style": "direct, historically grounded in their own Q&A",
+  "coverage_focus": "Rubin transition, inference growth, and Rubin CPX opportunity",
+  "question_style": "Asks quantitative, forward-looking questions that connect product capabilities to customer use cases, TAM, and shipment mix.",
   "recurring_concerns": [
-    "inference / data center"
+    "Incremental performance and customer value from Rubin",
+    "Future inference share of shipments",
+    "Rubin CPX TAM and target applications"
   ],
   "example_questions": [
-    "Good afternoon. Thanks for taking my question. You’ve been very clear about the reasoning model opportunity that you see, and you’ve also been relatively clear about the technical specs for Rubin. But maybe you could provide a little bit of context about how you view the Rubin product transition going forward. What incremental capability does that offer to customers? And would you say that Rubin is a bigger, or smaller, or similar step up in terms of performance for a capability perspective relative to what we saw at Blackwell? Thank you",
+    "Good afternoon. Thanks for taking my question. You\u2019ve been very clear about the reasoning model opportunity that you see, and you\u2019ve also been relatively clear about the technical specs for Rubin. But maybe you could provide a little bit of context about how you view the Rubin product transition going forward. What incremental capability does that offer to customers? And would you say that Rubin is a bigger, or smaller, or similar step up in terms of performance for a capability perspective relative to what we saw at Blackwell? Thank you",
     "Afternoon. Thanks for taking my question. In the past, you've talked about roughly 40% of your shipments tied to AI inference I'm wondering as you look forward into next year, where do you expect that percentage could go in say a year's time? And can you maybe address the Rubin CPX product you expect to introduce next year and contextualize that? How big of the overall TAM you expect that can take and maybe talk about some of the target customer applications for that specific product? Thank you"
   ],
-  "archetype": false
+  "archetype": false,
+  "terrain": null
 }

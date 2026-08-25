@@ -64,6 +64,16 @@ class PersonaStyle(BaseModel):
     question_type_mix: dict[str, float] = Field(default_factory=dict)
 
 
+class TerrainTraits(BaseModel):
+    """Population-normalized analyst traits for the 3D terrain map."""
+
+    focus: float  # normalized 0-10 (0 numbers ↔ 10 narrative)
+    edge: float  # normalized 0-10 (0 softball ↔ 10 grilling)
+    raw_focus: float
+    raw_edge: float
+    n_scored: int
+
+
 class PersonaCard(BaseModel):
     name: str
     firm: str
@@ -81,6 +91,7 @@ class PersonaCard(BaseModel):
     recurring_concerns: list[str] = Field(default_factory=list)
     example_questions: list[str] = Field(default_factory=list)
     archetype: bool = False
+    terrain: TerrainTraits | None = None
 
 
 class SimulatedQuestion(BaseModel):

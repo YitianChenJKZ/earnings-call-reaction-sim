@@ -1,6 +1,6 @@
 import { DISCLAIMER } from '../types';
 import type { AnalystResult } from '../types';
-import { sentimentColor } from './NetworkCanvas';
+import { sentimentColor } from '../color';
 
 interface Props {
   analyst: AnalystResult;

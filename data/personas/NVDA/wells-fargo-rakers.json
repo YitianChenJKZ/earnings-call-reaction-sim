@@ -22,14 +22,15 @@
       "open": 0.4
     }
   },
-  "persona_card": "Aaron Rakers (Wells Fargo) asked 5 corpus questions, typically about inference / data center, margins / mix, demand / volume. Claims here are limited to those questions ([nvda-2024-08-28-wells-fargo-rakers-7], [nvda-2024-11-20-wells-fargo-rakers-5], [nvda-2025-02-26-wells-fargo-rakers-6], [nvda-2025-08-27-wells-fargo-rakers-4], [nvda-2023-02-22-wells-fargo-rakers-0]).",
+  "persona_card": "Aaron Rakers focuses on NVDA\u2019s product-cycle dynamics, particularly Blackwell rack-scale systems, NVLink, and GB NVL72 go-to-market mix [nvda-2024-08-28-wells-fargo-rakers-7]. He also probes data-center networking demand, cloud design wins, enterprise AI growth, and software monetization models [nvda-2024-11-20-wells-fargo-rakers-5] [nvda-2025-02-26-wells-fargo-rakers-6] [nvda-2023-02-22-wells-fargo-rakers-0]. His questions increasingly examine the scale and positioning of Ethernet opportunities such as Spectrum-XGS [nvda-2025-08-27-wells-fargo-rakers-4].",
   "last_seen": "2025-08-27",
-  "coverage_focus": "inference / data center",
-  "question_style": "direct, historically grounded in their own Q&A",
+  "coverage_focus": "AI infrastructure, networking, software monetization, and product-cycle mix",
+  "question_style": "Asks detailed, forward-looking questions that connect product architecture and go-to-market dynamics with revenue growth and opportunity sizing.",
   "recurring_concerns": [
-    "inference / data center",
-    "margins / mix",
-    "demand / volume"
+    "Blackwell cycle execution and rack-scale system mix",
+    "Networking demand, cloud cluster design wins, and Ethernet opportunity size",
+    "Enterprise AI growth relative to hyperscaler demand",
+    "Software and cloud monetization"
   ],
   "example_questions": [
     "Yeah. Thanks for taking the question. Clearly, on this call, a key focal point is going to be the monetization effect of your software and cloud strategy. I think as we look at it, I think, straight up, the enterprise AI software suite, I think, is priced at around $6,000 per CPU socket. I think you've got pricing metrics a little bit higher for the cloud consumption model. I'm just curious, Colette, how do we start to think about that monetization contribution to the company's business model over the next couple of quarters relative to, I think, in the past, you've talked like a couple of hundred million or so? Just curious if you can unpack that a little bit",
@@ -37,5 +38,12 @@
     "Yeah. Thanks for taking the question. I wanted to ask you as we kind of focus on the Blackwell cycle and think about the data center business. When I look at the results this last quarter, Colette, you mentioned that obviously, the networking business was down about 15% sequentially. But then your comments were that you were seeing very strong demand. You mentioned also that you had multiple cloud CFP design wins for these large-scale clusters. So, I'm curious if you could unpack what's going on in the Networking business and where maybe you've seen some constraints and just your confidence in the pace of Spectrum-X progressing to that multiple billions of dollars that you previously had talked about. Thank you",
     "Your next question comes from Mark Lipacis with Evercore ISI. Hi. It's Mark. Thanks for taking the question. I had a clarification and a question. Colette up for the clarification. Did you say that enterprise within the data center grew 2x year on year for the January quarter? And if so, does that -- would that make it the fast faster growing than the hyperscalers? And then, Jensen, for you, the question, hyperscalers are the biggest purchasers of your solutions, but they buy equipment for both internal and external workloads, external workflows being cloud services that enterprise is used. So, the question is, can you give us a sense of how that hyperscaler spend splits between that external workload and internal? And as these new AI workflows and applications come up, would you expect enterprises to become a larger part of that consumption mix? And does that impact how you develop your service, your ecosystem? Thank you Follow-up: Yeah. Thanks for letting me back in. Jensen, I'm curious as we now approach the two-year anniversary of really the Hopper inflection that you saw in 2023 in GenAI in general. And when we think about the road map you have in front of us, how do you think about the infrastructure that's been deployed from a replacement cycle perspective and whether if it's GB300 or if it's the Rubin cycle where we start to see maybe some refresh opportunity? I'm just curious how you look at that"
   ],
-  "archetype": false
+  "archetype": false,
+  "terrain": {
+    "focus": 3.82,
+    "edge": 3.76,
+    "raw_focus": 4.0,
+    "raw_edge": 5.4,
+    "n_scored": 5
+  }
 }
