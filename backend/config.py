@@ -22,16 +22,23 @@ def _path_from_env(var: str, default: Path) -> Path:
     return path if path.is_absolute() else REPO_ROOT / path
 
 
-DATA_DIR = _path_from_env("DATA_DIR", REPO_ROOT / "data")
+_default_data = REPO_ROOT / "data"
+if not _default_data.exists() and (Path(__file__).resolve().parent / "data").exists():
+    # bundled layout: Vercel builds the backend service from backend/, and the
+    # build command copies data/ into the service root
+    _default_data = Path(__file__).resolve().parent / "data"
+DATA_DIR = _path_from_env("DATA_DIR", _default_data)
 TRANSCRIPTS_DIR = DATA_DIR / "transcripts"
 HOLDOUT_DIR = DATA_DIR / "holdout"
 PERSONAS_DIR = DATA_DIR / "personas"
 QUESTIONS_DIR = DATA_DIR / "questions"
 SAMPLES_DIR = DATA_DIR / "samples"
-SHARE_CARDS_DIR = _path_from_env("SHARE_CARDS_DIR", DATA_DIR / "share_cards")
-DB_PATH = _path_from_env("DB_PATH", DATA_DIR / "rehearsal.db")
+# Serverless filesystems are read-only outside /tmp; Vercel sets VERCEL=1.
+_WRITABLE = Path("/tmp/call-temperature") if os.getenv("VERCEL") else DATA_DIR
+SHARE_CARDS_DIR = _path_from_env("SHARE_CARDS_DIR", _WRITABLE / "share_cards")
+DB_PATH = _path_from_env("DB_PATH", _WRITABLE / "rehearsal.db")
 VECTOR_DB_PATH = _path_from_env("VECTOR_DB_PATH", DATA_DIR / "embeddings.sqlite")
-CACHE_DB_PATH = _path_from_env("CACHE_DB_PATH", DATA_DIR / "run_cache.sqlite")
+CACHE_DB_PATH = _path_from_env("CACHE_DB_PATH", _WRITABLE / "run_cache.sqlite")
 
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
 
